@@ -1,0 +1,19 @@
+{
+  "estilo": "Leonida Flat",
+  "contorno": "#1d2747",
+  "pele_repetidos": "#c58a60",
+  "legenda": { "fonte": "Poppins 800", "tamanho_viewbox": 30, "branco": "#ffffff", "ativa": "#ffc93c", "contorno": "#1a2038", "y": 534 },
+  "predios": ["#f6b8a8", "#bfe3d0", "#f7e0a0", "#b9c8ef", "#f2c6dc", "#d9d2f0", "#f9cfa0", "#c6e6ee"],
+  "ceu": { "dia": ["#8fcdee", "#d6eef5", "#fbe8cb"], "entardecer": ["#5e6fb5", "#e69a9a", "#ffd7a0"], "noite": ["#0d1230", "#242c68", "#5a5a96"], "rosa": ["#3f4a9e", "#e5799c", "#ffc78e"] },
+  "looks": {
+    "day":    { "rim": "#fff1c8", "uso": "mundo normal, antes da descoberta" },
+    "wary":   { "rim": "#dff1ff", "uso": "mundo suspeito: dia lavado e frio" },
+    "sim":    { "rim": "#9ff4ff", "uso": "a simulação aparece: ciano, grade, eco nos repetidos" },
+    "dusk":   { "rim": "#ffc79a", "uso": "recomeço em Vice City" },
+    "night":  { "rim": "#9fb4ff", "uso": "perdas e desaparecimentos" },
+    "real":   { "rim": "#ffd9a8", "uso": "mundo do jogador: quarto escuro, brilho de tela" },
+    "memory": { "rim": "#f3d9a8", "uso": "lembranças (sépia com bordas escuras)" },
+    "retro":  { "rim": "#ffd9a8", "uso": "foto de 2021 no bar" }
+  },
+  "efeitos": { "eco_ciano": "#40f2ff", "dissolve_borda": "#7ff0ff", "grade": "#8ff4ff" }
+}
