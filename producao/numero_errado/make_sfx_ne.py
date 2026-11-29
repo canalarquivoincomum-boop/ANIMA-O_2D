@@ -24,8 +24,8 @@ m.s(9.72, tick(900, 0.05), 0.12); m.s(9.9, whoosh(0.3, 400, 3000), 0.04)        
 for k in range(10): m.s(A := P["R1"] + k * 0.28, bp(noise(0.08), 2000, 5000) * 0.05, 0.4) if False else None
 # digitação (chat 1: resposta da Lia e chat 2: mensagem para a Ana)
 for k in range(41): m.s(wt("A9", 1) + k * 0.062, tick(2100 + 80 * (k % 4), 0.02), 0.045)
-m.s(wt("A9", 9) + 0.9, whoosh(0.35, 800, 4000), 0.06); m.s(wt("A9", 9) + 0.95, chime(1320, 0.4), 0.04)
-m.s(wt("A9", 9) + 1.5, tick(1400, 0.04), 0.08)
+m.s(wt("A9", 8) + 0.9, whoosh(0.35, 800, 4000), 0.06); m.s(wt("A9", 8) + 0.95, chime(1320, 0.4), 0.04)
+m.s(wt("A9", 8) + 1.5, tick(1400, 0.04), 0.08)
 for k in range(20): m.s(P["R3"] - 1.05 + k * 0.05, tick(700, 0.03), 0.02)                    # "gravando áudio…"
 # ligação do número com a Ana
 m.s(wt("A10", 7), whoosh(0.6, 300, 2500), 0.05)

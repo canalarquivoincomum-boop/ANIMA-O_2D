@@ -1,0 +1,27 @@
+# Diário de aprendizado
+
+## Roteiro
+- **Cortar fala melhora o ritmo.** "Eu nunca abri nenhum. / Eu abri." funciona **por causa** do corte das linhas de transição (nasceu da restrição de créditos).
+- **O que a imagem pode dizer, a voz não precisa dizer.** "Passaram quarenta minutos" virou relógio; "gravando áudio por um minuto" virou cronômetro na tela.
+- **Número e ritual no gancho** ("duzentos e quarenta", "todo domingo às sete") prendem melhor que descrição.
+- **Plantar e pagar** cada pista (bolo de milho → dois pratos; fita → campainha) dá a sensação de "tudo importa".
+- A voz ElevenLabs fala ≈ **2,95 palavras/s**; 220–310 palavras ⇒ 75–105 s.
+- Final com **escolha da narradora/protagonista** é mais forte que sorte ou moral.
+- Datas e números são **cânone**: um dia da semana errado quebra a confiança (bug #16).
+
+## Animação
+- **Reaproveitar o motor** dá qualidade e velocidade; o formato novo (celular como palco) precisou de poucos componentes novos (balão de áudio, chat, cozinha).
+- **Planos longos de leitura de tela são o ponto fraco** (S17 de 5,8 s): precisam de câmera/corte extra.
+- **Contraste de escala** (close na tela → ilustração de memória) mantém o ritmo.
+- Personagens atrás da mesa escondem pernas e evitam o maior bug de proporção do rig.
+- **Luz de tela no rosto** (ciano) dá clima e dispensa cenário detalhado.
+
+## Áudio
+- Voz = **escolha da voz**, pontuação e pausas dirigidas; tags custam caracteres e podem ser dispensadas.
+- **Filtro de "áudio de celular"** separa vozes sem gastar créditos.
+- Montar a linha do tempo por frases (Whisper + energia) dá controle total das pausas.
+
+## Processo
+- `estimate_only` antes de gerar; ver o saldo antes de escrever o roteiro.
+- Folhas de contato de **toda** a timeline pegam quase tudo; a regressão visual protege o passado; o lint de planos pega erros de índice/buraco/exceção.
+- Ferramentas bloqueadas (tag push, `sleep` longo) exigem alternativas: commit-baseline, laços `until`.

@@ -20,6 +20,7 @@ Marque cada item. **Um episódio com item vermelho não é entregue.**
 - [ ] Capacete: mesma forma e **fita**; Nando igual aos episódios anteriores (`referencias/elenco.jpg`)
 - [ ] Revelações só **depois** de o Nando perceber; boca só mexe em quem fala em cena
 - [ ] `regressao_visual.py` sem mudança não intencional nos episódios antigos
+- [ ] `node producao/tools/checar_planos.js N` sem ERRO (buracos, exceções, `wordAt` fora da frase); avisos de plano longo justificados
 
 ## Áudio
 - [ ] Voz Lax, uma geração; −14 LUFS, pico ≤ −1 dBFS; trilha abaixa sob a voz
@@ -30,3 +31,6 @@ Marque cada item. **Um episódio com item vermelho não é entregue.**
 - [ ] `qa_video.py` sem falhas (avisos justificados no documento do episódio)
 - [ ] 1080×1920, 30 fps, ≤ 120 s, MP4 H.264/AAC
 - [ ] `canon.json`, `03_canon_e_continuidade.md` e README atualizados; commit e push
+
+## Melhoria contínua
+- [ ] Retrospectiva escrita (`docs/melhoria_continua/05_modelo_de_retrospectiva.md`), bugs e lições registrados, 1–3 melhorias do backlog definidas para o próximo episódio

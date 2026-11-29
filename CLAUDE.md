@@ -23,3 +23,6 @@ Voz Lax `tS45q0QcrDHqHoaWdCDR`, modelo `eleven_v4`, **`generations_count=1`**, e
 
 ## Outro canal no mesmo repositório: "Número Errado"
 Canal separado do Nando (documentação em `docs/canais/numero_errado/`, regras de lint em `docs/canais/numero_errado/canon.json`; `checar_roteiro.py --canon <arquivo>`). Reusa o motor de animação e o processo de qualidade; **não misturar cânone nem estilo** entre os canais sem decisão do usuário.
+
+## Melhoria contínua (pedido permanente do usuário)
+O usuário quer que **sempre se melhore roteiro, animação e bugs, estudando e entendendo cada um**. Seguir `docs/melhoria_continua/00_como_melhorar.md`: medir → entender a **causa raiz** → corrigir na raiz → **prevenir** (ferramenta ou regra) → registrar (`01_registro_de_bugs.md`, `02_diario_de_aprendizado.md`) → retrospectiva do episódio → aplicar 1–3 itens do `04_backlog_de_melhorias.md` no episódio seguinte. Rodar `node producao/tools/checar_planos.js N` além das outras checagens. Notas e retrospectivas são **honestas** sobre o que foi visto e o que não foi verificado.

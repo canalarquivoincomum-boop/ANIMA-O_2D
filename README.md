@@ -56,3 +56,6 @@ Tudo o que precisa ser lembrado a cada episódio novo está em [`docs/serie/`](d
 Conceito, formato, identidade visual, episódio 1 (roteiro) e plano de lançamento em [`docs/canais/numero_errado/`](docs/canais/numero_errado/00_conceito.md). Marca em `producao/marca/numero_errado/`.
 
 - **Episódio 1 do Número Errado, pronto:** [`producao/numero_errado/ep01/o_audio_de_domingo_1080x1920.mp4`](producao/numero_errado/ep01/o_audio_de_domingo_1080x1920.mp4) (74 s). Detalhes em `docs/canais/numero_errado/03_ep01_o_audio_de_domingo.md`.
+
+### Melhoria contínua
+Ciclo de estudo e correção de causa raiz, registro de bugs, diário de aprendizado, retrospectivas e backlog em [`docs/melhoria_continua/`](docs/melhoria_continua/00_como_melhorar.md). Ferramenta nova: `producao/tools/checar_planos.js` (lint dos planos de um episódio).

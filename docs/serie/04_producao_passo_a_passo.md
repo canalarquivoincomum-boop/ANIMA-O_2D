@@ -31,6 +31,8 @@ Conferir os tempos de frases com silêncio longo (`[long pause]`): o Whisper err
 - Adicionar `'sN'` ao `main_s.html` só se mudar o esquema de nomes (ele carrega `data_sN`/`sN` pelo `?s=N`).
 
 ## 5. Verificação visual (obrigatória, antes de renderizar tudo)
+Primeiro o lint dos planos: `node producao/tools/checar_planos.js N` (buracos na linha do tempo, exceções, `wordAt` fora da frase).
+
 ```
 producao/eleven/shots.sh N T0 T1 PASSO /pasta/folha.jpg 6   # folha de contato (um quadro a cada PASSO s)
 ```

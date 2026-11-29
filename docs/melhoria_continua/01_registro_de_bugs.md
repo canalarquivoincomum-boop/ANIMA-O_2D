@@ -1,0 +1,34 @@
+# Registro de bugs: sintoma → causa raiz → correção → prevenção
+
+| # | Sintoma | Causa raiz | Correção | Prevenção (ferramenta/regra) |
+|---|---|---|---|---|
+| 1 | Gigantes e miniaturas, carro minúsculo, perspectiva errada | Escala "no olho" | Bíblia de escala (`world.js`, 1 m = 210 un.) | `01_biblia_visual §4`; checar proporção em folha de contato |
+| 2 | Cena parada / "slideshow" (31% quadros parados) | Câmera fazendo todo o movimento | Overshoot, antecipação, vida de cenário, push-in em todo plano | Métrica de câmera congelada; `qa_video.py`; regra "todo plano tem movimento" |
+| 3 | Personagem sentado "bugado" (cabeça sobre tronco achatado) | Tronco não descia com `hipDrop`; sem pescoço | Tronco acompanha `hipDrop`, pescoço | `01_biblia_visual §5.2` |
+| 4 | Braço "atrás da cabeça" (relógio da vovó) | Cabeça é desenhada por cima dos braços | Regra: **mão nunca acima do queixo** | `§5.1`; checklist |
+| 5 | Moto/capacete/ lote "difíceis de entender" | Peças montadas sem referência de escala/perspectiva | `rider.js`, `lot4.js` refeitos em perspectiva de 1 ponto | Reutilizar o motor |
+| 6 | Legenda cobrindo o telefone no zoom | Zoom do plano passa de y≈800 | Phone reposicionado; ação acima de y≈760 | `§3`; conferir cada insert com zoom |
+| 7 | Faixa preta/vazia nas bordas ao dar push-in | Centro da câmera fora da área coberta | `KIT.ptr` clampa o centro | Teste em folha de contato |
+| 8 | Texto espelhado "ZAP" na foto | Moto invertida com `scale(-1,1)` | Moto sem inverter | `§5.6` |
+| 9 | Capacete flutuando acima da prateleira | Base do objeto ≠ linha da superfície | Base na linha da prateleira | `§5.5` |
+| 10 | Texto estourando o cartão ("CAMPAINHA.") | Fonte fixa sem medir | Fonte menor/medida | Conferir largura de cada texto novo |
+| 11 | "23:471994" sobreposto | Dois textos na mesma linha | Duas linhas | Revisão de inserts |
+| 12 | Campainha/cartaz **reveladas antes** de o Nando perceber | Cenário completo desde o 1º plano da porta | Opções `sign:false`, `bell:'none'` até a revelação | Regra "revelar só depois de perceber" |
+| 13 | Anéis de destaque adiantados em relação à fala | `wordAt(id,k)` com índice errado (0-based inclui palavras pequenas) | Índices corrigidos | **`checar_planos.js`** detecta k fora da frase; contar palavras |
+| 14 | `wordAt('A9', 9)` em frase de 9 palavras (Número Errado) | Off-by-one | Índice 8 | `checar_planos.js` (achado automático, ep.3) |
+| 15 | Câmera não chegava à janela do 82 | Cálculo do centro vertical ignorou o `SHIFT` | cy ajustado | Conferir plano final em quadro |
+| 16 | Dia da semana incoerente (app "sexta", roteiro "quinta/sexta") | Texto de UI fixo (`UI.lock`) diferente do roteiro | UI e calendário corrigidos; canon registra datas | `checar_roteiro.py` avisa dias da semana; canon |
+| 17 | Tempos de frase errados com `[long pause]` | Whisper erra pausas longas | `snap.py` (silêncio real) + correção manual | `04 §3`: conferir frases com pausa |
+| 18 | Personagem de pé **na frente** da mesa (Número Errado) | Ordem de camadas: mesa desenhada antes do personagem | `NE.kitchen` em `back`/`front` | `§5`: personagem atrás da mesa → mesa por cima |
+| 19 | Cadeira vazia cortava o seu Raimundo no enquadramento | Centro do `KIT.pz` no lado errado | Centro (300,640) | Folha de contato |
+| 20 | Texto do cartão final aparecia tarde | Atrasos de fade calculados para vídeo mais longo | Fades antecipados, cartão mais longo | Conferir último segundo |
+| 21 | Rosto "dois círculos" na troca para `happy` | Mistura de expressão com olho aberto e "arco" | Troca direta | `§5.8` |
+| 22 | Créditos de voz insuficientes | Saldo free tier limitado | Texto enxuto + info na tela + `estimate_only` | `CLAUDE.md` ElevenLabs; estimar antes |
+| 23 | `import fonte_roteiros` escrevia arquivos no diretório atual | Código no escopo do módulo | Rodar de `roteiros/` | `04 §Armadilhas` |
+| 24 | Push de tag/ramo recusado ("hung up") | Proxy bloqueia refs extras; quedas de rede | Tentar de novo com espera; usar commit-baseline | Laço de retry nos comandos |
+
+## Padrões que se repetem (o que estudar)
+- **Camadas/ordem** (#18, #6, #7): sempre desenhar fundo → personagem → móvel da frente → luz.
+- **Tempo × palavra** (#13, #14, #17): a fonte da verdade é a lista `WORDS`; automatizar a conferência.
+- **Estado do mundo** (#12, #16): o que o personagem sabe/viu deve guiar o que a imagem mostra, e datas devem vir do cânone.
+- **Texto em cena** (#8, #10, #11, #20): todo texto novo precisa de checagem de largura, sobreposição e sentido.

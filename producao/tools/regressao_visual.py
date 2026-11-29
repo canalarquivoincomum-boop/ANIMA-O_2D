@@ -16,6 +16,7 @@ ENGINE = os.path.join(RAIZ, "producao", "engine"); GOLD = os.path.join(RAIZ, "do
 # (história, tempos em segundos): cobrem gancho, personagens, cenário, inserts, UI, luz e final de cada episódio
 QUADROS = {
     "s1": [1.0, 3.5, 7.0, 16.0, 28.5, 31.0, 35.0, 41.0, 46.0, 57.0, 60.0, 65.5, 76.0, 83.0, 91.8, 97.0, 101.5, 105.0],
+    "s3": [0.5, 2.0, 4.0, 6.7, 9.7, 12.0, 15.0, 19.4, 22.0, 27.0, 30.5, 36.0, 38.0, 43.0, 47.5, 53.0, 57.0, 61.0, 65.0, 70.8, 73.0],
     "s2": [1.0, 4.2, 6.0, 9.4, 13.0, 20.8, 22.7, 26.0, 36.5, 45.0, 52.5, 58.5, 69.0, 73.4, 80.0, 86.5, 89.5, 91.8, 96.5, 101.5],
 }
 def renderizar(hist, tempos, saida):
