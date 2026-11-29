@@ -6,9 +6,31 @@ const C = (hex) => new THREE.Color(hex);
 const PAL = {
   sand: C(0xcdbd8a), wet: C(0x9c9068), mud: C(0x6a664c),
   grassA: C(0x5a8c38), grassB: C(0x7fa04b), grassC: C(0x9a9b50),
-  rock: C(0x84817b), snow: C(0xe9eef1),
+  rock: C(0x84817b), snow: C(0xe9eef1), dirt: C(0x8a7350),
 };
 const _c = new THREE.Color();
+
+// Textura de detalhe sem emendas (manchas suaves + granulado), em tons claros: multiplica as cores do relevo.
+function detailTexture(size = 256) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = size;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#d9d9d9'; g.fillRect(0, 0, size, size);
+  let seed = 12345; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  for (let i = 0; i < 520; i++) {
+    const x = rnd() * size, y = rnd() * size, r = 4 + rnd() * 26, dark = rnd() < 0.5, a = 0.05 + rnd() * 0.12;
+    for (const ox of [-size, 0, size]) for (const oy of [-size, 0, size]) {
+      const gr = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r);
+      gr.addColorStop(0, dark ? `rgba(70,70,60,${a})` : `rgba(255,255,255,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.fillRect(x + ox - r, y + oy - r, r * 2, r * 2);
+    }
+  }
+  const img = g.getImageData(0, 0, size, size), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (rnd() - 0.5) * 34; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(cv);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
 
 // Terreno em grade de alturas. 100% esculpível (modify) e consultável (heightAt, slopeAt).
 export class Terrain {
@@ -22,6 +44,7 @@ export class Terrain {
     this.h = new Float32Array(this.n * this.n);
     this.noise = new Noise2D(rng);
     this.noise2 = new Noise2D(rng);
+    this.traffic = new Float32Array(this.n * this.n); this.dirty = new Set(); this.tt = 0; this.decayT = 0;
     this.generate(cfg, rng);
     this.buildMesh();
   }
@@ -75,10 +98,14 @@ export class Terrain {
     this.geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     this.geometry.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
     this.geometry.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const uv = new Float32Array(n * n * 2);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { uv[(j * n + i) * 2] = (-half + i * cell) / 6; uv[(j * n + i) * 2 + 1] = (-half + j * cell) / 6; }
+    this.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     this.geometry.setIndex(new THREE.BufferAttribute(idx, 1));
     this.updateRegion(0, n - 1, 0, n - 1);
     this.geometry.computeBoundingSphere();
-    this.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0 });
+    const tex = detailTexture();
+    this.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0, map: tex, bumpMap: tex, bumpScale: 1.4 });
     this.mesh = new THREE.Mesh(this.geometry, this.material);
     this.mesh.receiveShadow = true;
     this.mesh.name = 'terrain';
@@ -106,7 +133,7 @@ export class Terrain {
         const l = Math.hypot(gx, 1, gz);
         nor[k] = gx / l; nor[k + 1] = 1 / l; nor[k + 2] = gz / l;
         const slope = Math.hypot(gx, gz);
-        this.colorAt(-half + i * cell, -half + j * cell, h, slope, _c);
+        this.colorAt(-half + i * cell, -half + j * cell, h, slope, _c, this.traffic[j * n + i]);
         col[k] = _c.r; col[k + 1] = _c.g; col[k + 2] = _c.b;
       }
     }
@@ -115,7 +142,7 @@ export class Terrain {
     this.geometry.attributes.color.needsUpdate = true;
   }
 
-  colorAt(x, z, h, slope, out) {
+  colorAt(x, z, h, slope, out, traffic = 0) {
     const wl = this.waterLevel;
     const v = this.noise2.fbm(x * 0.035, z * 0.035, 3) * 0.5 + 0.5;
     const w = this.noise.fbm(x * 0.012 + 20, z * 0.012, 3) * 0.5 + 0.5;
@@ -125,6 +152,7 @@ export class Terrain {
     out.lerp(PAL.mud, 1 - smooth(wl - 1.2, wl - 0.2, h));
     out.lerp(PAL.rock, smooth(0.42, 0.75, slope));
     out.lerp(PAL.snow, smooth(10.5, 12.5, h - slope * 4));
+    if (traffic > 3) out.lerp(PAL.dirt, smooth(3, 45, traffic) * 0.85 * (1 - smooth(wl + 0.3, wl - 0.5, h) * 0.5));
   }
 
   heightAt(x, z) {
@@ -147,6 +175,52 @@ export class Terrain {
   slopeAt(x, z) {
     const g = this.gradientAt(x, z, this._g || (this._g = { x: 0, z: 0 }));
     return Math.hypot(g.x, g.z);
+  }
+
+
+  // Trilhas: onde as pessoas andam muito, a grama some e o chão vira terra batida.
+  walk(x, z, dt) {
+    const i = Math.round((x + this.half) / this.cell), j = Math.round((z + this.half) / this.cell);
+    if (i < 0 || j < 0 || i >= this.n || j >= this.n) return;
+    const k = j * this.n + i, before = this.traffic[k];
+    this.traffic[k] = Math.min(90, before + dt * 1.2);
+    if (Math.floor(before / 4) !== Math.floor(this.traffic[k] / 4)) this.dirty.add(k);
+  }
+  trafficAt(x, z) {
+    const i = Math.round((x + this.half) / this.cell), j = Math.round((z + this.half) / this.cell);
+    if (i < 0 || j < 0 || i >= this.n || j >= this.n) return 0;
+    return this.traffic[j * this.n + i];
+  }
+  flushTraffic(dt) {
+    this.tt += dt; this.decayT += dt;
+    if (this.tt > 1.5 && this.dirty.size) {
+      this.tt = 0;
+      const col = this.geometry.attributes.color.array, n = this.n, cell = this.cell, half = this.half;
+      for (const k of this.dirty) {
+        const i = k % n, j = (k / n) | 0, x = -half + i * cell, z = -half + j * cell, h = this.h[k];
+        const gx = (this.at(i - 1, j) - this.at(i + 1, j)) / (2 * cell), gz = (this.at(i, j - 1) - this.at(i, j + 1)) / (2 * cell);
+        this.colorAt(x, z, h, Math.hypot(gx, gz), _c, this.traffic[k]);
+        col[k * 3] = _c.r; col[k * 3 + 1] = _c.g; col[k * 3 + 2] = _c.b;
+      }
+      this.dirty.clear(); this.geometry.attributes.color.needsUpdate = true;
+    }
+    if (this.decayT > 30) { this.decayT = 0; for (let k = 0; k < this.traffic.length; k++) { if (this.traffic[k] > 0) { this.traffic[k] *= 0.992; if (this.traffic[k] > 3) this.dirty.add(k); else if (this.traffic[k] < 3.2) this.dirty.add(k); } } }
+  }
+
+  // Ponto de margem (terra firme encostada na água) para pescar; wx,wz = direção da água.
+  findShore(x, z, maxR, rng) {
+    let best = null, bd = 1e9;
+    for (let i = 0; i < 320; i++) {
+      const a = rng.range(0, Math.PI * 2), r = rng.range(6, maxR), px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r;
+      if (!this.inBounds(px, pz, 10)) continue;
+      const dep = this.depthAt(px, pz);
+      if (dep > -0.12 || dep < -0.8 || this.slopeAt(px, pz) > 0.5) continue;
+      for (let k = 0; k < 8; k++) {
+        const ang = (k * Math.PI) / 4, wx = px + Math.cos(ang) * 3.5, wz = pz + Math.sin(ang) * 3.5;
+        if (this.depthAt(wx, wz) > 0.3) { if (r < bd) { bd = r; best = { x: px, z: pz, wx, wz }; } break; }
+      }
+    }
+    return best;
   }
 
   depthAt(x, z) { return this.waterLevel - this.heightAt(x, z); }

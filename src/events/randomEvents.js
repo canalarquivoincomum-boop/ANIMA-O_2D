@@ -44,7 +44,7 @@ export class RandomEvents {
       case 'rain':
         env.setWeather({ rain: 0.5, cloud: 0.8, fog: 0.1, wind: 0.35 }); this.rainEnds = c.clock.t + rng.range(100, 220);
         c.log({ icon: season === 3 ? '🌨️' : '🌧️', text: season === 3 ? 'Começou a nevar' : 'Começou a chover', key: 'rain', every: 30 });
-        this.reactPeople('🌧️', 0.5); break;
+        this.reactPeople('🌧️', 0.5); this.speakSome(season === 3 ? 'snow' : 'rain', 0.2); break;
       case 'snow':
         env.setWeather({ rain: 0.55, cloud: 0.85, fog: 0.15, wind: 0.2 }); this.rainEnds = c.clock.t + rng.range(120, 260);
         c.log({ icon: '❄️', text: 'A neve cobre o mundo em silêncio', key: 'snow', every: 30 }); break;
@@ -52,13 +52,13 @@ export class RandomEvents {
         env.setWeather({ rain: 0.95, cloud: 1, fog: 0.2, wind: 0.85 }); this.rainEnds = c.clock.t + rng.range(80, 170);
         this.storm = { next: rng.range(2, 6) };
         c.log({ icon: '⛈️', text: 'Uma tempestade se aproxima', key: 'storm', every: 30 });
-        this.reactPeople('😟', 0.6); break;
+        this.reactPeople('😟', 0.6); this.speakSome('storm', 0.35); break;
       case 'fog':
         env.setWeather({ rain: 0, cloud: 0.5, fog: 0.9, wind: 0.1 }); this.fogEnds = c.clock.t + rng.range(120, 260);
         c.log({ icon: '🌫️', text: 'Uma neblina densa cobre a aldeia', key: 'fog', every: 30 }); break;
       case 'wind':
         env.setWeather({ rain: 0, cloud: 0.4, fog: 0, wind: 1 }); this.windEnds = c.clock.t + rng.range(80, 160);
-        c.log({ icon: '💨', text: 'Um vento forte sopra sobre os campos', key: 'wind', every: 30 }); break;
+        c.log({ icon: '💨', text: 'Um vento forte sopra sobre os campos', key: 'wind', every: 30 }); this.speakSome('strongWind', 0.2); break;
       case 'star': this.shootingStar(); break;
       case 'eclipse': this.startEclipse(); break;
     }
@@ -87,7 +87,7 @@ export class RandomEvents {
       if (this.storm.next <= 0) {
         this.storm.next = c.rng.range(4, 14);
         const a = c.rng.range(0, Math.PI * 2), r = c.rng.range(8, 90);
-        env.strike(c.fire.x + Math.cos(a) * r, c.fire.z + Math.sin(a) * r, c.terrain);
+        const st = c.rng.pick(c.settlements); env.strike(st.x + Math.cos(a) * r, st.z + Math.sin(a) * r, c.terrain);
       }
     }
 
@@ -114,17 +114,23 @@ export class RandomEvents {
   }
 
   // Quem está acordado reage com um balão; traço de personalidade pondera quem reage.
+  // alguns acordados comentam o fenômeno na própria língua
+  speakSome(act, p = 0.35) {
+    const c = this.ctx, awake = c.people.filter((o) => !o.dead && !o.inside && o.pose !== 'sleep' && o.pose !== 'fall' && o.age >= 3);
+    for (const o of awake) if (c.rng.chance(p)) { c.later(c.rng.range(0.3, 3), () => { if (!o.dead) o.say(act, {}, c.near(o, 8)); }); }
+  }
+
   reactPeople(icon, p, trait) {
     const c = this.ctx;
     for (const o of c.people) {
-      if (o.pose === 'sleep' || o.pose === 'fall') continue;
+      if (o.dead || o.inside || o.pose === 'sleep' || o.pose === 'fall') continue;
       const w = trait ? 0.2 + o.traits[trait] * 0.8 : 1;
       if (c.rng.chance(p * w)) c.bubble(o, icon, 2.6 + c.rng.range(0, 1.5));
     }
   }
 
   flavor() {
-    const c = this.ctx, awake = c.people.filter((o) => o.pose !== 'sleep' && o.pose !== 'fall');
+    const c = this.ctx, awake = c.people.filter((o) => !o.dead && !o.inside && o.pose !== 'sleep' && o.pose !== 'fall');
     if (!awake.length) return;
     const o = c.rng.pick(awake), t = o.traits, h = c.clock.hour;
     const picks = [
@@ -150,8 +156,9 @@ export class RandomEvents {
     c.scene.add(line);
     this.star = { line, p: start, d: dir, life: 2.0, total: 2.0 };
     c.log({ icon: '🌠', text: 'Uma estrela cadente riscou o céu', key: 'star', every: 20 });
-    const witnesses = c.people.filter((o) => o.pose !== 'sleep' && o.pose !== 'fall');
+    const witnesses = c.people.filter((o) => !o.dead && !o.inside && o.pose !== 'sleep' && o.pose !== 'fall');
     for (const o of witnesses) { if (c.rng.chance(0.35 + o.traits.curiosity * 0.5)) { c.bubble(o, '😮', 3); o.lookAt = -0.4; } }
+    this.speakSome('star', 0.3);
     bus.emit('omen', { type: 'shooting_star', witnesses: witnesses.map((o) => o.id) });
   }
   updateStar(dt) {
@@ -170,6 +177,7 @@ export class RandomEvents {
     this.eclipseT = 70;
     c.log({ icon: '🌑', text: 'A luz do dia se apagou. Algo cobre o sol!', key: 'eclipse', every: 10 });
     for (const o of c.people) { if (o.pose === 'sleep') continue; c.bubble(o, c.rng.chance(0.5 + (1 - o.traits.courage) * 0.4) ? '😨' : '😮', 4); }
+    this.speakSome('sunGone', 0.4);
     bus.emit('omen', { type: 'eclipse', witnesses: c.people.map((o) => o.id) });
   }
 }

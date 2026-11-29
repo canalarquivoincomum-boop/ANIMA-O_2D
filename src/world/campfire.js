@@ -4,7 +4,7 @@ import { Body } from '../physics/physics.js';
 // Fogueira: o coração da aldeia. Luz bruxuleante, chamas animadas, tora e pedras ao redor.
 export class Campfire {
   constructor(scene, terrain, physics, x, z) {
-    this.x = x; this.z = z; this.lit = true; this.t = Math.random() * 10;
+    this.x = x; this.z = z; this.lit = true; this.t = Math.random() * 10; this.fuel = 8; this.game = null;
     const y = terrain.heightAt(x, z);
     this.group = new THREE.Group();
     this.group.position.set(x, y, z);
@@ -45,6 +45,15 @@ export class Campfire {
     physics.add(this.body);
   }
   setLit(v) { this.lit = v; }
+  feed(n) { this.fuel = Math.min(14, this.fuel + n); }
+  // Consome lenha: mais rápido à noite. Sem lenha, o fogo morre.
+  update2(dt, settlement) {
+    const h = settlement.game.clock.hour, night = h > 16.5 || h < 6.5;
+    const rate = night ? 1 / 85 : 1 / 240;
+    const wet = settlement.game.env.weather.rain > 0.5 ? 1.5 : 1;
+    this.fuel = Math.max(0, this.fuel - dt * rate * wet);
+    this.lit = this.fuel > 0;
+  }
   update(dt) {
     this.t += dt;
     const k = this.lit ? 1 : 0;

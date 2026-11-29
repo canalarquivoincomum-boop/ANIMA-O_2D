@@ -1,9 +1,7 @@
 # ANIMA-O 3D
 
-Uma aldeia 3D viva onde as pessoas têm corpo, genética e personalidade próprios, e você é o Deus que observa — ou interfere.
-
-> Estado atual: **Fase 1 + 2 (parcial)**. Mundo 3D, física, pessoas únicas com rotina, eventos aleatórios e ferramentas de Deus.
-> O plano completo (língua, família, doenças, política, religião…) está em [`docs/DESIGN.md`](docs/DESIGN.md).
+Uma aldeia 3D **viva**: cada pessoa tem corpo, genética, personalidade e vontades próprias, e a sociedade se organiza sozinha.
+Você é o Deus que observa — ou interfere. Eles não sabem que você existe.
 
 ## Rodar
 
@@ -12,54 +10,53 @@ npm install
 npm run dev        # abre em http://localhost:5173
 ```
 
-`?seed=123` na URL repete o mesmo mundo. Sem semente, cada visita é um mundo novo.
-A simulação roda toda no seu navegador: **não gasta créditos nem API**.
+`?seed=123` repete o mesmo mundo · `?q=low` (ou o seletor "Gráfico") para computadores mais fracos.
+Tudo roda no navegador: **não gasta créditos nem API**.
 
 ## Controles
 
 | Ação | Como |
 |---|---|
-| Girar câmera | botão direito + arrastar |
+| Girar a câmera | botão direito + arrastar |
 | Zoom | roda do mouse |
-| Mover | WASD / setas / botão do meio |
-| Girar ao redor | Q / E |
+| Mover | WASD / setas · Q/E giram |
+| Selecionar / seguir | clique numa pessoa · duplo clique ou `F` para seguir |
 | Pausar | Espaço |
-| Velocidade | 1 · 2 · 3 · 4 (1×, 4×, 16×, 64×) |
-| Seguir pessoa selecionada | F |
-| Pincel menor/maior | `[` / `]` |
-| Ferramenta Observar | V |
+| Velocidade | `1`–`5` (½×, 1×, 4×, 16×, 64×) |
+| Tradução das falas | `T` |
+| Dicionário da língua | `L` |
+| Pincel | `[` `]` |
+
+**Tempo:** 1 ano = 1 hora real a 1× · 1 dia = 12 minutos (5 dias por ano).
+
+## O que acontece na aldeia
+
+- **Trabalho de verdade, sem profissão de nascença.** Cortam árvores (viram toco; replantam mudas), colhem frutas, pescam, cozinham, alimentam a fogueira, constroem cabanas (você vê estacas → paredes → telhado), treinam, estudam, ensinam as crianças e cuidam dos bebês. O que cada um faz nasce das necessidades da aldeia + aptidão genética + personalidade. O "papel" (lenhador, cozinheira, professora…) **emerge** do que a pessoa mais faz.
+- **Crescem e evoluem com o tempo:** o corpo cresce com a idade; força, agilidade e condicionamento mudam com trabalho e treino; habilidades melhoram com a prática (e com quem ensina); o saber acumula.
+- **Vínculos:** afinidade, amizade, paixão, casamento, gravidez (a barriga cresce), nascimento (o nome vem da **língua deles** e tem significado: "Chuva", "Estrela"…), parentesco completo, luto e sepultamento.
+- **Língua própria com tradução.** Ninguém programou o vocabulário: cada um inventa palavras e todos vão se alinhando pela conversa (jogo de nomear). A gramática (ordem das palavras, negação, adjetivo) é sorteada por mundo. Os balões mostram a fala e, embaixo, a tradução. Dicionário em `L`.
+- **Drama social:** quem trabalha e vê outros parados vai acumulando ressentimento → cobra → o cobrado sente vergonha e vai ajudar, ou reage mal e brigam. Amigos tomam partido.
+- **Política:** a aldeia escolhe um líder por respeito (competência, idade, afeto) e reelege de tempos em tempos. Insatisfeitos (com a vida, o líder, as brigas) podem **partir com familiares e amigos para fundar outra aldeia**.
+- **Descobertas:** estudiosos geram pesquisa; surgem tecelagem e tingimento (as roupas mudam). Um gênio raro (~1/350 nascimentos) acelera tudo.
+- **Mundo vivo:** dia/noite, estações, chuva/neve, tempestades com raios, eclipse, estrela cadente, trilhas que se formam onde se anda, pássaros e borboletas.
 
 ## Mão de Deus
 
-- **Terreno:** subir, baixar, nivelar, suavizar (arraste com o botão esquerdo).
-- **Natureza:** plantar árvore, pôr pedra, remover (segure para espalhar).
-- **Objetos:** bola, tronco, rochedo. Têm massa, rolam ladeira abaixo e as pessoas os empurram.
-- **Divino:** empurrão (onda de choque) e raio.
-- **Clima e sinais:** chuva, tempestade, neblina, vento, estrela cadente, eclipse.
-- **Era:** troca as roupas de todos (pele → fibra → tingimento).
-
-Clique em uma pessoa para ver corpo, genética, personalidade e parentes.
-
-## O que já existe
-
-- Terreno esculpível, água, floresta, pedras, grama ao vento, dia/noite, estações, chuva/neve, raios, vaga-lumes.
-- **Física:** colisões com massa (pessoas, árvores, pedras, troncos, bola), atrito, quique, objetos rolando em ladeiras, quedas e tropeços com consequências.
-- **Pessoas:** genética diploide (filhos herdam e mutam), altura/peso/força/agilidade por sexo e idade, cabelo, barba, roupa por era, personalidade herdável, rotina própria (dormir, passear, descansar, brincar, reunir-se à noite, rir).
-- **Famílias:** pais e filhos geneticamente relacionados, com sobrenome.
-- **Eventos aleatórios** que viram "sinais" (`omen`) para a futura religião.
-- **Tempo:** 1 ano = 1 hora real (a 1×); dia = 150 s.
+Esculpir terreno · plantar árvores/arbustos/pedras · remover · soltar bola/tronco/rochedo · empurrão · raio · chuva, tempestade, neblina, vento, estrela cadente, eclipse. Clique numa pessoa para ver necessidades, personalidade, **vínculos**, **habilidades** e **memórias**.
 
 ## Estrutura
 
 ```
 src/
-  config.js        parâmetros globais (tempo, mundo, física)
-  game.js          orquestra tudo: loop, câmera, entrada, ferramentas
-  core/            rng com semente, relógio, barramento de eventos
-  world/           terreno, ambiente (céu/clima), vegetação, props, fogueira
-  physics/         corpos, colisões, spatial hash
-  people/          genoma, fenótipo, corpo 3D, cérebro, população
-  language/        fonologia (nomes; futura língua)
-  events/          eventos aleatórios
-  ui/              painéis, balões, diário
+  game.js            orquestra tudo (loop, câmera, ferramentas, assentamentos)
+  core/              rng com semente, relógio, barramento de eventos
+  world/             terreno, ambiente, vegetação/água, props (árvores, arbustos, túmulos), fauna, fogueira, assentamento/cabanas
+  physics/           corpos, colisões, spatial hash
+  people/            genoma, fenótipo, corpo 3D articulado, tarefas, cérebro, vida social (união/nascimento/morte/política), população
+  language/          fonologia e língua (vocabulário emergente, gramática, atos de fala)
+  events/            eventos aleatórios (clima, sinais no céu)
+  render/            pós-processamento (brilho, vinheta)
+  ui/                painéis, balões de fala, dicionário
 ```
+
+Veja [`docs/DESIGN.md`](docs/DESIGN.md) para o roadmap e as decisões de design.

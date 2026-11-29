@@ -106,21 +106,52 @@ export class Grass {
   invalidate() { this.center.set(1e9, 0, 1e9); }
 }
 
-// ---- Água ----
+// ---- Água: cor e transparência pela profundidade, ondulação animada, borda de espuma ----
+function waveTexture(size = 256) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = size;
+  const g = cv.getContext('2d'), img = g.createImageData(size, size), d = img.data;
+  const h = (x, y) => { let v = 0; const T = Math.PI * 2 / size; for (const [kx, ky, a, ph] of [[3, 2, 1, 0.3], [5, -4, 0.6, 1.2], [-7, 6, 0.4, 2.1], [9, 3, 0.25, 0.7], [2, 8, 0.3, 1.9]]) v += a * Math.sin((kx * x + ky * y) * T + ph); return v; };
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const e = 1, dx = (h(x + e, y) - h(x - e, y)) * 0.8, dy = (h(x, y + e) - h(x, y - e)) * 0.8;
+    const i = (y * size + x) * 4; d[i] = 128 - dx * 40; d[i + 1] = 128 - dy * 40; d[i + 2] = 255; d[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(60, 60);
+  return t;
+}
 export class Water {
   constructor(terrain, env) {
-    const g = new THREE.PlaneGeometry(9000, 9000, 1, 1);
-    g.rotateX(-Math.PI / 2);
-    this.mat = new THREE.MeshStandardMaterial({ color: 0x2f7fa0, transparent: true, opacity: 0.78, roughness: 0.18, metalness: 0.1 });
+    this.terrain = terrain; this.env = env; this.t = 0; this.dirty = 0;
+    this.tex = waveTexture();
+    this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, transparent: true, roughness: 0.14, metalness: 0.05, normalMap: this.tex, normalScale: new THREE.Vector2(0.35, 0.35), depthWrite: false });
+    const seg = 100, size = terrain.size, g = new THREE.PlaneGeometry(size, size, seg, seg).rotateX(-Math.PI / 2);
+    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 4), 4));
+    this.geo = g;
     this.mesh = new THREE.Mesh(g, this.mat);
-    this.mesh.position.y = terrain.waterLevel;
-    this.mesh.receiveShadow = true;
-    this.env = env; this.t = 0;
+    this.mesh.position.y = terrain.waterLevel; this.mesh.receiveShadow = true; this.mesh.renderOrder = 1;
+    // oceano profundo além da borda do mapa
+    const far = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x0f3550, roughness: 0.2, normalMap: this.tex, normalScale: new THREE.Vector2(0.25, 0.25) }));
+    far.position.y = terrain.waterLevel - 0.35; this.far = far; this.mesh.add(far);
+    this.refresh();
   }
+  refresh() {
+    const T = this.terrain, p = this.geo.attributes.position, c = this.geo.attributes.color;
+    for (let i = 0; i < p.count; i++) {
+      const d = T.waterLevel - T.heightAt(p.getX(i), p.getZ(i));
+      const t = Math.min(1, Math.max(0, d / 5)), s = t * t * (3 - 2 * t);
+      const foam = d > -0.35 && d < 0.35 ? 1 - Math.abs(d) / 0.35 : 0;
+      c.setXYZ(i, 0.2 - 0.17 * s + foam * 0.55, 0.62 - 0.46 * s + foam * 0.35, 0.62 - 0.27 * s + foam * 0.3);
+      c.setW(i, d < -0.35 ? 0 : Math.min(0.95, 0.28 + 0.7 * s + foam * 0.3));
+    }
+    c.needsUpdate = true;
+  }
+  invalidate() { this.dirty = performance.now(); }
   update(dt) {
     this.t += dt;
-    this.mesh.position.y = this.env ? 0 + Math.sin(this.t * 0.7) * 0.03 : 0;
-    const day = this.env.dayFactor;
-    this.mat.color.setRGB(0.12 + 0.05 * day, 0.4 * (0.4 + 0.6 * day), 0.55 * (0.4 + 0.6 * day));
+    this.tex.offset.set(this.t * 0.004, this.t * 0.0027);
+    this.mesh.position.y = this.terrain.waterLevel + Math.sin(this.t * 0.7) * 0.03;
+    const day = this.env.dayFactor, b = 0.3 + 0.7 * day;
+    this.mat.color.setRGB(b, b, b);
+    if (this.dirty && performance.now() - this.dirty > 400) { this.dirty = 0; this.refresh(); }
   }
 }

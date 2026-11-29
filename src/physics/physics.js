@@ -21,6 +21,7 @@ export class Body {
     this.owner = o.owner || null;
     this.grounded = true;
     this.inWater = false;
+    this.ghost = false;     // fantasma: não colide (ex.: dentro da cabana, no colo)
   }
   get speed() { return Math.hypot(this.vx, this.vz); }
 }
@@ -128,11 +129,12 @@ export class Physics {
         else { nx = b.x; nz = b.z; b.vx = 0; b.vz = 0; }
       }
       b.x = nx; b.z = nz;
-      this.dynHash.insert(b);
+      if (!b.ghost) this.dynHash.insert(b);
     }
 
     // colisões dinâmico x dinâmico e dinâmico x estático
     for (const a of dyn) {
+      if (a.ghost) continue;
       this.dynHash.forNear(a.x, a.z, (o) => { if (o !== a && a.id_ < o.id_) this.resolve(a, o); });
       this.staticHash.forNear(a.x, a.z, (o) => this.resolve(a, o));
     }

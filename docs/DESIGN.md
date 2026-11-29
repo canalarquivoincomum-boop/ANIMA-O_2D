@@ -18,7 +18,7 @@ Princípios:
 ## Tempo
 
 - 1 ano = 3600 s a 1× (1 hora real). Uma vida de ~60 anos = ~2,5 dias reais. 30 dias reais ≈ 720 anos ≈ 12 gerações.
-- Calendário estilizado: dia = 150 s ⇒ 24 dias por ano. (Dia de 10 s seria curto demais para assistir a rotina.)
+- Calendário estilizado: **dia = 720 s (12 min) ⇒ 5 dias por ano**. Dias longos deixam as tarefas (cortar uma árvore, construir uma cabana) durarem o bastante para serem assistidas.
 - Velocidades 1×/4×/16×/64×. O computador precisa ficar ligado; um modo de "recuperar tempo perdido" é uma ideia futura.
 
 ## Roadmap
@@ -26,15 +26,15 @@ Princípios:
 | # | Fase | Estado |
 |---|---|---|
 | 1 | Mundo 3D: terreno esculpível, luz, dia/noite, clima, câmera de Deus, física | **feito** |
-| 2 | Habitantes: genética, corpo, aparência, rotina, riso, tropeços, eventos aleatórios | **base feita** (faltam necessidades/emoções/memória/conflitos sociais) |
-| 3 | Língua própria com tradução (jogo de nomear; dicionário e legendas) | planejado |
-| 4 | Família: nascimento, nomes com significado, relacionamentos, parentesco/sobrenomes por cultura, mortalidade infantil, defeitos genéticos por consanguinidade, gênio raro | genoma e árvore já existem; falta o ciclo de vida |
-| 5 | Ecossistema: animais diversos, insetos (LOD: de perto indivíduos, de longe populações) | planejado |
-| 6 | Doenças: patógenos (contato, água, insetos); eles *aprendem* a identificar e tratar por tentativa e erro | planejado |
-| 7 | Civilização: fogo, cabanas, habilidades que se desenvolvem, ensino, exploradores (quem quer ver o mundo parte) | planejado |
-| 8 | Política: liderança por respeito/força/carisma, negociação, insatisfação → êxodo → micro-vilas → cidades | planejado |
-| 9 | Crença: oração atendida → atribuição de causa → ritual → templo → igreja | planejado (hook `omen` já existe) |
-| 10 | Opcional: LLM nos momentos-chave; salvar/carregar; modo "recuperar tempo" | planejado |
+| 2 | Habitantes: necessidades, humor, rotina, trabalho (tarefas), conflitos sociais | **feito** (v0.2) |
+| 3 | Língua própria com tradução (jogo de nomear, gramática, dicionário) | **feito** (vocabulário + frases; gramática simples) |
+| 4 | Família: união, gravidez, nascimento com nome, parentesco, mortalidade, luto, gênio raro | **feito** (falta consanguinidade com defeitos além de "frágil") |
+| 5 | Ecossistema: animais diversos, caça, cadeia alimentar, insetos | **parcial** (só pássaros e borboletas decorativos) |
+| 6 | Doenças: contágio, identificação e cura por tentativa e erro, mosquitos | planejado |
+| 7 | Civilização: fogo, cabanas, ofícios, ensino, descobertas, exploradores | **feito** (tecelagem/tingimento; outras técnicas por vir) |
+| 8 | Política: líder por respeito, eleições, êxodo e novas aldeias | **feito** (base); faltam diplomacia/comércio/guerra entre aldeias |
+| 9 | Crença: oração atendida → ritual → templo → igreja | planejado (o sinal `omen` já existe) |
+| 10 | Opcional: LLM nos momentos-chave; salvar/carregar; recuperar tempo | planejado |
 
 ## Decisões por sistema
 
@@ -80,3 +80,21 @@ Não há (nem se sabe criar) consciência real. O que existe: objetivos, crença
 - `Phonology` — nomes hoje, vocabulário amanhã.
 - `Person.parents/partner/children` — árvore genealógica.
 - `RandomEvents.catalog()` — adicionar acontecimentos é uma entrada na lista.
+
+## Como a vida emerge (v0.2)
+
+- **Necessidades** (saciedade, energia, companhia, diversão) + saúde + humor. Fome crítica interrompe qualquer tarefa; dormir tem horário próprio por pessoa (cronótipo + preguiça).
+- **Demanda da aldeia** (`Settlement.computeDemand`): comida, lenha, cozinha, fogo, obra, cuidado, ensino… de 0 a 1.
+- **Escolha de tarefa** (`Brain.choose`): utilidade = demanda × aptidão × (1 − preguiça) × inércia do que já faz, sorteada com peso quadrático — cada pessoa é diferente e os ofícios emergem. Crianças brincam, acompanham adultos e aprendem; idosos ensinam e cozinham; gestantes e quem carrega bebê evitam esforço pesado.
+- **Tarefas** (`people/tasks.js`): cada uma é uma máquina de estados com animação própria (machado, cesta, vara de pescar, martelo, concha, pedra de treino…). Usam recursos reais do mundo (árvores, arbustos, estoque, fogueira, cabana em obras).
+- **Vínculos** (`relations.js`): afinidade, confiança, paixão por par (assimétricos); parentesco por ancestrais (coeficiente r).
+- **Conflito** (`brain.resentment` + `life.confrontResolve`): ressentimento por "carga injusta" → cobrança → vergonha (ajuda) ou briga; amigos tomam partido.
+- **Vida** (`life.js`): gravidez, parto (risco ligado à saúde e consanguinidade), nome com significado vindo da língua, morte por idade/fome/raio, luto, sepultamento, eleição, êxodo.
+- **Língua** (`language/language.js`): ~85 conceitos, atos de fala com tradução, jogo de nomear com inibição lateral; gramática sorteada por mundo.
+
+## Limites conhecidos
+
+- Ainda não há doenças, caça, animais "de verdade" nem religião.
+- A língua tem vocabulário e frases curtas; gramática rica emergente é problema de pesquisa em aberto.
+- Sem consciência real: há objetivos, memória, valores e decisões a partir do estado de cada um, sem roteiro.
+- Cada mundo é diferente (semente aleatória); parâmetros de equilíbrio (fome, produção, pesquisa) podem pedir ajuste fino.

@@ -20,7 +20,8 @@ export function growth(age) {
 }
 
 // Corpo concreto de uma pessoa numa idade: tamanho, peso, força, velocidade.
-export function phenotype(genome, age) {
+export function phenotype(genome, age, o = {}) {
+  const fit = o.fitness ?? 0.4, frail = o.frail ? 0.85 : 1;
   const male = genome.sex === 'M';
   const g = (n) => gene(genome, n);
   const adultH = male ? lerp(1.6, 1.93, g('height')) : lerp(1.47, 1.78, g('height'));
@@ -28,12 +29,12 @@ export function phenotype(genome, age) {
   const heightM = adultH * fr;
   const adultBmi = lerp(18.2, 31, g('build')) * (male ? 1.02 : 0.97);
   const bmi = lerp(15.2, adultBmi, smooth(1, 17, age));
-  const mass = bmi * heightM * heightM;
+  const mass = bmi * heightM * heightM * (1 + 0.07 * (fit - 0.4));
   const radius = clamp(0.075 + 0.17 * Math.sqrt(mass / 62) * (heightM / 1.7) ** 0.35, 0.1, 0.42);
   const elder = 1 - smooth(55, 88, age) * 0.55;
-  const strength = clamp((0.25 + g('vigor') * 0.75) * (male ? 1.15 : 0.9) * Math.pow(mass / 70, 0.67) * fr * fr * elder * 70, 3, 140); // kg que consegue erguer
+  const strength = clamp((0.25 + g('vigor') * 0.75) * (male ? 1.15 : 0.9) * Math.pow(mass / 70, 0.67) * fr * fr * elder * (0.75 + 0.5 * fit) * frail * 70, 3, 140); // kg que consegue erguer
   const agility = clamp((0.3 + g('agility') * 0.7) * (0.6 + 0.4 * fr) * elder);
-  const walkSpeed = clamp((1.05 + 0.5 * g('agility') + 0.25 * g('vigor')) * (0.55 + 0.45 * fr) * (0.55 + 0.45 * elder), 0.5, 1.9);
+  const walkSpeed = clamp((1.05 + 0.5 * g('agility') + 0.25 * g('vigor')) * (0.55 + 0.45 * fr) * (0.55 + 0.45 * elder) * (0.92 + 0.1 * fit) * (frail > 0.9 ? 1 : 0.9), 0.5, 1.9);
   const grey = smooth(44, 75, age);
   return {
     sex: genome.sex, age, adultH, growth: fr, heightM, mass, bmi, radius, strength, agility, walkSpeed,
@@ -55,10 +56,13 @@ export function makeLook(genome, rng) {
   let acc = 0, hairStyle = table[0][0];
   for (const [s, w] of table) { acc += w; if (roll <= acc) { hairStyle = s; break; } }
   const beard = genome.sex === 'M' && g('beard') > 0.52 ? (rng.chance(0.5) ? 'full' : 'goatee') : 'none';
-  const hue = (g('taste') + rng.gauss(0, 0.06) + 1) % 1;
+  // tinturas naturais: o gosto herdado puxa a escolha, mas há sempre variedade
+  const DYES = [[0.1, 0.62, 0.45], [0.01, 0.55, 0.38], [0.62, 0.5, 0.32], [0.3, 0.4, 0.33], [0.12, 0.82, 0.5], [0.82, 0.35, 0.3], [0.5, 0.45, 0.33], [0.07, 0.4, 0.28], [0.97, 0.5, 0.55], [0.1, 0.25, 0.75], [0.7, 0.3, 0.45], [0.03, 0.75, 0.45]];
+  const d = DYES[Math.floor(clamp(g('taste') * 0.5 + rng.float() * 0.5) * DYES.length) % DYES.length];
+  const dyeB = DYES[(DYES.indexOf(d) + 3 + rng.int(0, 5)) % DYES.length];
   return {
     hairStyle, beard,
-    cloth: { hue, sat: rng.range(0.28, 0.65), light: rng.range(0.32, 0.55), accentHue: (hue + 0.45 + rng.gauss(0, 0.05) + 1) % 1 },
+    cloth: { hue: d[0], sat: clamp(d[1] + rng.gauss(0, 0.05), 0.1, 0.9), light: clamp(d[2] + rng.gauss(0, 0.05), 0.2, 0.8), accentHue: dyeB[0] },
     leather: rng.range(0.28, 0.42),
     cape: rng.chance(0.45),
   };
