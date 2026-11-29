@@ -1,38 +1,30 @@
-O ÁUDIO DE DOMINGO — TEXTO PARA GRAVAÇÃO (Número Errado, episódio 1)
-Voz: narradora Lia (28 anos, ironia seca, cansada, gentil). SEU RAIMUNDO aparece só em áudios (voz de idoso, devagar).
+O ÁUDIO DE DOMINGO — TEXTO FINAL (versão econômica gravada)
+Vozes: Lia = Sofia - Natural & Expressiva (n2a9VtkZLl8j1FSXHsL7) · seu Raimundo = Manoel Lopes (zoe2cQFqDDW4DteHDEWI) · modelo eleven_v4, texto puro (sem tags), 1 geração por voz.
 ------------------------------------------------------------------------------
 
-== ATO 1 GANCHO ==
-N01  Todo domingo, às sete da manhã, um número que eu não conheço me manda um áudio.   (seco, direto)
-N02  Hoje chegou o duzentos e quarenta.   (baixa a voz em 'duzentos e quarenta')
-N03  Eu nunca abri nenhum.   (admissão)
+A1  Todo domingo, às sete da manhã, um número que eu não conheço me manda um áudio.
+A2  Hoje chegou o duzentos e quarenta.
+A3  Eu nunca abri nenhum.
+A4  Eu abri.
+R1  SEU RAIMUNDO (áudio): Filha, hoje o bolo de milho deu certo.
+A5  Um homem velho, falando devagar, como quem ensaia antes de ligar.
+R2  SEU RAIMUNDO (áudio): Faz cinco anos que você não atende. A mamãe deixou a receita. Se um dia você voltar, tem bolo.
+A6  Duzentos e quarenta domingos.
+A7  Nenhuma resposta.
+A8  Eu podia bloquear. Ou responder.
+A9  Respondi: senhor, acho que o senhor errou o número.
+R3  SEU RAIMUNDO (áudio): Eu sei que não é ela. Mas mandar pra ninguém é pior.
+A10  Aquele número tinha sido da filha dele. Agora era meu.
+A11  Achei o perfil dela.
+A12  Escrevi: seu pai manda um áudio por domingo para um número que foi seu. Posso te mostrar?
+V1  ANA (mensagem): Pode.
+A13  Mandei os duzentos e quarenta.
+A14  No domingo seguinte, às sete, meu celular vibrou. Um áudio. Do número dele.
+R4  SEU RAIMUNDO (áudio): Hoje o bolo tem dois pratos. Obrigado, moça do número errado.
+A15  O número estava errado. Eu, não.
 
-== ATO 2 APOSTA ==
-N04  Achei que fosse golpe. Silenciei e segui a vida.   (indiferente)
-N05  Mas neste domingo o celular mostrou o começo da transcrição.   (curiosidade)
-N06  SEU RAIMUNDO: Filha, hoje o bolo de milho deu certo.   (voz de idoso, alegria contida)
-N07  Eu abri.   (curto)
-
-== ATO 3 ESCALADA ==
-N08  Dois minutos e catorze de um homem velho, falando devagar, como quem ensaia antes de ligar.   (pensativa)
-N09  SEU RAIMUNDO: Faz cinco anos que você não atende. A mamãe deixou a receita, e hoje eu consegui. Se um dia você voltar, tem bolo.   (voz trêmula, sem drama)
-N10  Voltei no histórico: duzentos e quarenta áudios, um por domingo. Nenhuma resposta.   (cada número separado)
-N11  Eu podia bloquear. Ou responder.   (dilema; a última frase mais baixa)
-
-== ATO 4 VIRADA ==
-N12  Respondi: senhor, acho que o senhor errou o número.   (educada)
-N13  Apareceu gravando áudio por um minuto inteiro.   (suspense)
-N14  SEU RAIMUNDO: Eu sei que não é ela. Mas mandar pra ninguém é pior.   (a frase central; devagar)
-N15  Aquele número tinha sido da filha dele. Agora era meu.   (percebendo)
-
-== ATO 5 ESCOLHA ==
-N16  Pedi o nome da filha. Achei o perfil dela em cinco minutos.   (decidida)
-N17  Escrevi: seu pai manda um áudio por domingo para um número que foi seu. Posso te mostrar?   (cuidado, pedindo licença)
-N18  Passaram quarenta minutos.   (pausa longa depois)
-N19  ANA: Pode.   (uma palavra)
-
-== ATO 6 FINAL ==
-N20  Mandei os duzentos e quarenta, um por um.   (suave)
-N21  No domingo seguinte, às sete, meu celular vibrou. Um áudio. Do número dele.   (respira)
-N22  SEU RAIMUNDO: Hoje o bolo tem dois pratos. Obrigado, moça do número errado.   (emocionado, baixa)
-N23  O número estava errado. Eu, não.   (a última; deixa cair)
+NA TELA (cortado da fala para caber nos créditos):
+- 'Neste domingo a prévia mostrava as primeiras palavras' → notificação com a prévia da transcrição
+- 'Apareceu gravando áudio por um minuto inteiro' → indicador 'gravando áudio…' com cronômetro
+- 'Passaram quarenta minutos' → relógio girando '40 minutos' + 'visualizado'
+- ANA: 'Pode.' → balão de texto (sem voz)

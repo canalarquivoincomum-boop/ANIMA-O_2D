@@ -1,0 +1,189 @@
+{
+ "duracao_max": 95,
+ "cauda": 1.4,
+ "frases": [
+  {
+   "id": "A1",
+   "voz": "lia",
+   "texto": "Todo domingo, às sete da manhã, um número que eu não conheço me manda um áudio."
+  },
+  {
+   "id": "A2",
+   "voz": "lia",
+   "texto": "Hoje chegou o duzentos e quarenta."
+  },
+  {
+   "id": "A3",
+   "voz": "lia",
+   "texto": "Eu nunca abri nenhum."
+  },
+  {
+   "id": "A4",
+   "voz": "lia",
+   "texto": "Eu abri."
+  },
+  {
+   "id": "R1",
+   "voz": "raimundo",
+   "texto": "Filha, hoje o bolo de milho deu certo."
+  },
+  {
+   "id": "A5",
+   "voz": "lia",
+   "texto": "Um homem velho, falando devagar, como quem ensaia antes de ligar."
+  },
+  {
+   "id": "R2",
+   "voz": "raimundo",
+   "texto": "Faz cinco anos que você não atende. A mamãe deixou a receita. Se um dia você voltar, tem bolo."
+  },
+  {
+   "id": "A6",
+   "voz": "lia",
+   "texto": "Duzentos e quarenta domingos."
+  },
+  {
+   "id": "A7",
+   "voz": "lia",
+   "texto": "Nenhuma resposta."
+  },
+  {
+   "id": "A8",
+   "voz": "lia",
+   "texto": "Eu podia bloquear. Ou responder."
+  },
+  {
+   "id": "A9",
+   "voz": "lia",
+   "texto": "Respondi: senhor, acho que o senhor errou o número."
+  },
+  {
+   "id": "R3",
+   "voz": "raimundo",
+   "texto": "Eu sei que não é ela. Mas mandar pra ninguém é pior."
+  },
+  {
+   "id": "A10",
+   "voz": "lia",
+   "texto": "Aquele número tinha sido da filha dele. Agora era meu."
+  },
+  {
+   "id": "A11",
+   "voz": "lia",
+   "texto": "Achei o perfil dela."
+  },
+  {
+   "id": "A12",
+   "voz": "lia",
+   "texto": "Escrevi: seu pai manda um áudio por domingo para um número que foi seu. Posso te mostrar?"
+  },
+  {
+   "id": "V1",
+   "voz": "visual",
+   "texto": "ANA (mensagem): Pode."
+  },
+  {
+   "id": "A13",
+   "voz": "lia",
+   "texto": "Mandei os duzentos e quarenta."
+  },
+  {
+   "id": "A14",
+   "voz": "lia",
+   "texto": "No domingo seguinte, às sete, meu celular vibrou. Um áudio. Do número dele."
+  },
+  {
+   "id": "R4",
+   "voz": "raimundo",
+   "texto": "Hoje o bolo tem dois pratos. Obrigado, moça do número errado."
+  },
+  {
+   "id": "A15",
+   "voz": "lia",
+   "texto": "O número estava errado. Eu, não."
+  }
+ ],
+ "linha_do_tempo": [
+  {
+   "id": "A1",
+   "pausa": 0.0
+  },
+  {
+   "id": "A2",
+   "pausa": 0.3
+  },
+  {
+   "id": "A3",
+   "pausa": 0.35
+  },
+  {
+   "id": "A4",
+   "pausa": 0.55
+  },
+  {
+   "id": "R1",
+   "pausa": 0.45
+  },
+  {
+   "id": "A5",
+   "pausa": 0.4
+  },
+  {
+   "id": "R2",
+   "pausa": 0.35
+  },
+  {
+   "id": "A6",
+   "pausa": 0.6
+  },
+  {
+   "id": "A7",
+   "pausa": 0.28
+  },
+  {
+   "id": "A8",
+   "pausa": 0.35
+  },
+  {
+   "id": "A9",
+   "pausa": 0.55
+  },
+  {
+   "id": "R3",
+   "pausa": 1.1
+  },
+  {
+   "id": "A10",
+   "pausa": 0.55
+  },
+  {
+   "id": "A11",
+   "pausa": 0.55
+  },
+  {
+   "id": "A12",
+   "pausa": 0.25
+  },
+  {
+   "id": "V1",
+   "pausa": 0.3,
+   "dur": 3.0
+  },
+  {
+   "id": "A13",
+   "pausa": 0.45
+  },
+  {
+   "id": "A14",
+   "pausa": 0.4
+  },
+  {
+   "id": "R4",
+   "pausa": 0.55
+  },
+  {
+   "id": "A15",
+   "pausa": 0.8
+  }
+ ]
+}

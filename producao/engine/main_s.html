@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style>
-<script>const SQ=new URLSearchParams(location.search).get('s')||'1';['lib','ch','sets','world','sets3','ui3','data_s'+SQ,'rider','lot4','kit','story_v3','s'+SQ].forEach(n=>document.write('<script src="'+n+'.js"><\/script>'));</script></head>
+<script>const SQ=new URLSearchParams(location.search).get('s')||'1';['lib','ch','sets','world','sets3','ui3','data_s'+SQ,'rider','lot4','kit','kit_ne','story_v3','s'+SQ].forEach(n=>document.write('<script src="'+n+'.js"><\/script>'));</script></head>
 <body><div id="r"></div><script>
 const W0=576,H0=1024, SC = window.innerWidth/576; const {SHOTS}=STORYX; const {clamp,lerp,E,f,noise1}=L;
 const Q=new URLSearchParams(location.search); const DBG=Q.get('dbg')||''; const NOCAM=Q.get('nocam')==='1', NOCAP=Q.get('nocap')==='1';
@@ -22,7 +22,7 @@ function captions(t){
   if(!ch) return '';
   const words=ch.map(i=>Wd[i]); const txt=words.map(w=>clean(w.w)); const widths=txt.map(s=>cv.measureText(s).width+4), total=widths.reduce((a,b)=>a+b,0)+SP*(txt.length-1);
   let x=288-total/2; let out='';
-  txt.forEach((s,k)=>{ const act=t>=words[k].ini-0.02 && (k===txt.length-1 || t<words[k+1].ini-0.02); const wc=act?'#ffc93c':'#ffffff';
+  txt.forEach((s,k)=>{ const act=t>=words[k].ini-0.02 && (k===txt.length-1 || t<words[k+1].ini-0.02); const wc=act?(words[k].c?'#ffffff':'#ffc93c'):(words[k].c||'#ffffff');
     out+=`<text x="${f(x+widths[k]/2)}" y="850" text-anchor="middle" font-family="Inter" font-weight="800" font-size="${size}" fill="${wc}" stroke="#1a2038" stroke-width="9" stroke-linejoin="round" paint-order="stroke">${s}</text>`; x+=widths[k]+SP; });
   return out;
 }

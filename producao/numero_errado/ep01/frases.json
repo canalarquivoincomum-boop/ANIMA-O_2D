@@ -1,0 +1,145 @@
+{
+ "dur": 72.795,
+ "frases": [
+  {
+   "id": "A1",
+   "voz": "lia",
+   "texto": "Todo domingo, às sete da manhã, um número que eu não conheço me manda um áudio.",
+   "ini": 0.0,
+   "fim": 4.882
+  },
+  {
+   "id": "A2",
+   "voz": "lia",
+   "texto": "Hoje chegou o duzentos e quarenta.",
+   "ini": 5.182,
+   "fim": 7.344
+  },
+  {
+   "id": "A3",
+   "voz": "lia",
+   "texto": "Eu nunca abri nenhum.",
+   "ini": 7.694,
+   "fim": 9.016
+  },
+  {
+   "id": "A4",
+   "voz": "lia",
+   "texto": "Eu abri.",
+   "ini": 9.566,
+   "fim": 10.107
+  },
+  {
+   "id": "R1",
+   "voz": "raimundo",
+   "texto": "Filha, hoje o bolo de milho deu certo.",
+   "ini": 10.557,
+   "fim": 13.33
+  },
+  {
+   "id": "A5",
+   "voz": "lia",
+   "texto": "Um homem velho, falando devagar, como quem ensaia antes de ligar.",
+   "ini": 13.73,
+   "fim": 17.898
+  },
+  {
+   "id": "R2",
+   "voz": "raimundo",
+   "texto": "Faz cinco anos que você não atende. A mamãe deixou a receita. Se um dia você voltar, tem bolo.",
+   "ini": 18.248,
+   "fim": 24.577
+  },
+  {
+   "id": "A6",
+   "voz": "lia",
+   "texto": "Duzentos e quarenta domingos.",
+   "ini": 25.177,
+   "fim": 27.994
+  },
+  {
+   "id": "A7",
+   "voz": "lia",
+   "texto": "Nenhuma resposta.",
+   "ini": 28.274,
+   "fim": 29.415
+  },
+  {
+   "id": "A8",
+   "voz": "lia",
+   "texto": "Eu podia bloquear. Ou responder.",
+   "ini": 29.765,
+   "fim": 32.049
+  },
+  {
+   "id": "A9",
+   "voz": "lia",
+   "texto": "Respondi: senhor, acho que o senhor errou o número.",
+   "ini": 32.599,
+   "fim": 36.108
+  },
+  {
+   "id": "R3",
+   "voz": "raimundo",
+   "texto": "Eu sei que não é ela. Mas mandar pra ninguém é pior.",
+   "ini": 37.208,
+   "fim": 40.362
+  },
+  {
+   "id": "A10",
+   "voz": "lia",
+   "texto": "Aquele número tinha sido da filha dele. Agora era meu.",
+   "ini": 40.912,
+   "fim": 44.728
+  },
+  {
+   "id": "A11",
+   "voz": "lia",
+   "texto": "Achei o perfil dela.",
+   "ini": 45.278,
+   "fim": 46.474
+  },
+  {
+   "id": "A12",
+   "voz": "lia",
+   "texto": "Escrevi: seu pai manda um áudio por domingo para um número que foi seu. Posso te mostrar?",
+   "ini": 46.724,
+   "fim": 52.257
+  },
+  {
+   "id": "V1",
+   "voz": "visual",
+   "texto": "ANA (mensagem): Pode.",
+   "ini": 52.557,
+   "fim": 55.557
+  },
+  {
+   "id": "A13",
+   "voz": "lia",
+   "texto": "Mandei os duzentos e quarenta.",
+   "ini": 56.007,
+   "fim": 57.632
+  },
+  {
+   "id": "A14",
+   "voz": "lia",
+   "texto": "No domingo seguinte, às sete, meu celular vibrou. Um áudio. Do número dele.",
+   "ini": 58.032,
+   "fim": 63.477
+  },
+  {
+   "id": "R4",
+   "voz": "raimundo",
+   "texto": "Hoje o bolo tem dois pratos. Obrigado, moça do número errado.",
+   "ini": 64.027,
+   "fim": 68.02
+  },
+  {
+   "id": "A15",
+   "voz": "lia",
+   "texto": "O número estava errado. Eu, não.",
+   "ini": 68.82,
+   "fim": 71.395
+  }
+ ]
+}

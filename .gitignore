@@ -5,3 +5,4 @@ node_modules/
 producao/eleven/*.wav
 producao/s1/audio/*.wav
 producao/s2/audio/*.wav
+producao/numero_errado/ep01/*.wav

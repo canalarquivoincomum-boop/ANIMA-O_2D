@@ -35,3 +35,18 @@ Nomes e números fictícios; telefone sempre com máscara (`(11) 9••••-4
 
 ## Herda do cânone
 Primeiro episódio do canal: estabelece o formato, a narradora Lia, o contador "Número errado: 1" e o tique azul como final.
+
+## Versão produzida (economia de créditos)
+- O saldo do mês (≈ 950 créditos) não comportava o texto completo (~1.260 caracteres). O texto falado foi **enxuto para 887 caracteres** e as informações cortadas passaram para a **tela**: prévia da transcrição, "gravando áudio…" com cronômetro, relógio de "40 minutos", e o "Pode." da Ana em balão de texto.
+- **Duas gerações, sem tags nem aprimoramento de fala**, `eleven_v4`: **Sofia – Natural & Expressiva** (narradora Lia, 658 créditos) e **Manoel Lopes** (seu Raimundo, 251 créditos). Total **909 créditos**. A qualidade vem da escolha das vozes e da pontuação.
+- A fala do seu Raimundo recebe um **filtro de áudio de celular** (passa-faixa 320–3200 Hz, leve compressão e chiado), o que o separa da narradora sem gastar créditos.
+- Narração e áudios são **cortados por frase** (Whisper + energia) e **remontados numa linha do tempo** com pausas dirigidas (`producao/numero_errado/align_ne.py` e `ep01/roteiro_ne.json`).
+- Duração final: ≈ 74 s.
+
+## Verificação
+- `qa_video.py`: 0 falhas, 2 avisos (3 planos de 4,4–5,8 s, todos de digitação/leitura com peso emocional; 1,4 s de silêncio no cartão final, deliberado). −14,0 LUFS, 74,2 s, 29 mudanças de plano (mediana 2,2 s, mais lenta que o Nando porque o formato é leitura de tela).
+- Folhas de contato de **toda** a linha do tempo conferidas plano a plano. Bugs corrigidos na revisão: personagem de pé **na frente** da mesa (agora atrás, com a mesa desenhada por cima), enquadramento da cadeira vazia cortando o seu Raimundo, texto do cartão final aparecendo tarde.
+- Arquivo: `producao/numero_errado/ep01/o_audio_de_domingo_1080x1920.mp4`.
+
+## Cânone do canal após o episódio 1
+Narradora **Lia** (28 anos, tem o número que foi da Ana); **seu Raimundo** (idoso, cozinha o bolo de milho da esposa); **Ana** (filha, 31, São Paulo). Contador "Número errado: 1".
