@@ -20,3 +20,6 @@ Voz Lax `tS45q0QcrDHqHoaWdCDR`, modelo `eleven_v4`, **`generations_count=1`**, e
 - Desenvolver na branch indicada pela sessão; **não abrir PR** a menos que o usuário peça. Terminar commits com as linhas de atribuição da sessão.
 - Quadros intermediários e vídeos temporários ficam fora do repositório (pasta temporária). Vão para o git: roteiros, motor, MP4 finais, MP3 da narração, JSON de tempos, docs.
 - Ao fim de cada episódio: atualizar `docs/serie/canon.json` e `03_canon_e_continuidade.md`.
+
+## Outro canal no mesmo repositório: "Número Errado"
+Canal separado do Nando (documentação em `docs/canais/numero_errado/`, regras de lint em `docs/canais/numero_errado/canon.json`; `checar_roteiro.py --canon <arquivo>`). Reusa o motor de animação e o processo de qualidade; **não misturar cânone nem estilo** entre os canais sem decisão do usuário.

@@ -51,3 +51,6 @@ Da teoria à prática: regras de domínio visual, roteiro original, storyboard t
 
 ### Memória da série (estilo, roteiro e continuidade)
 Tudo o que precisa ser lembrado a cada episódio novo está em [`docs/serie/`](docs/serie/00_leia_primeiro.md): bíblia visual, bíblia de roteiro, **cânone e continuidade** (`canon.json`), passo a passo de produção, checklist de qualidade e marca do canal. Referências visuais em `docs/serie/referencias/`. Proteções: `producao/tools/checar_roteiro.py` (roteiro × cânone) e `producao/tools/regressao_visual.py` (o estilo dos episódios publicados não pode mudar sem querer). As instruções permanentes para o assistente estão em [`CLAUDE.md`](CLAUDE.md).
+
+### Novo canal: "Número Errado"
+Conceito, formato, identidade visual, episódio 1 (roteiro) e plano de lançamento em [`docs/canais/numero_errado/`](docs/canais/numero_errado/00_conceito.md). Marca em `producao/marca/numero_errado/`.

@@ -1,0 +1,17 @@
+{
+  "canal": "Número Errado",
+  "versao": 1,
+  "premissa": "Toda história começa com uma mensagem (áudio/texto) enviada para o número errado. Quem recebe faz uma escolha que leva a mensagem ao destinatário certo.",
+  "regras_lint": {
+    "max_palavras": 330,
+    "palavras_por_segundo": 2.95,
+    "frases_proibidas": ["nesta cidade", "inscreva-se", "se inscreva", "deixe seu like", "deixe o seu like", "ative o sininho", "compartilhe este vídeo"],
+    "gancho_regex_nas_3_primeiras_linhas": "\\d|\\bhoras?\\b|\\bda (noite|madrugada|manhã)\\b|\\b(duzentos|trezentos|cem|mil)\\b|\\bnúmero\\b|\\bdomingo\\b|\\bminutos?\\b",
+    "assinatura": {
+      "mensagem": "\\b(áudio|audio|mensagem|recado|voz)\\b",
+      "numero_errado": "\\b(número|numero)\\b",
+      "escolha_da_narradora": "\\b(abri|respondi|escrevi|mandei|pedi|achei|ouvi|encaminhei|liguei|bloquear|responder)\\b"
+    },
+    "contradicoes_apos": {}
+  }
+}

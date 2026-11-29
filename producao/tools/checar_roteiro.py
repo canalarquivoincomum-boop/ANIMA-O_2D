@@ -9,7 +9,6 @@ Não substitui ler o roteiro: avisos (AVISO) pedem decisão; erros (ERRO) bloque
 """
 import argparse, json, os, re, sys
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-CANON = json.load(open(os.path.join(RAIZ, "docs", "serie", "canon.json"), encoding="utf-8"))["regras_lint"]
 def linhas(path):
     bruto = [r.rstrip("\n") for r in open(path, encoding="utf-8")]
     ini = next((i + 1 for i, r in enumerate(bruto) if r.strip().startswith("-----")), 0)   # o conteúdo começa depois da linha tracejada, se houver
@@ -21,7 +20,8 @@ def linhas(path):
         out.append(s)
     return out
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("roteiro"); ap.add_argument("--apos", help="slug do último episódio publicado (ex.: pedido_fantasma)"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("roteiro"); ap.add_argument("--apos", help="slug do último episódio publicado (ex.: pedido_fantasma)"); ap.add_argument("--canon", default=os.path.join(RAIZ, "docs", "serie", "canon.json"), help="canon.json do canal (padrão: série do Nando)"); a = ap.parse_args()
+    CANON = json.load(open(a.canon, encoding="utf-8"))["regras_lint"]
     L = linhas(a.roteiro); texto = "\n".join(L); falas = [re.sub(r"^[A-ZÁÉÍÓÚÂÊÔÃÕÇ ]{3,}:\s*", "", l) for l in L]
     n = sum(len(f.split()) for f in falas); seg = n / CANON["palavras_por_segundo"]; erros = avisos = 0
     def rel(ok, nivel, msg, det=""):
