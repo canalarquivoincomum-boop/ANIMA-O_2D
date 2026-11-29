@@ -19,7 +19,8 @@
     const hipY = -126 + hd + hipBob, shY = -232 + hd + bob + hipBob, hipX = 12, shX = 28;
     const hip = [[-hipX + sw * 0.6, hipY], [hipX + sw * 0.6, hipY]], sh = [[-shX + sw, shY], [shX + sw, shY]];
     const hand = (S, r) => [S[0] + r[0] * K, S[1] + r[1] * K];
-    const hL = hand(sh[0], rL), hR = hand(sh[1], rR);
+    let hL = hand(sh[0], rL), hR = hand(sh[1], rR);
+    if (pose.hipDrop > 30 && pose.hL[1] > -75 && pose.hR[1] > -75) { hL = [hip[0][0] + 34, hipY - 12 + bob]; hR = [hip[1][0] + 38, hipY - 10 + bob]; }   // sentado: mãos repousam nas coxas
     const eb = S => p => p[1] * 0.7 - Math.abs(p[0] - S[0]) * 0.45;   // cotovelo para baixo e perto do corpo (braço relaxado)
     const aL = CH.ik(sh[0], hL, 52, 52, eb(sh[0])), aR = CH.ik(sh[1], hR, 52, 52, eb(sh[1]));
     const lL = CH.ik(hip[0], [fL[0] * 1.1 - 6, fL[1]], 62, 62, p => p[0] * pose.kd), lR = CH.ik(hip[1], [fR[0] * 1.1 + 6, fR[1]], 62, 62, p => p[0] * pose.kd);

@@ -12,7 +12,7 @@
   G.sh = (a, cfg, k) => { SH.push({ a, cfg, k: k || 0 }); };           // cfg objeto, ou função (r)=>objeto  onde r(i,k)=tempo local da palavra
   G.build = () => {
     SH.sort((x, y) => x.a - y.a || x.k - y.k);
-    SH.forEach((s, i) => { s.t0 = i === 0 ? 0 : Math.max(0, (s.k ? G.wordT(s.a, s.k) : FR[s.a].ini) - 0.06); });
+    SH.forEach((s, i) => { s.t0 = (i === 0 && s.a === 0 && !s.k) ? 0 : Math.max(0, (s.k ? G.wordT(s.a, s.k) : FR[s.a].ini) - 0.06); });
     SH.forEach((s, i) => { s.t1 = i < SH.length - 1 ? SH[i + 1].t0 : G.DUR; s.r = (fi, k = 0) => G.wordT(fi, k) - s.t0; s.d = s.t1 - s.t0; Object.assign(s, typeof s.cfg === 'function' ? s.cfg(s.r, s) : s.cfg); });
   };
   // ---------- valores por keyframe ----------
@@ -60,7 +60,7 @@
   function shotSVG(t, s) {
     const lt = t - s.t0;
     if (s.draw) return s.draw(t, lt, s);
-    const S = G.SETS[s.set](t, s.so || {}); S._actors = {}; S._look = s.look;
+    const S = G.SETS[s.set](t, s.soFn ? s.soFn(t, lt) : (s.so || {})); S._actors = {}; S._look = s.look;
     (s.actors || []).forEach(a => { const x = V(a.x, lt), y = a.y === undefined ? S.floor : V(a.y, lt); S._actors[a.c + (a.id || '')] = { x, y, s: a.s || 1 }; if (a.id) S._actors[a.id] = { x, y, s: a.s || 1 }; });
     if (SIL) { const T = x => G.silSet(x, s.lut); S.far = T(S.far); S.mid = T(S.mid); S.near = T(S.near); S.fore = T(S.fore || ''); const OUT = { street: 1, busstop: 1, vice: 1, house: 1, sea: 1, road: 1, forest: 1 }, tn = (G.LOOKS[s.look] || {}).tint || '#3a4a7a'; S.far += G.FX.fog(300, 430, tn, 0.45); S.mid += G.FX.fog(330, 450, tn, 0.3); S.fore = (S.fore || '') + (s.nofore ? '' : (OUT[s.set] ? G.FX.fronds(t) : G.FX.frame(t))); } else if (NOIR) { S.far = G.tone(S.far); S.mid = G.tone(S.mid); S.near = G.tone(S.near); S.fore = G.tone(S.fore || ''); }
     const dc = s.deco ? s.deco(t, lt, S) : {}; const cam = camAt(s, lt, t);
