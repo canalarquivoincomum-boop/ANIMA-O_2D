@@ -62,7 +62,7 @@
     if (s.draw) return s.draw(t, lt, s);
     const S = G.SETS[s.set](t, s.so || {}); S._actors = {}; S._look = s.look;
     (s.actors || []).forEach(a => { const x = V(a.x, lt), y = a.y === undefined ? S.floor : V(a.y, lt); S._actors[a.c + (a.id || '')] = { x, y, s: a.s || 1 }; if (a.id) S._actors[a.id] = { x, y, s: a.s || 1 }; });
-    if (SIL) { const T = G.silSet; S.far = T(S.far); S.mid = T(S.mid); S.near = T(S.near); S.fore = T(S.fore || ''); } else if (NOIR) { S.far = G.tone(S.far); S.mid = G.tone(S.mid); S.near = G.tone(S.near); S.fore = G.tone(S.fore || ''); }
+    if (SIL) { const T = x => G.silSet(x, s.lut); S.far = T(S.far); S.mid = T(S.mid); S.near = T(S.near); S.fore = T(S.fore || ''); const OUT = { street: 1, busstop: 1, vice: 1, house: 1, sea: 1, road: 1, forest: 1 }, tn = (G.LOOKS[s.look] || {}).tint || '#3a4a7a'; S.far += G.FX.fog(300, 430, tn, 0.45); S.mid += G.FX.fog(330, 450, tn, 0.3); S.fore = (S.fore || '') + (s.nofore ? '' : (OUT[s.set] ? G.FX.fronds(t) : G.FX.frame(t))); } else if (NOIR) { S.far = G.tone(S.far); S.mid = G.tone(S.mid); S.near = G.tone(S.near); S.fore = G.tone(S.fore || ''); }
     const dc = s.deco ? s.deco(t, lt, S) : {}; const cam = camAt(s, lt, t);
     const acts = (s.actors || []).slice().sort((p, q) => (p.z || V(p.y === undefined ? S.floor : p.y, lt)) - (q.z || V(q.y === undefined ? S.floor : q.y, lt)));
     const back = acts.filter(a => a.z === -1), mid = acts.filter(a => a.z !== -1 && a.z !== 2), front = acts.filter(a => a.z === 2);

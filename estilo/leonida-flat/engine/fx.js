@@ -32,5 +32,12 @@
     for (const sg of [-1, 1]) { const cx = x + sg * ex + dx, cy = y + dy; o += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx * 2.2)}" ry="${f(ry * 2.4)}" fill="${col}" opacity=".18"/><ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="${col}"/>`; }
     return o;
   };
+
+  // ===== TEMPERO: primeiro plano escuro desfocado, névoa e cordão que se desenha =====
+  const leaf = (x, y, ang, L, w) => { const a = ang * Math.PI / 180, ex = x + Math.cos(a) * L, ey = y + Math.sin(a) * L, nx = -Math.sin(a) * w, ny = Math.cos(a) * w, mx = x + Math.cos(a) * L * 0.5, my = y + Math.sin(a) * L * 0.5 - 16; return `M${f(x)},${f(y)} Q${f(mx + nx)},${f(my + ny)} ${f(ex)},${f(ey)} Q${f(mx - nx)},${f(my - ny + 22)} ${f(x)},${f(y)}Z`; };
+  FX.fronds = (t) => { let s = '', sw = Math.sin(t * 0.9) * 2.5; const L = [[-20, -30, 38, 330, 34], [-20, -30, 62, 280, 30], [-20, -30, 20, 300, 26], [0, -40, 80, 220, 26], [-20, -30, 8, 220, 22]], R = [[1044, -30, 142, 330, 34], [1044, -30, 118, 280, 30], [1044, -30, 160, 300, 26], [1024, -40, 100, 220, 26], [1044, -30, 172, 220, 22]];
+    L.concat(R).forEach((q, i) => { s += `<path d="${leaf(q[0], q[1], q[2] + sw * (i % 2 ? 1 : -1), q[3], q[4])}" fill="#03050c"/>`; }); return `<g filter="url(#bl4)" opacity=".96">${s}</g>`; };
+  FX.frame = (t) => `<g filter="url(#bl4)"><rect x="-40" y="-20" width="92" height="640" fill="#03050c" opacity=".92"/><rect x="990" y="-20" width="80" height="640" fill="#03050c" opacity=".92"/><path d="M-40,-20 L1070,-20 L1070,20 Q512,48 -40,20Z" fill="#03050c" opacity=".85"/></g>`;
+  FX.fog = (y0, y1, col, op = 0.35) => `<defs><linearGradient id="fg${col.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset=".55" stop-color="${col}" stop-opacity="${op}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><rect x="-700" y="${y0}" width="2500" height="${y1 - y0}" fill="url(#fg${col.slice(1)})"/>`;
   FX.glitchBars = (t, seed = 1, op = 0.5) => { let s = ''; for (let i = 0; i < 3; i++) { const y = rnd(Math.floor(t * 12) * 3 + i + seed) * 520; s += `<rect x="0" y="${f(y)}" width="1024" height="${f(3 + rnd(i + seed) * 9)}" fill="#7ff0ff" opacity="${f(op * rnd(Math.floor(t * 12) + i))}"/>`; } return s; };
 })(window);

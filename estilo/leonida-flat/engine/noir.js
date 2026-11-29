@@ -17,7 +17,7 @@
   }
   G.tone = s => s.replace(/#[0-9a-fA-F]{6}\b/g, h => toneHex(h, TP));
   // cenário do estilo silhueta: sem contorno, cor mais escura e saturada
-  G.silSet = s => s.replace(/stroke="#1d2747"/g, 'stroke="none"').replace(/#[0-9a-fA-F]{6}\b/g, h => toneHex(h, SP));
+  G.silSet = (s, lut) => { const P = lut ? { k: 'l' + lut.join(','), sat: lut[0], gam: lut[1], mul: lut[2] } : SP; return s.replace(/stroke="#1d2747"/g, 'stroke="none"').replace(/#[0-9a-fA-F]{6}\b/g, h => toneHex(h, P)); };
   const defs = `<defs><linearGradient id="nt" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#06384a" stop-opacity=".45"/><stop offset=".62" stop-color="#06384a" stop-opacity="0"/></linearGradient><radialGradient id="nw" cx=".14" cy=".06" r=".95"><stop offset="0" stop-color="#ffae5c" stop-opacity=".30"/><stop offset="1" stop-color="#ffae5c" stop-opacity="0"/></radialGradient><radialGradient id="nv" cx=".5" cy=".46" r=".78"><stop offset=".42" stop-color="#050510" stop-opacity="0"/><stop offset="1" stop-color="#050510" stop-opacity=".78"/></radialGradient></defs>`;
   const title = (s, lt) => { const m = s.title; if (!m) return ''; const u = clamp((lt - (m.t || 0.2)) / 0.45), o = clamp((m.out ? (m.out - lt) / 0.4 : 1)) * u; if (o <= 0) return ''; const y = m.y || 268, sz = m.sz || 88, sp = 3 + (1 - u) * 14, ls = m.ls === undefined ? 8 : m.ls;
     const T = (dx, c, op) => `<text x="${512 + dx}" y="${y}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="${sz}" letter-spacing="${ls}" fill="${c}" opacity="${f(op * o)}">${m.s}</text>`;
