@@ -9,11 +9,12 @@
   // ---------- linha do tempo ----------
   G.wordT = (i, k) => { const w = WORDS.find(w => w.frase === i && w.k === k); return w ? w.ini : FR[i].ini; };   // tempo absoluto da palavra k da frase i
   const SH = G.SHOTS = [];
-  G.sh = (a, cfg, k) => { SH.push({ a, cfg, k: k || 0 }); };           // cfg objeto, ou função (r)=>objeto  onde r(i,k)=tempo local da palavra
+  G.sh = (a, cfg, k) => { SH.push({ a, cfg, k: k || 0 }); };
+  G.shAt = (at, cfg) => { SH.push({ a: -1, at, cfg, k: 0 }); };           // cfg objeto, ou função (r)=>objeto  onde r(i,k)=tempo local da palavra
   G.build = () => {
-    SH.sort((x, y) => x.a - y.a || x.k - y.k);
-    SH.forEach((s, i) => { s.t0 = (i === 0 && s.a === 0 && !s.k) ? 0 : Math.max(0, (s.k ? G.wordT(s.a, s.k) : FR[s.a].ini) - 0.06); });
-    SH.forEach((s, i) => { s.t1 = i < SH.length - 1 ? SH[i + 1].t0 : G.DUR; s.r = (fi, k = 0) => G.wordT(fi, k) - s.t0; s.d = s.t1 - s.t0; Object.assign(s, typeof s.cfg === 'function' ? s.cfg(s.r, s) : s.cfg); });
+    SH.forEach(s => { s.t0 = s.at !== undefined ? s.at : Math.max(0, (s.k ? G.wordT(s.a, s.k) : FR[s.a].ini) - 0.06); });
+    SH.sort((x, y) => x.t0 - y.t0);
+    SH.forEach((s, i) => { s.t1 = i < SH.length - 1 ? SH[i + 1].t0 : G.DUR; s.r = (fi, k = 0) => G.wordT(fi, k) - s.t0; s.fi0 = s.a; s.d = s.t1 - s.t0; Object.assign(s, typeof s.cfg === 'function' ? s.cfg(s.r, s) : s.cfg); });
   };
   // ---------- valores por keyframe ----------
   const V = (v, lt) => { if (!Array.isArray(v)) return v; if (!Array.isArray(v[0])) return v; if (lt <= v[0][0]) return v[0][1]; for (let i = 1; i < v.length; i++) { if (lt <= v[i][0]) { const a = v[i - 1], b = v[i], u = E[b[2] || 'io']((lt - a[0]) / Math.max(1e-6, b[0] - a[0])); return Array.isArray(a[1]) ? a[1].map((x, k) => lerp(x, b[1][k], u)) : lerp(a[1], b[1], u); } } return v[v.length - 1][1]; };
@@ -105,12 +106,13 @@
   G.panel = (x, y, w, h, cfg, t, t0) => { const m = Object.assign({ t0: t0 || 0, d: 99 }, cfg); const id = 'pn' + Math.round(x * 3 + y * 5 + w * 7); return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})"><g transform="translate(${x},${y}) scale(${w / 1024}) ">${shotSVG(t, m)}</g></g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#1d2747" stroke-width="4"/>`; };
   G.render = function (t) {
     const s = shotAt(t), idx = SH.indexOf(s), lt = t - s.t0; let body = shotSVG(t, s); if (s.dutch) body = `<g transform="rotate(${s.dutch} 512 288) translate(512,288) scale(1.14) translate(-512,-288)">${body}</g>`; body += overlay(s, t, lt); let extra = '';
-    const tr = s.tr || 'c', d = { c: 0, w: 0.16, f: 0.5, i: 0.6, x: 0.35 }[tr] || 0;
+    const tr = s.tr || 'c', d = { c: 0, w: 0.16, f: 0.5, i: 0.6, x: 0.35, g: 0.22 }[tr] || 0;
     if (idx > 0 && d > 0 && lt < d) {
       const prev = SH[idx - 1], u = clamp(lt / d), pb = shotSVG(t, prev) + overlay(prev, t, t - prev.t0);
       if (tr === 'x') body = `<g>${pb}</g><g opacity="${f(E.ease(u))}">${body}</g>`;
       else if (tr === 'i') { const fc = s.irisAt || [512, 250]; body = `<g>${pb}</g><clipPath id="ir"><circle cx="${fc[0]}" cy="${fc[1]}" r="${f(E.out(u) * 1100)}"/></clipPath><g clip-path="url(#ir)">${body}</g>`; }
       else if (tr === 'w') { const k = u < 0.5 ? pb : body, a = u < 0.5 ? u * 2 : (1 - u) * 2; body = `<g filter="url(#wh)" transform="translate(${f((u < 0.5 ? -1 : 1) * (1 - Math.abs(a - 1)) * 0)},0)">${k}</g>`; }
+      else if (tr === 'g') { const k = u < 0.5 ? pb : body, sh1 = Math.sin(t * 190) * 26 * (1 - u), sh2 = Math.cos(t * 170) * 18 * (1 - u); body = `<g transform="translate(${f(sh1)},0)">${k}</g><g filter="url(#cy)" opacity=".5" transform="translate(${f(-sh2)},0)">${k}</g><g filter="url(#mg)" opacity=".4" transform="translate(${f(sh2)},0)">${k}</g>` + G.FX.glitchBars(t, 7, 0.9); }
       else if (tr === 'f') { body = `<g>${u < 0.5 ? pb : body}</g><rect width="1024" height="576" fill="#06061a" opacity="${f(1 - Math.abs(u * 2 - 1))}"/>`; }
     }
     const fadeOut = clamp((t - (G.DUR - 2.5)) / 1.8), fadeIn = clamp(1 - t / 0.5);

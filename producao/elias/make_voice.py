@@ -59,8 +59,9 @@ DRAMA = {
 GAP = 0.34        # respiro padrão entre frases
 GAP_COLON = 0.16  # frase terminada em ':' continua logo em seguida
 
-audio = [np.zeros(int(0.5 * SR), dtype=np.float32)]
-t = 0.5
+PRE = float(sys.argv[3]) if len(sys.argv) > 3 else 0.5   # tempo antes da primeira frase (teaser de abertura)
+audio = [np.zeros(int(PRE * SR), dtype=np.float32)]
+t = PRE
 frases, words = [], []
 for i, text in enumerate(lines):
     x = trim(synth(text))
