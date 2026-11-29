@@ -3,19 +3,21 @@
   const { f, clamp, E } = G.L; const BAR = 48;
 
   // LUT de cor do noir: dessatura, escurece, puxa sombras para verde-azulado e luzes para laranja. Aplicado nas cores dos cenários (o contorno azul-marinho fica).
-  const cache = {};
-  function toneHex(h) {
-    if (cache[h]) return cache[h]; if (h.toLowerCase() === '#1d2747') return h;
+  const cache = {}; const TP = { k: 'n', sat: 0.6, gam: 1.22, mul: 0.93 }, SP = { k: 's', sat: 0.8, gam: 2.05, mul: 0.92 };
+  function toneHex(h, P) {
+    P = P || TP; const ck = h + P.k; if (cache[ck]) return cache[ck]; if (h.toLowerCase() === '#1d2747') return h;
     let r = parseInt(h.substr(1, 2), 16) / 255, g = parseInt(h.substr(3, 2), 16) / 255, b = parseInt(h.substr(5, 2), 16) / 255;
     const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let l = (mx + mn) / 2, s = 0, hh = 0, d = mx - mn;
     if (d > 1e-6) { s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); hh = mx === r ? ((g - b) / d + (g < b ? 6 : 0)) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hh *= 60; }
-    s *= 0.6; l = Math.pow(l, 1.22) * 0.93;
+    s *= P.sat; l = Math.pow(l, P.gam) * P.mul;
     const tgt = l < 0.45 ? 195 : 28, w = l < 0.45 ? (0.45 - l) * 0.9 : Math.max(0, l - 0.65) * 0.7; let dh = ((tgt - hh + 540) % 360) - 180; hh = (hh + dh * w + 360) % 360; if (w > 0) s = Math.min(1, s + w * 0.25);
     const q = (p, qq, t) => { if (t < 0) t += 1; if (t > 1) t -= 1; return t < 1 / 6 ? p + (qq - p) * 6 * t : t < 1 / 2 ? qq : t < 2 / 3 ? p + (qq - p) * (2 / 3 - t) * 6 : p; };
     let R, Gc, B; if (s < 1e-6) R = Gc = B = l; else { const qq = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - qq, h2 = hh / 360; R = q(p, qq, h2 + 1 / 3); Gc = q(p, qq, h2); B = q(p, qq, h2 - 1 / 3); }
-    const o = '#' + [R, Gc, B].map(v => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0')).join(''); return cache[h] = o;
+    const o = '#' + [R, Gc, B].map(v => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0')).join(''); return cache[ck] = o;
   }
-  G.tone = s => s.replace(/#[0-9a-fA-F]{6}\b/g, toneHex);
+  G.tone = s => s.replace(/#[0-9a-fA-F]{6}\b/g, h => toneHex(h, TP));
+  // cenário do estilo silhueta: sem contorno, cor mais escura e saturada
+  G.silSet = s => s.replace(/stroke="#1d2747"/g, 'stroke="none"').replace(/#[0-9a-fA-F]{6}\b/g, h => toneHex(h, SP));
   const defs = `<defs><linearGradient id="nt" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#06384a" stop-opacity=".45"/><stop offset=".62" stop-color="#06384a" stop-opacity="0"/></linearGradient><radialGradient id="nw" cx=".14" cy=".06" r=".95"><stop offset="0" stop-color="#ffae5c" stop-opacity=".30"/><stop offset="1" stop-color="#ffae5c" stop-opacity="0"/></radialGradient><radialGradient id="nv" cx=".5" cy=".46" r=".78"><stop offset=".42" stop-color="#050510" stop-opacity="0"/><stop offset="1" stop-color="#050510" stop-opacity=".78"/></radialGradient></defs>`;
   const title = (s, lt) => { const m = s.title; if (!m) return ''; const u = clamp((lt - (m.t || 0.2)) / 0.45), o = clamp((m.out ? (m.out - lt) / 0.4 : 1)) * u; if (o <= 0) return ''; const y = m.y || 268, sz = m.sz || 88, sp = 3 + (1 - u) * 14, ls = m.ls === undefined ? 8 : m.ls;
     const T = (dx, c, op) => `<text x="${512 + dx}" y="${y}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="${sz}" letter-spacing="${ls}" fill="${c}" opacity="${f(op * o)}">${m.s}</text>`;
@@ -26,7 +28,7 @@
   const stamp = (s, lt) => (s.stamp || []).map(m => { const u = clamp((lt - (m.t || 0)) / 0.18); if (u <= 0) return ''; const sc = 1 + (1 - E.out(u)) * 0.7, w = (m.w || 260), h = 64; return `<g transform="translate(${m.x},${m.y}) rotate(${m.r === undefined ? -8 : m.r}) scale(${f(sc)})" opacity="${f(0.92 * u)}"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="6" fill="none" stroke="${m.c || '#e0342f'}" stroke-width="6"/><rect x="${-w / 2 + 7}" y="${-h / 2 + 7}" width="${w - 14}" height="${h - 14}" rx="3" fill="none" stroke="${m.c || '#e0342f'}" stroke-width="2"/><text y="12" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="${m.sz || 34}" letter-spacing="3" fill="${m.c || '#e0342f'}">${m.s}</text></g>`; }).join('');
   G.noirFinish = (t, s, lt, body, caps, fade) => {
     const gw = Math.sin(t * 7) * 0.4;   // balanço de câmera na mão (quase imperceptível)
-    return `${defs}<g transform="translate(${f(gw)},0)">${body}</g><rect width="1024" height="576" fill="#7d86a8" opacity=".12"/><rect width="1024" height="576" fill="url(#nt)"/><rect width="1024" height="576" fill="url(#nw)"/><rect width="1024" height="576" fill="url(#nv)"/><rect width="1024" height="576" fill="url(#pg)" opacity=".42"/>` +
+    return `${defs}<g transform="translate(${f(gw)},0)">${body}</g>${G.SILMODE ? '' : '<rect width="1024" height="576" fill="#7d86a8" opacity=".12"/>'}<rect width="1024" height="576" fill="url(#nt)" opacity="${G.SILMODE ? 0.6 : 1}"/><rect width="1024" height="576" fill="url(#nw)"/>${G.SILMODE && s.look && G.LOOKS[s.look] && G.LOOKS[s.look].tint ? `<rect width="1024" height="576" fill="${G.LOOKS[s.look].tint}" opacity=".30"/>` : ''}<rect width="1024" height="576" fill="url(#nv)"/><rect width="1024" height="576" fill="url(#pg)" opacity="${G.SILMODE ? 0.2 : 0.42}"/>` +
       stamp(s, lt) + lower(s, lt) + title(s, lt) + `<rect width="1024" height="${BAR}" fill="#04040c"/><rect y="${576 - BAR}" width="1024" height="${BAR}" fill="#04040c"/>` + caps + `<rect width="1024" height="576" fill="#04040c" opacity="${f(fade)}"/>`;
   };
 })(window);

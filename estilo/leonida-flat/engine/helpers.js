@@ -13,6 +13,6 @@
     return car + clip + `<g clip-path="url(#${id})">${ch}</g>`;
   };
   // câmera: rosto na parte de cima do quadro (a legenda ocupa o rodapé). sit=true para personagem sentado
-  H.face = (x, floor, s, z, dz = 0.1, sit = false, up = 62) => [x, floor - (sit ? 168 : 208) * s + up / z, z, z + dz];
+  H.face = (x, floor, s, z, dz = 0.1, sit = false, up = 62) => [x, floor - (G.SILMODE ? (sit ? 190 : 250) : (sit ? 168 : 208)) * s + up / z, z, z + dz];
   H.fade = (t, t0, d) => Math.max(0, Math.min(1, (t - t0) / d));
 })(window);

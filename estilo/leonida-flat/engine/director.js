@@ -2,8 +2,8 @@
 // Plano = { a: índice da frase onde começa, set, so, cam, actors, deco, tr, grade, ov, shake, ... }  (tempos locais em segundos desde o início do plano)
 (function (G) {
   const { clamp, lerp, E, f, noise1, track } = G.L; const CH = G.CH; const Wd = G.W;
-  const Q = new URLSearchParams(location.search); const NOIR = Q.get('style') === 'noir';
-  if (NOIR) { G.CH.setStyle('noir'); if (G.applyNoir) G.applyNoir(); }
+  const Q = new URLSearchParams(location.search); const STY = Q.get('style') || 'flat', SIL = STY === 'sil', NOIR = STY === 'noir' || SIL;
+  G.SILMODE = SIL; if (NOIR) { G.CH.setStyle('noir'); if (G.applyNoir) G.applyNoir(SIL); }
   const FR = G.FRASES.frases, WORDS = G.WORDS; G.DUR = G.FRASES.dur;
   const SC = window.innerWidth / 1024;
   // ---------- linha do tempo ----------
@@ -34,7 +34,10 @@
     const o = { cast: a.c, x, y, s: a.s || 1, flip: dir, t: t + (a.ph || 0), ph: a.ph || 0, pose, expr, look: look || undefined, back: a.back, turn: a.turn !== undefined ? V(a.turn, lt) : undefined, idle: a.idle,
       walk: walking ? { ph: Math.abs(x - x0) / 62, amp } : undefined, propsFn: a.hold ? G.holdFn(a.hold) : undefined, fade: a.fade ? { R: V(a.fade.R || 0, lt), L: V(a.fade.L || 0, lt), body: V(a.fade.body || 0, lt) } : undefined, squash: a.squash ? V(a.squash, lt) : 0, lag: undefined, bodyless: a.bodyless, light: a.light !== undefined ? a.light : (S._look && G.LOOKS[S._look] ? { ox: 1, oy: -0.7, rim: G.LOOKS[S._look].rim } : undefined) };
     if (a.vis !== undefined && V(a.vis, lt) <= 0) return '';
-    const r = CH.drawChar(o); let svg = r.svg;
+    const r = SIL ? G.FIG.draw(o) : CH.drawChar(o); let svg = r.svg;
+    if (SIL) { const lk = (S._look && G.LOOKS[S._look]) ? G.LOOKS[S._look].rim : '#ffb35c'; const rk = a.rim || G.FX.rimKey(lk); const ssc = (a.s || 1) * 0.94, fl = o.flip || 1, hx = x + fl * ssc * r.J.head[0], hy = y + ssc * r.J.head[1];
+      svg = G.FX.sil(svg, rk, fl * -4.2 * (a.s || 1), -2.6 * (a.s || 1), x, y);
+      if (!a.back) svg += G.FX.glints(hx, hy, ssc, fl, look, Math.min(0.9, expr.lid + (expr.arc > 0.5 ? 0.7 : 0)), expr.pup < 0.8 ? 1 : 0, a.eye || '#fff6d8', r.J.eyeEx * ssc); }
     if (a.echo) svg = G.FX.echo(svg, a.echo[0] || 9, a.echo[1] || -3, a.echo[2] === undefined ? 0.45 : a.echo[2], a.echo[3] || 1);
     if (a.dissolve !== undefined) { const p = V(a.dissolve, lt), k = a.s || 1; svg = G.FX.dissolve(svg, p, [x - 95 * k, y - 300 * k, 190 * k, 330 * k], a.cell || 11, a.seed || 1); }
     if (a.op !== undefined) { const op = V(a.op, lt); svg = `<g opacity="${f(op)}">${svg}</g>`; }
@@ -50,7 +53,7 @@
   }
   const layerT = (c, fac) => { const sl = 1 + (c.z - 1) * fac, X = c.cx * fac + (1 - fac) * 512, Y = c.cy * fac + (1 - fac) * 288; return `translate(512,288) scale(${f(sl)}) translate(${f(-X)},${f(-Y)})`; };
   const BLR = [2, 4, 6, 8, 12, 16, 24, 40];
-  const fxDefs = `<filter id="cy" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix type="matrix" values="0 0 0 0 .25  0 0 0 0 .95  0 0 0 0 1  0 0 0 1 0"/></filter>`;
+  const fxDefs = (G.FX ? G.FX.rimDefs() : '') + `<filter id="cy" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix type="matrix" values="0 0 0 0 .25  0 0 0 0 .95  0 0 0 0 1  0 0 0 1 0"/></filter>`;
   const blurDefs = fxDefs + BLR.map(n => `<filter id="bl${n}" filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="7000" height="7000"><feGaussianBlur stdDeviation="${n}"/></filter>`).join('') + `<filter id="wh" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2100" height="1600"><feGaussianBlur stdDeviation="46 1"/></filter>`;
   const bw = (px, s) => px ? `<g filter="url(#bl${px})">${s}</g>` : s;
 
@@ -59,13 +62,13 @@
     if (s.draw) return s.draw(t, lt, s);
     const S = G.SETS[s.set](t, s.so || {}); S._actors = {}; S._look = s.look;
     (s.actors || []).forEach(a => { const x = V(a.x, lt), y = a.y === undefined ? S.floor : V(a.y, lt); S._actors[a.c + (a.id || '')] = { x, y, s: a.s || 1 }; if (a.id) S._actors[a.id] = { x, y, s: a.s || 1 }; });
-    if (NOIR) { S.far = G.tone(S.far); S.mid = G.tone(S.mid); S.near = G.tone(S.near); S.fore = G.tone(S.fore || ''); }
+    if (SIL) { const T = G.silSet; S.far = T(S.far); S.mid = T(S.mid); S.near = T(S.near); S.fore = T(S.fore || ''); } else if (NOIR) { S.far = G.tone(S.far); S.mid = G.tone(S.mid); S.near = G.tone(S.near); S.fore = G.tone(S.fore || ''); }
     const dc = s.deco ? s.deco(t, lt, S) : {}; const cam = camAt(s, lt, t);
     const acts = (s.actors || []).slice().sort((p, q) => (p.z || V(p.y === undefined ? S.floor : p.y, lt)) - (q.z || V(q.y === undefined ? S.floor : q.y, lt)));
     const back = acts.filter(a => a.z === -1), mid = acts.filter(a => a.z !== -1 && a.z !== 2), front = acts.filter(a => a.z === 2);
     const A = l => l.map(a => actor(a, lt, t, S)).join('');
     const near = (dc.nearBack || '') + S.near + (dc.behind || '') + A(back) + A(mid) + (dc.front || '');
-    return bw((s.dof || {}).far, `<g transform="${layerT(cam, 0.42)}">${S.far}${dc.far || ''}</g>`) + bw((s.dof || {}).mid, `<g transform="${layerT(cam, 0.78)}">${S.mid}${dc.mid || ''}</g>`) + `<g transform="${layerT(cam, 1)}">${near}</g>` + `<g transform="${layerT(cam, 1.35)}">${S.fore || ''}${A(front)}${dc.fore || ''}</g>`;
+    return bw((s.dof || {}).far, `<g transform="${layerT(cam, 0.42)}">${S.far}${dc.far || ''}</g>`) + bw((s.dof || {}).mid, `<g transform="${layerT(cam, 0.78)}">${S.mid}${dc.mid || ''}</g>`) + (SIL && s.look && G.LOOKS[s.look] ? G.LOOKS[s.look].ov(t) : '') + `<g transform="${layerT(cam, 1)}">${near}</g>` + `<g transform="${layerT(cam, 1.35)}">${S.fore || ''}${A(front)}${dc.fore || ''}</g>`;
   }
   // ---------- legendas ----------
   const cv = document.createElement('canvas').getContext('2d'); cv.font = '800 30px Poppins';
@@ -88,7 +91,7 @@
   function overlay(s, t, lt) {
     let o = '';
     (s.stamps || []).forEach(m => { const u = clamp((lt - (m.t || 0)) / 0.5) * (m.out ? clamp((m.out - lt) / 0.4) : 1); if (u > 0) o += `<text x="${m.x}" y="${m.y}" text-anchor="${m.a || 'middle'}" font-family="Poppins" font-weight="800" font-size="${m.sz || 54}" fill="${m.c || '#fff'}" stroke="#1a2038" stroke-width="${(m.sz || 54) / 6}" paint-order="stroke" stroke-linejoin="round" opacity="${f(u)}" transform="rotate(${m.r || 0} ${m.x} ${m.y})">${m.s}</text>`; });
-    if (s.look && G.LOOKS[s.look]) o += G.LOOKS[s.look].ov(t);
+    if (s.look && G.LOOKS[s.look] && !SIL) o += G.LOOKS[s.look].ov(t);
     if (s.grade) o += `<rect width="1024" height="576" fill="${s.grade.c}" opacity="${f(s.grade.a)}"/>`;
     if ((s.ov || '').includes('rec')) o += `<g fill="none" stroke="#fff" stroke-width="3" opacity=".8"><path d="M24,56 v-32 h32 M968,24 h32 v32 M1000,520 v32 h-32 M56,552 h-32 v-32"/></g>` + `<circle cx="64" cy="48" r="7" fill="#ff3b3b" opacity="${f(0.5 + 0.5 * Math.sin(t * 5))}"/><text x="80" y="54" font-family="Poppins" font-weight="800" font-size="16" fill="#fff" opacity=".9">REC</text>`;
     if ((s.ov || '').includes('vhs')) o += `<rect width="1024" height="576" fill="#2a1a4a" opacity=".12"/>` + [0, 1, 2, 3, 4, 5].map(i => `<rect y="${f(((t * 60 + i * 97) % 576))}" width="1024" height="2" fill="#fff" opacity=".07"/>`).join('');

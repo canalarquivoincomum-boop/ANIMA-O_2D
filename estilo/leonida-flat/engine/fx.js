@@ -18,5 +18,19 @@
   FX.rays = (x, y, w, h, skew, col = '#fff3c0', op = 0.18, n = 4) => { let s = `<defs><linearGradient id="rg${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity="${op}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>`; for (let i = 0; i < n; i++) { const a = x + i * (w / n), bw = w / n * 0.5; s += `<path d="M${f(a)},${y} L${f(a + bw)},${y} L${f(a + bw + skew)},${y + h} L${f(a + skew - bw * 0.2)},${y + h}Z" fill="url(#rg${n})"/>`; } return s; };
   // grade de "mundo-simulado" em perspectiva (aparece além do limite do mapa)
   FX.grid = (x0, x1, yh, yb, t, col = '#8ff4ff', op = 0.55) => { let s = `<g stroke="${col}" stroke-width="1.6" opacity="${op}" fill="none">`; for (let i = 0; i < 9; i++) { const y = yh + (yb - yh) * Math.pow((i + ((t * 0.4) % 1)) / 9, 2.0); s += `<path d="M${x0},${f(y)} L${x1},${f(y)}"/>`; } const cx = (x0 + x1) / 2; for (let i = -14; i <= 14; i++) s += `<path d="M${f(cx + i * 14)},${yh} L${f(cx + i * 150)},${yb}"/>`; return s + '</g>'; };
+
+  // ===== SILHUETA: figura chapada escura + luz de contorno colorida (sem rosto de desenho) =====
+  const RIMS = { amber: '#ffb35c', cyan: '#7ff0ff', magenta: '#ff4f9a', white: '#ffffff', teal: '#38e0c0', red: '#ff5a4a' };
+  FX.rimDefs = () => Object.keys(RIMS).map(k => { const h = RIMS[k], r = parseInt(h.substr(1, 2), 16) / 255, g = parseInt(h.substr(3, 2), 16) / 255, b = parseInt(h.substr(5, 2), 16) / 255; return `<filter id="rm_${k}" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix type="matrix" values="0 0 0 0 ${r}  0 0 0 0 ${g}  0 0 0 0 ${b}  0 0 0 1 0"/></filter>`; }).join('') + `<filter id="sil" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix type="matrix" values=".14 .26 .05 0 .012  .14 .26 .05 0 .016  .18 .32 .06 0 .035  0 0 0 1 0"/></filter>`;
+  FX.SX = 1, FX.SY = 1;   // silhueta mais esguia (adulto)
+  FX.sil = (svg, rim = 'amber', dx = -4.2, dy = -2.6, px = 0, py = 0) => `<g transform="translate(${f(px)},${f(py)}) scale(${FX.SX},${FX.SY}) translate(${f(-px)},${f(-py)})"><g filter="url(#rm_${rim})" transform="translate(${dx},${dy})">${svg}</g><g filter="url(#sil)">${svg}</g></g>`;
+  FX.rimKey = h => { for (const k in RIMS) if (RIMS[k].toLowerCase() === (h || '').toLowerCase()) return k; return 'amber'; };
+  // olhos como duas luzes pequenas: mostram para onde a pessoa olha e o estado (aberto, apertado, arregalado)
+  FX.glints = (x, y, s, flip, look, lid, wide, col = '#fff6d8', exv) => {
+    let dx = 0, dy = 0; if (look) { const vx = (look[0] - x), vy = (look[1] - y), m = Math.max(1, Math.hypot(vx, vy)); dx = vx / m * 3.2 * s; dy = vy / m * 1.8 * s; }
+    const ry = Math.max(0.5, (2.3 * (1 - lid * 1.4) + wide * 0.9)) * s, rx = (3.0 + wide * 0.7) * s, ex = exv || 12.5 * s; let o = '';
+    for (const sg of [-1, 1]) { const cx = x + sg * ex + dx, cy = y + dy; o += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx * 2.2)}" ry="${f(ry * 2.4)}" fill="${col}" opacity=".18"/><ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="${col}"/>`; }
+    return o;
+  };
   FX.glitchBars = (t, seed = 1, op = 0.5) => { let s = ''; for (let i = 0; i < 3; i++) { const y = rnd(Math.floor(t * 12) * 3 + i + seed) * 520; s += `<rect x="0" y="${f(y)}" width="1024" height="${f(3 + rnd(i + seed) * 9)}" fill="#7ff0ff" opacity="${f(op * rnd(Math.floor(t * 12) + i))}"/>`; } return s; };
 })(window);
