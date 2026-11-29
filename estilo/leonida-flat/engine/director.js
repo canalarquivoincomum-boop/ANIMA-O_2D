@@ -2,7 +2,8 @@
 // Plano = { a: índice da frase onde começa, set, so, cam, actors, deco, tr, grade, ov, shake, ... }  (tempos locais em segundos desde o início do plano)
 (function (G) {
   const { clamp, lerp, E, f, noise1, track } = G.L; const CH = G.CH; const Wd = G.W;
-  const Q = new URLSearchParams(location.search);
+  const Q = new URLSearchParams(location.search); const NOIR = Q.get('style') === 'noir';
+  if (NOIR) { G.CH.setStyle('noir'); if (G.applyNoir) G.applyNoir(); }
   const FR = G.FRASES.frases, WORDS = G.WORDS; G.DUR = G.FRASES.dur;
   const SC = window.innerWidth / 1024;
   // ---------- linha do tempo ----------
@@ -58,12 +59,12 @@
     if (s.draw) return s.draw(t, lt, s);
     const S = G.SETS[s.set](t, s.so || {}); S._actors = {}; S._look = s.look;
     (s.actors || []).forEach(a => { const x = V(a.x, lt), y = a.y === undefined ? S.floor : V(a.y, lt); S._actors[a.c + (a.id || '')] = { x, y, s: a.s || 1 }; if (a.id) S._actors[a.id] = { x, y, s: a.s || 1 }; });
+    if (NOIR) { S.far = G.tone(S.far); S.mid = G.tone(S.mid); S.near = G.tone(S.near); S.fore = G.tone(S.fore || ''); }
     const dc = s.deco ? s.deco(t, lt, S) : {}; const cam = camAt(s, lt, t);
     const acts = (s.actors || []).slice().sort((p, q) => (p.z || V(p.y === undefined ? S.floor : p.y, lt)) - (q.z || V(q.y === undefined ? S.floor : q.y, lt)));
     const back = acts.filter(a => a.z === -1), mid = acts.filter(a => a.z !== -1 && a.z !== 2), front = acts.filter(a => a.z === 2);
     const A = l => l.map(a => actor(a, lt, t, S)).join('');
     const near = (dc.nearBack || '') + S.near + (dc.behind || '') + A(back) + A(mid) + (dc.front || '');
-    const sky = (dc.far || '') + S.far;
     return bw((s.dof || {}).far, `<g transform="${layerT(cam, 0.42)}">${S.far}${dc.far || ''}</g>`) + bw((s.dof || {}).mid, `<g transform="${layerT(cam, 0.78)}">${S.mid}${dc.mid || ''}</g>`) + `<g transform="${layerT(cam, 1)}">${near}</g>` + `<g transform="${layerT(cam, 1.35)}">${S.fore || ''}${A(front)}${dc.fore || ''}</g>`;
   }
   // ---------- legendas ----------
@@ -75,12 +76,12 @@
     WORDS.forEach((w, i) => { const ww = wid(w); if (cur.length && (cw + SP + ww > MAXW || cur.length >= 4 || WORDS[i - 1].frase !== w.frase || /[,.:?!]$/.test(WORDS[i - 1].w))) { chunks.push(cur); cur = []; cw = 0; } cur.push(i); cw += (cur.length > 1 ? SP : 0) + ww; });
     if (cur.length) chunks.push(cur);
   }
-  function captions(t, y) {
+  function captions(t, y, size = 30) {
     if (!chunks) buildChunks(); let ch = null;
     for (let i = 0; i < chunks.length; i++) { const a = WORDS[chunks[i][0]], b = WORDS[chunks[i][chunks[i].length - 1]], nx = chunks[i + 1] ? WORDS[chunks[i + 1][0]].ini : 1e9; if (t >= a.ini - 0.04 && t < Math.min(b.fim + 0.25, nx - 0.01)) { ch = chunks[i]; break; } }
     if (!ch) return '';
     const ws = ch.map(i => WORDS[i]), txt = ws.map(w => clean(w.w)), wd = txt.map(s => cv.measureText(s).width + 4), SP = 9, total = wd.reduce((a, b) => a + b, 0) + SP * (txt.length - 1); let x = 512 - total / 2, out = '';
-    txt.forEach((s, k) => { const act = t >= ws[k].ini - 0.02 && (k === txt.length - 1 || t < ws[k + 1].ini - 0.02); out += `<text x="${f(x + wd[k] / 2)}" y="${y}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="30" fill="${act ? '#ffc93c' : '#ffffff'}" stroke="#1a2038" stroke-width="7" stroke-linejoin="round" paint-order="stroke">${s}</text>`; x += wd[k] + SP; });
+    txt.forEach((s, k) => { const act = t >= ws[k].ini - 0.02 && (k === txt.length - 1 || t < ws[k + 1].ini - 0.02); out += `<text x="${f(x + wd[k] / 2)}" y="${y}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="${size}" fill="${act ? '#ffc93c' : '#ffffff'}" stroke="#1a2038" stroke-width="7" stroke-linejoin="round" paint-order="stroke">${s}</text>`; x += wd[k] + SP; });
     return out;
   }
   // ---------- overlays ----------
@@ -100,7 +101,7 @@
   G.shotSVG = shotSVG;
   G.panel = (x, y, w, h, cfg, t, t0) => { const m = Object.assign({ t0: t0 || 0, d: 99 }, cfg); const id = 'pn' + Math.round(x * 3 + y * 5 + w * 7); return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})"><g transform="translate(${x},${y}) scale(${w / 1024}) ">${shotSVG(t, m)}</g></g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#1d2747" stroke-width="4"/>`; };
   G.render = function (t) {
-    const s = shotAt(t), idx = SH.indexOf(s), lt = t - s.t0; let body = shotSVG(t, s) + overlay(s, t, lt); let extra = '';
+    const s = shotAt(t), idx = SH.indexOf(s), lt = t - s.t0; let body = shotSVG(t, s); if (s.dutch) body = `<g transform="rotate(${s.dutch} 512 288) translate(512,288) scale(1.14) translate(-512,-288)">${body}</g>`; body += overlay(s, t, lt); let extra = '';
     const tr = s.tr || 'c', d = { c: 0, w: 0.16, f: 0.5, i: 0.6, x: 0.35 }[tr] || 0;
     if (idx > 0 && d > 0 && lt < d) {
       const prev = SH[idx - 1], u = clamp(lt / d), pb = shotSVG(t, prev) + overlay(prev, t, t - prev.t0);
@@ -110,6 +111,8 @@
       else if (tr === 'f') { body = `<g>${u < 0.5 ? pb : body}</g><rect width="1024" height="576" fill="#06061a" opacity="${f(1 - Math.abs(u * 2 - 1))}"/>`; }
     }
     const fadeOut = clamp((t - (G.DUR - 2.5)) / 1.8), fadeIn = clamp(1 - t / 0.5);
-    return document.getElementById('r').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${innerWidth}" height="${innerHeight}" viewBox="0 0 1024 576"><defs>${blurDefs}</defs><clipPath id="scr"><rect width="1024" height="576"/></clipPath><g clip-path="url(#scr)">${body}${grade}<rect width="1024" height="576" fill="url(#vg)"/><rect width="1024" height="576" fill="url(#pg)" opacity=".3"/>${NOCAP ? '' : `<rect y="440" width="1024" height="136" fill="url(#cb)"/>${captions(t, 534)}`}<rect width="1024" height="576" fill="#06061a" opacity="${f(Math.max(fadeOut, fadeIn * 0))}"/></g></svg>`;
+    const inner = NOIR ? G.noirFinish(t, s, lt, body, NOCAP ? '' : captions(t, 562, 26), Math.max(fadeOut, 0))
+      : `${body}${grade}<rect width="1024" height="576" fill="url(#vg)"/><rect width="1024" height="576" fill="url(#pg)" opacity=".3"/>${NOCAP ? '' : `<rect y="440" width="1024" height="136" fill="url(#cb)"/>${captions(t, 534)}`}<rect width="1024" height="576" fill="#06061a" opacity="${f(Math.max(fadeOut, fadeIn * 0))}"/>`;
+    return document.getElementById('r').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${innerWidth}" height="${innerHeight}" viewBox="0 0 1024 576"><defs>${blurDefs}</defs><clipPath id="scr"><rect width="1024" height="576"/></clipPath><g clip-path="url(#scr)">${inner}</g></svg>`;
   };
 })(window);

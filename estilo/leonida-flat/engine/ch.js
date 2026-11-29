@@ -2,7 +2,7 @@
 // cabeça que conduz o olhar), ciclo de caminhada, movimento secundário, transparência por partes do corpo.
 (function (G) {
   const { clamp, lerp, f, shade, mix, blend, noise1, rnd, NAVY } = G.L;
-  const OL = 3.8;
+  let OL = 3.8, SHADE_K = 1, RIM_K = 0;   // modo noir: contorno mais fino, sombra mais dura, luz de contorno forte
   let UID = 0;
 
   // ---------- elenco ----------
@@ -89,6 +89,7 @@
   let LT = null;                       // luz local do personagem {ox, oy, rim}
   function lit(d, k, shCol, shOp, rimOp) {
     if (!LT) return '';
+    shOp = Math.min(1, shOp * SHADE_K); rimOp = Math.max(rimOp, rimOp > 0 || RIM_K > 0 ? RIM_K : 0);
     const ox = LT.ox * k, oy = LT.oy * k, id1 = 's' + (++UID), id2 = 'r' + (++UID);
     const box = 'maskUnits="userSpaceOnUse" x="-420" y="-720" width="840" height="900"', R = '<rect x="-420" y="-720" width="840" height="900" fill="#fff"/>';
     let s = `<mask id="${id1}" ${box}>${R}<path d="${d}" transform="translate(${f(ox)},${f(oy)})" fill="#000"/></mask><path d="${d}" fill="${shCol}" opacity="${shOp}" mask="url(#${id1})"/>`;
@@ -112,11 +113,11 @@
 
   // ---------- rosto ----------
   function face(c, e, turn, look, uid) {
-    const W = c.W, H = c.H, sk = c.skin, k = 1 - 0.22 * Math.abs(turn), ox = turn * 17, ex = 25 * k, ey = 6, rx = 16.5, ry = 19.5;
+    const W = c.W, H = c.H, sk = c.skin, k = 1 - 0.22 * Math.abs(turn), ox = turn * 17, ex = 25 * k * (c.eyeX || 1), ey = 6, rx = 16.5, ry = 19.5, es = c.eyeS || 1;
     let s = '';
     const eye = (sgn, far) => {
       const cx = sgn * ex + ox, sc = far ? 1 - 0.28 * Math.abs(turn) : 1;
-      let g = `<g transform="translate(${f(cx)},${ey}) scale(${f(sc)},1)">`;
+      let g = `<g transform="translate(${f(cx)},${ey}) scale(${f(sc * es)},${es})">`;
       if (e.arc > 0.5) g += `<path d="M${-rx + 2},4 Q0,${-ry * 0.95} ${rx - 2},4" fill="none" stroke="${NAVY}" stroke-width="5" stroke-linecap="round"/>`;
       else {
         const id = `ec${uid}${sgn > 0 ? 'R' : 'L'}`;
@@ -131,13 +132,13 @@
         if (c.lash) g += `<path d="M${sgn * (rx - 3)},${-ry * 0.42} l${sgn * 8},-4.5 M${sgn * (rx - 1)},${-ry * 0.12} l${sgn * 8.5},-1.5 M${sgn * (rx - 5)},${-ry * 0.68} l${sgn * 6.5},-6" stroke="${NAVY}" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
       }
       g += '</g>';
-      const by = ey - ry - 10 + e.browY, ang = (e.browA + (sgn > 0 ? e.brow2 : -e.brow2)) * (sgn > 0 ? -1 : 1);
+      const by = ey - ry * es - 10 * es + e.browY, ang = (e.browA + (sgn > 0 ? e.brow2 : -e.brow2)) * (sgn > 0 ? -1 : 1);
       g += `<g transform="translate(${f(cx)},${f(by)}) rotate(${f(ang)})"><path d="M${-13 * sc},1.5 Q0,${-5.5} ${13 * sc},1.5" fill="none" stroke="${c.brow}" stroke-width="${c.wrinkle ? 8.4 : 6.8}" stroke-linecap="round"/></g>`;
       return g;
     };
     const farSide = turn > 0.05 ? -1 : (turn < -0.05 ? 1 : 0);
     s += eye(-1, farSide === -1) + eye(1, farSide === 1);
-    if (e.blush > 0.02) s += ell(-39 * k + ox, 30, 11, 7, '#e8776c', 'none', 0, `opacity="${f(e.blush * 0.55)}"`) + ell(39 * k + ox, 30, 11, 7, '#e8776c', 'none', 0, `opacity="${f(e.blush * 0.55)}"`);
+    if (e.blush > 0.02) s += ell(-39 * k + ox, 30, 11, 7, '#e8776c', 'none', 0, `opacity="${f(e.blush * (c._n ? 0.22 : 0.55))}"`) + ell(39 * k + ox, 30, 11, 7, '#e8776c', 'none', 0, `opacity="${f(e.blush * (c._n ? 0.22 : 0.55))}"`);
     if (c.freckles) for (let i = 0; i < 5; i++) s += `<circle cx="${f((i % 2 ? 30 : -32) * k + ox + (i - 2) * 3)}" cy="${f(24 + (i % 3) * 4)}" r="1.5" fill="${shade(sk, -0.3)}" opacity=".7"/>`;
     const ny = 25 - e.nose * 3, nz = c.nose || 1;
     s += nz > 1.3 ? `<path d="M${-5 * nz + ox},${ny + 2} Q${-7 * nz + ox},${ny + 10} ${ox},${ny + 9} Q${7 * nz + ox},${ny + 10} ${5 * nz + ox},${ny + 2} Q${ox},${ny - 6} ${-5 * nz + ox},${ny + 2}Z" fill="${shade(sk, -0.1)}" stroke="${shade(sk, -0.5)}" stroke-width="2.4" stroke-linejoin="round"/>`
@@ -359,5 +360,5 @@
     return s + '</g>';
   }
 
-  G.CH = { CAST, EXPR, POSE, POSE0, drawChar, flute, path, ell, tube, ik, OL, hand, lit, olOf, colorOutlines, setLight: l => { LT = l; } };
+  G.CH = { setStyle: s => { if (s === 'noir') { OL = 2.6; SHADE_K = 1.25; RIM_K = 0.55; } else { OL = 3.8; SHADE_K = 1; RIM_K = 0; } }, CAST, EXPR, POSE, POSE0, drawChar, flute, path, ell, tube, ik, OL, hand, lit, olOf, colorOutlines, setLight: l => { LT = l; } };
 })(window);

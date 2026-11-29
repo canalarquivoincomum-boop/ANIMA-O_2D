@@ -56,4 +56,6 @@
     phoneUp: PP({ hR: [40, -150], hL: [-34, -86], gR: 'grip', lean: -1 }),
     shrug: PP({ hL: [-52, -108], hR: [52, -108], gL: 'open', gR: 'open', lean: 0 })
   });
+  // modo noir: proporções adultas (cabeça mais estreita, olhos menores) e expressões mais sérias
+  G.applyNoir = () => { Object.keys(CAST).forEach(k => { const c = CAST[k]; if (c._n) return; c._n = 1; c.W = Math.round(c.W * 0.8); c.eyeS = 0.62; c.eyeX = 1.12; c.H = Math.round(c.H * 1.04); }); };
 })(window);
