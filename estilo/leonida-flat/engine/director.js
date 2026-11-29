@@ -38,7 +38,7 @@
     const r = SIL ? G.FIG.draw(o) : CH.drawChar(o); let svg = r.svg;
     if (SIL) { const lk = (S._look && G.LOOKS[S._look]) ? G.LOOKS[S._look].rim : '#ffb35c'; const rk = a.rim || G.FX.rimKey(lk); const ssc = (a.s || 1) * 0.94, fl = o.flip || 1, hx = x + fl * ssc * r.J.head[0], hy = y + ssc * r.J.head[1];
       svg = G.FX.sil(svg, rk, fl * -4.2 * (a.s || 1), -2.6 * (a.s || 1), x, y);
-      if (!a.back) svg += G.FX.glints(hx, hy, ssc, fl, look, Math.min(0.9, expr.lid + (expr.arc > 0.5 ? 0.7 : 0)), expr.pup < 0.8 ? 1 : 0, a.eye || '#fff6d8', r.J.eyeEx * ssc); }
+      if (!a.back) svg += G.FX.glints(hx, hy, ssc, fl, look, Math.min(0.9, expr.lid + (expr.arc > 0.5 ? 0.7 : 0)), expr.pup < 0.8 ? 1 : 0, a.eye || '#fff6d8', r.J.eyeEx * ssc) + G.FX.faceMarks(hx, hy, ssc, fl, expr, a.eye || '#fff6d8', r.J.eyeEx, o.turn || 0); }
     if (a.echo) svg = G.FX.echo(svg, a.echo[0] || 9, a.echo[1] || -3, a.echo[2] === undefined ? 0.45 : a.echo[2], a.echo[3] || 1);
     if (a.dissolve !== undefined) { const p = V(a.dissolve, lt), k = a.s || 1; svg = G.FX.dissolve(svg, p, [x - 95 * k, y - 300 * k, 190 * k, 330 * k], a.cell || 11, a.seed || 1); }
     if (a.op !== undefined) { const op = V(a.op, lt); svg = `<g opacity="${f(op)}">${svg}</g>`; }
@@ -63,7 +63,7 @@
     if (s.draw) return s.draw(t, lt, s);
     const S = G.SETS[s.set](t, s.soFn ? s.soFn(t, lt) : (s.so || {})); S._actors = {}; S._look = s.look;
     (s.actors || []).forEach(a => { const x = V(a.x, lt), y = a.y === undefined ? S.floor : V(a.y, lt); S._actors[a.c + (a.id || '')] = { x, y, s: a.s || 1 }; if (a.id) S._actors[a.id] = { x, y, s: a.s || 1 }; });
-    if (SIL) { const T = x => G.silSet(x, s.lut); S.far = T(S.far); S.mid = T(S.mid); S.near = T(S.near); S.fore = T(S.fore || ''); const OUT = { street: 1, busstop: 1, vice: 1, house: 1, sea: 1, road: 1, forest: 1 }, tn = (G.LOOKS[s.look] || {}).tint || '#3a4a7a'; S.far += G.FX.fog(300, 430, tn, 0.45); S.mid += G.FX.fog(330, 450, tn, 0.3); S.fore = (S.fore || '') + (s.nofore ? '' : (OUT[s.set] ? G.FX.fronds(t) : G.FX.frame(t))); } else if (NOIR) { S.far = G.tone(S.far); S.mid = G.tone(S.mid); S.near = G.tone(S.near); S.fore = G.tone(S.fore || ''); }
+    if (SIL) { const T = x => G.silSet(x, s.lut); S.far = T(S.far); S.mid = T(S.mid); S.near = T(S.near); S.fore = T(S.fore || ''); const OUT = { street: 1, busstop: 1, vice: 1, house: 1, sea: 1, road: 1, forest: 1 }, tn = (G.LOOKS[s.look] || {}).tint || '#3a4a7a'; S.far += G.FX.fog(300, 430, tn, 0.3); S.mid += G.FX.fog(330, 450, tn, 0.18); S.fore = (S.fore || '') + (s.nofore ? '' : (OUT[s.set] ? G.FX.fronds(t) : G.FX.frame(t))); } else if (NOIR) { S.far = G.tone(S.far); S.mid = G.tone(S.mid); S.near = G.tone(S.near); S.fore = G.tone(S.fore || ''); }
     const dc = s.deco ? s.deco(t, lt, S) : {}; const cam = camAt(s, lt, t);
     const acts = (s.actors || []).slice().sort((p, q) => (p.z || V(p.y === undefined ? S.floor : p.y, lt)) - (q.z || V(q.y === undefined ? S.floor : q.y, lt)));
     const back = acts.filter(a => a.z === -1), mid = acts.filter(a => a.z !== -1 && a.z !== 2), front = acts.filter(a => a.z === 2);
@@ -112,7 +112,8 @@
       if (tr === 'x') body = `<g>${pb}</g><g opacity="${f(E.ease(u))}">${body}</g>`;
       else if (tr === 'i') { const fc = s.irisAt || [512, 250]; body = `<g>${pb}</g><clipPath id="ir"><circle cx="${fc[0]}" cy="${fc[1]}" r="${f(E.out(u) * 1100)}"/></clipPath><g clip-path="url(#ir)">${body}</g>`; }
       else if (tr === 'w') { const k = u < 0.5 ? pb : body, a = u < 0.5 ? u * 2 : (1 - u) * 2; body = `<g filter="url(#wh)" transform="translate(${f((u < 0.5 ? -1 : 1) * (1 - Math.abs(a - 1)) * 0)},0)">${k}</g>`; }
-      else if (tr === 'g') { const k = u < 0.5 ? pb : body, sh1 = Math.sin(t * 190) * 26 * (1 - u), sh2 = Math.cos(t * 170) * 18 * (1 - u); body = `<g transform="translate(${f(sh1)},0)">${k}</g><g filter="url(#cy)" opacity=".5" transform="translate(${f(-sh2)},0)">${k}</g><g filter="url(#mg)" opacity=".4" transform="translate(${f(sh2)},0)">${k}</g>` + G.FX.glitchBars(t, 7, 0.9); }
+      else if (tr === 'g') { const k = u < 0.5 ? pb : body, j = (1 - u), s1 = Math.sin(t * 190) * 34 * j, band = (i, h) => { const y = ((Math.sin(t * 60 + i * 7) * 0.5 + 0.5) * 520); return `<clipPath id="gb${i}"><rect x="0" y="${f(y)}" width="1024" height="${h}"/></clipPath><g clip-path="url(#gb${i})" transform="translate(${f(Math.sin(t * 130 + i) * 60 * j)},0)">${k}</g>`; };
+        body = `<g transform="translate(${f(s1 * 0.3)},0)">${k}</g>` + band(1, 46) + band(2, 28) + band(3, 64) + `<g opacity="${f(0.55 * j)}" filter="url(#cy)" transform="translate(${f(-14 * j)},0)">${k}</g>`; }
       else if (tr === 'f') { body = `<g>${u < 0.5 ? pb : body}</g><rect width="1024" height="576" fill="#06061a" opacity="${f(1 - Math.abs(u * 2 - 1))}"/>`; }
     }
     const fadeOut = clamp((t - (G.DUR - 2.5)) / 1.8), fadeIn = clamp(1 - t / 0.5);

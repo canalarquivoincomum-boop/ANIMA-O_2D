@@ -40,5 +40,16 @@
     L.concat(R).forEach((q, i) => { s += `<path d="${leaf(q[0], q[1], q[2] + sw * (i % 2 ? 1 : -1), q[3], q[4])}" fill="#03050c"/>`; }); return `<g filter="url(#bl4)" opacity=".96">${s}</g>`; };
   FX.frame = (t) => `<g filter="url(#bl4)"><rect x="-40" y="-20" width="92" height="640" fill="#03050c" opacity=".92"/><rect x="990" y="-20" width="80" height="640" fill="#03050c" opacity=".92"/><path d="M-40,-20 L1070,-20 L1070,20 Q512,48 -40,20Z" fill="#03050c" opacity=".85"/></g>`;
   FX.fog = (y0, y1, col, op = 0.35) => `<defs><linearGradient id="fg${col.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset=".55" stop-color="${col}" stop-opacity="${op}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><rect x="-700" y="${y0}" width="2500" height="${y1 - y0}" fill="url(#fg${col.slice(1)})"/>`;
+
+  // sobrancelhas e boca como linhas de luz sobre a silhueta (emoção sem desenhar rosto)
+  FX.faceMarks = (x, y, s, flip, e, col = '#fff6d8', ex = 7.4, turn = 0) => {
+    if (!e) return ''; const bY = (e.browY || 0), bA = (e.browA || 0), sw = 1.7 * s; let o = '';
+    for (const sg of [-1, 1]) { const cx = x + sg * ex * s + turn * 2 * s, by = y - 10 * s + bY * 0.55 * s, inner = [cx - sg * 4.6 * s, by - bA * 0.32 * s], outer = [cx + sg * 5.2 * s, by + bA * 0.26 * s];
+      o += `<path d="M${f(inner[0])},${f(inner[1])} Q${f((inner[0] + outer[0]) / 2)},${f(Math.min(inner[1], outer[1]) - 1.8 * s)} ${f(outer[0])},${f(outer[1])}" stroke="${col}" stroke-width="${f(sw)}" fill="none" stroke-linecap="round" opacity=".78"/>`; }
+    const mw = Math.max(3, (e.mw || 12) * 0.62) * s, my = y + 13 * s, mc = (e.mc || 0) * 4.2 * s, mo = (e.mo || 0) * 7 * s, mx = x + turn * 1.5 * s;
+    if (e.mround > 0.4) o += `<ellipse cx="${f(mx)}" cy="${f(my + 2 * s)}" rx="${f(3 * s)}" ry="${f(4 * s)}" fill="${col}" opacity=".7"/>`;
+    else if (mo > 0.8) o += `<path d="M${f(mx - mw)},${f(my)} Q${f(mx)},${f(my + mc - 1 * s)} ${f(mx + mw)},${f(my)} Q${f(mx)},${f(my + mo + mc + 3 * s)} ${f(mx - mw)},${f(my)}Z" fill="${col}" opacity=".62"/>`;
+    else o += `<path d="M${f(mx - mw)},${f(my)} Q${f(mx)},${f(my + mc * 1.6)} ${f(mx + mw)},${f(my)}" stroke="${col}" stroke-width="${f(sw)}" fill="none" stroke-linecap="round" opacity=".6"/>`;
+    return o; };
   FX.glitchBars = (t, seed = 1, op = 0.5) => { let s = ''; for (let i = 0; i < 3; i++) { const y = rnd(Math.floor(t * 12) * 3 + i + seed) * 520; s += `<rect x="0" y="${f(y)}" width="1024" height="${f(3 + rnd(i + seed) * 9)}" fill="#7ff0ff" opacity="${f(op * rnd(Math.floor(t * 12) + i))}"/>`; } return s; };
 })(window);

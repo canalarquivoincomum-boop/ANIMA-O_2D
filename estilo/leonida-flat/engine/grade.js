@@ -8,7 +8,7 @@
     // mundo suspeito: dia lavado, frio, sombras azuladas
     wary: { tint: '#4a6a8a', rim: '#dff1ff', ov: t => `<rect width="1024" height="576" fill="#9aa8c8" opacity=".16"/>` + rad('lkw', 0.5, 0.5, 0.8, '#5a6cb0', 0, 0.2) },
     // a simulação aparece: ciano, grade fraca, falhas raras
-    sim: { tint: '#1f6a86', rim: '#9ff4ff', ov: t => `<rect width="1024" height="576" fill="#3f5fae" opacity=".14"/>` + FX.grid(0, 1024, 330, 576, t, '#8ff4ff', 0.12) + (Math.sin(t * 2.3) > 0.97 ? FX.glitchBars(t, 3, 0.5) : '') },
+    sim: { tint: '#1f6a86', rim: '#9ff4ff', ov: t => `<rect width="1024" height="576" fill="#3f5fae" opacity=".07"/>` + FX.grid(0, 1024, 330, 576, t, '#8ff4ff', 0.12) + (Math.sin(t * 2.3) > 0.97 ? FX.glitchBars(t, 3, 0.5) : '') },
     dusk: { tint: '#a8386a', rim: '#ffc79a', ov: t => `<rect width="1024" height="576" fill="#e0709a" opacity=".12"/>` + rad('lku', 0.2, 0.9, 0.9, '#ffb36a', 0.28) + FX.motes(t, 18, 0, 100, 1024, 520, '#ffd9b0', 0.4) },
     night: { tint: '#101a48', rim: '#9fb4ff', ov: t => `<rect width="1024" height="576" fill="#0d1236" opacity=".46"/>` },
     // mundo real do jogador: quarto escuro, brilho de tela azul-quente
