@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Poppins;font-weight:800;src:url(fonts/Poppins-800.ttf)}html,body{margin:0;background:#000}svg{display:block}</style>
+<script src="lib.js"></script><script src="ch.js"></script><script src="world.js"></script><script src="cast.js"></script></head><body><div id="r"></div><script>
+const names=['elias','raul','arthur','gas','beach','cop','chef','jason','lucia','player'];
+function render(t){ let s='<rect width="1024" height="576" fill="#f2e6d0"/><rect y="470" width="1024" height="106" fill="#d8c9ae"/>';
+ const row=(ns,y,sc,ex)=>ns.forEach((n,i)=>{ s+=CH.drawChar({cast:n,x:60+i*(900/(ns.length-1||1)),y,s:sc,t,ph:i,pose:CH.POSE.stand,expr:CH.EXPR[ex[i%ex.length]],look:[512,260],flip:1}).svg+W.T(60+i*(900/(ns.length-1||1)),y+22,n.toUpperCase(),11,'#1d2747'); });
+ row(names,300,0.62,['neutral','smile','curious']); row(['n1','n2','n3','n4','n5','elias','raul','arthur'],545,0.62,['smile','worry','shock','sad']);
+ document.getElementById('r').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${innerWidth}" height="${innerHeight}" viewBox="0 0 1024 576">${s}</svg>`; }
+</script></body></html>

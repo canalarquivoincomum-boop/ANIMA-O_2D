@@ -1,0 +1,78 @@
+// story_a1.js — ATO 1: gancho (frases 0–9) e o ônibus (10–41).
+(function (G) {
+  const H = G.H, sh = G.sh, { cu, mid } = G.H, { R, C, T, P } = G.W, CH = G.CH; const N = '#1d2747';
+  const Z = 0;   // todos os planos usam o chão do próprio set
+  const driverX = 300;
+
+  // ===== GANCHO =====
+  sh(0, r => ({ set: 'bar', so: { glow: 1 }, cam: [530, 214, 2.7, 2.15], grade: { c: '#a8734a', a: 0.1 }, ov: 'scan', stamps: [{ s: '2021', x: 110, y: 96, sz: 64, c: '#ffd24a', t: 0.5 }] }));
+  sh(1, r => ({ set: 'house', tr: 'x', cam: [470, 290, 1.25, 1.0], ov: 'rec', stamps: [{ s: '2026', x: 110, y: 96, sz: 64, c: '#7fd1d1', t: 0.4 }],
+    actors: [{ c: 'jason', back: true, x: [[0, 140], [4.8, 330]], s: 0.8, y: 520, p: 'stand', look: [470, 300] }] }));
+  sh(2, r => ({ set: 'house', cam: [400, 330, 1.4, 1.85], ov: 'rec', actors: [{ c: 'jason', back: true, x: 250, s: 0.9, y: 520, look: [350, 330], p: 'relax' }] }));
+  sh(3, r => ({ set: 'garage', so: { n: 140, door: true }, cam: [430, 250, 1.0, 1.32], ov: 'rec', tr: 'w', actors: [{ c: 'jason', back: true, x: 130, s: 1.15, y: 560, z: 2, look: [430, 200], p: 'relax' }] }));
+  sh(4, r => ({ set: 'garage', so: { n: 140, door: true }, cam: [330, 230, 2.1, 2.5], ov: 'rec' }));
+  sh(4, r => ({ set: 'street', cam: [600, 380, 1.4, 1.5], ov: 'rec', deco: (t, lt) => ({ behind: `<g opacity="${(1 - Math.min(1, Math.max(0, (lt - 0.6) / 0.9))).toFixed(2)}">${G.W.car(620, 455, 0.8, '#e8553d', 1, {})}</g>` + G.W.car(380, 452, 0.7, '#7aa6d9', 1) }) }), 6);
+  sh(4, r => ({ set: 'garage', so: { n: 140, door: true }, cam: [850, 180, 3.4, 3.7], ov: 'rec', deco: (t, lt) => ({ mid: `<g opacity="${Math.min(1, Math.max(0, (lt - 0.5) / 0.4)).toFixed(2)}"><path d="M820,70 l90,100 M910,70 l-90,100" stroke="#d13b3b" stroke-width="8" stroke-linecap="round"/></g>` }) }), 11);
+  sh(5, r => ({ set: 'garage', so: { n: 140, door: true, sim: false }, cam: [470, 210, 1.5, 2.2], ov: 'rec', deco: () => ({ mid: `<g transform="translate(430,170) rotate(-3)">` + R(0, 0, 130, 100, '#fffbe8', 3, 3.2) + `<g transform="translate(65,50) scale(2)">${G.OBJ.controller()}</g></g>` }) }));
+  sh(6, r => ({ set: 'plain', so: { c1: '#cfd8ee', c2: '#eef1fa', floor: 560 }, tr: 'x', cam: [512, 288, 1, 1.05], draw: (t, lt, s) => { const S = G.SETS.plain(t, s.so); return S.far + S.mid + `<g transform="translate(80,110)">${G.houseScene(0, 0, 400, 300, t, {})}${R(0, 0, 400, 300, 'none', 0, 5)}</g>` + `<g transform="translate(544,110)">${R(0, 0, 400, 300, '#8a5a45', 0, 5)}${R(20, 20, 360, 260, '#d9b88a', 0, 0)}<g transform="translate(120,60)">${R(-10, -10, 180, 140, '#4a2e22', 3, 3.4)}${G.houseScene(0, 0, 160, 120, t, {})}</g></g>` + T(280, 450, '2026', 40, '#3a7bd5') + T(744, 450, '2021', 40, '#e8553d'); } }));
+  sh(7, r => ({ set: 'plain', so: { c1: '#cfd8ee', c2: '#eef1fa', floor: 560 }, cam: [512, 288, 1, 1.05], draw: (t, lt, s) => { const S = G.SETS.plain(t, s.so); const u = Math.min(1, lt / 2.2);
+      return S.far + S.mid + `<g transform="translate(80,110)">${G.houseScene(0, 0, 400, 300, t, {})}${R(0, 0, 400, 300, 'none', 0, 5)}</g><g transform="translate(544,110)">${R(0, 0, 400, 300, '#8a5a45', 0, 5)}${R(20, 20, 360, 260, '#d9b88a', 0, 0)}<g transform="translate(120,60)">${R(-10, -10, 180, 140, '#4a2e22', 3, 3.4)}${G.houseScene(0, 0, 160, 120, t, {})}</g></g>` +
+        `<path d="M480,260 Q512,${220 - 30 * Math.sin(t * 4)} 544,260" stroke="#d13b3b" stroke-width="6" fill="none" stroke-dasharray="${Math.round(u * 80)} 200" stroke-linecap="round"/>` + T(512, 470, '?', 90, '#d13b3b', `opacity="${u.toFixed(2)}"`); } }));
+  sh(8, r => ({ set: 'plain', so: { c1: '#cfd8ee', c2: '#eef1fa', floor: 560 }, cam: [512, 288, 1.0, 1.08], draw: (t, lt, s) => { const S = G.SETS.plain(t, s.so);
+      return S.far + S.mid + `<g transform="translate(80,110)">${G.houseScene(0, 0, 400, 300, t, {})}${R(0, 0, 400, 300, 'none', 0, 5)}</g><g transform="translate(544,110)">${R(0, 0, 400, 300, '#8a5a45', 0, 5)}${R(20, 20, 360, 260, '#d9b88a', 0, 0)}<g transform="translate(120,60)">${R(-10, -10, 180, 140, '#4a2e22', 3, 3.4)}${G.houseScene(0, 0, 160, 120, t, {})}</g></g>` +
+        `<path d="M480,260 Q512,200 544,260" stroke="#d13b3b" stroke-width="7" fill="none" stroke-linecap="round" opacity="${(0.6 + 0.4 * Math.sin(t * 5)).toFixed(2)}"/><circle cx="480" cy="260" r="8" fill="#d13b3b"/><circle cx="544" cy="260" r="8" fill="#d13b3b"/>`; } }));
+  sh(9, r => ({ set: 'garage', so: { n: 140, door: true }, tr: 'f', cam: [500, 250, 1.02, 1.12], grade: { c: '#0d1230', a: 0.25 }, stamps: [{ s: 'HISTÓRIA FICTÍCIA', x: 512, y: 250, sz: 40, c: '#fff', t: 0.4 }] }));
+
+  // ===== O ÔNIBUS =====
+  sh(10, r => ({ set: 'street', tr: 'i', irisAt: [512, 300], cam: [512, 330, 1.05, 1.0], so: {}, actors: [{ c: 'elias', x: 300, y: 404, s: 0.42, look: [700, 440], e: 'neutral' }],
+    deco: (t, lt) => ({ front: G.W.bus(-200 + lt * 380, 452, 0.72, 1, { moving: true, t }) }) }));
+  sh(11, r => ({ set: 'street', cam: [512, 330, 1.0, 1.1], stamps: [{ s: 'BELVILLE', x: 130, y: 470, sz: 56, c: '#ffd24a', t: 0.2, out: 3.0 }], actors: [{ c: 'elias', x: [[0, 640], [3.3, 360]], y: 545, s: 0.7, e: 'neutral', p: 'relax' }] }));
+  sh(11, r => ({ set: 'workshop', cam: [520, 330, 1.2, 1.32], actors: [{ c: 'elias', x: 520, y: 540, s: 0.95, look: [760, 360], p: 'inspect', e: 'focus' }] }), 4);
+  sh(11, r => ({ set: 'workshop', cam: [900, 340, 1.7, 1.55], actors: [{ c: 'elias', x: 900, y: 540, s: 1.0, p: [[0, 'relax'], [0.8, 'play']], e: [[0, 'focus'], [1.2, 'warm']], look: [940, 360], hold: { h: 'R', o: 'cup', dy: 6 } }] }), 8);
+  sh(12, r => ({ set: 'street', so: { light: 'r' }, cam: [330, 410, 1.5, 1.6], deco: () => ({ behind: G.H.driver(driverX, 450, 1.0, '#7aa6d9', 'elias', 0, { e: 'tired', look: [700, 420] }) }) }));
+  sh(12, r => ({ set: 'street', so: { light: 'r' }, cam: [1100, 330, 1.9, 2.0], deco: (t, lt) => ({ near: '' }) }), 7);
+  sh(12, r => ({ set: 'street', so: { light: 'r' }, cam: [500, 410, 1.2, 1.25], deco: (t, lt) => ({ behind: G.H.driver(driverX, 440, 1.0, '#7aa6d9', 'elias', t, { e: lt < 1 ? 'tired' : 'curious', look: [[0, [700, 420]], [1.2, [600, 440]]][lt < 1 ? 0 : 1][1] }) + G.W.bus(1300 - lt * 420, 462, 0.8, -1, { moving: true, t }) }) }), 9);
+  // 13: homem com o rosto dele na janela
+  sh(13, r => ({ set: 'busin', so: { speed: 1 }, cam: H.face(560,556,.95,2.0,.12,true), actors: [{ c: 'raul', x: 560, y: 556, s: 0.95, p: 'sitIdle', e: 'flat', look: [900, 190] }] }));
+  sh(14, r => ({ set: 'street', cam: H.face(330,545,1.0,2.3,.15), actors: [{ c: 'elias', x: 330, y: 545, s: 1.0, p: 'stand', e: [[0, 'curious'], [0.7, 'shock']], look: [900, 440] }] }));
+  sh(15, r => ({ set: 'plain', so: { c1: '#dfd0b4', c2: '#f4ead2', floor: 470 }, cam: [512, 386, 1.7, 1.8], actors: [{ c: 'elias', x: 330, y: 560, s: 1.0, e: 'shock', look: [690, 330] }, { c: 'raul', x: 700, y: 560, s: 1.0, e: 'flat', look: [330, 330], f: -1 }] }));
+  sh(16, r => ({ set: 'street', so: { light: 'g' }, cam: [[0, 420, 400, 1.05], [3, 900, 400, 1.15, 'io']], tr: 'w',
+    deco: (t, lt) => ({ behind: G.W.car(driverX, 440, 1.0, '#7aa6d9', 1) + G.W.bus(700 + lt * 280, 452, 0.78, 1, { moving: true, t }) }),
+    actors: [{ c: 'elias', x: [[0, 330], [2.9, 1250, 'in']], y: 545, s: 0.78, p: 'run', e: 'worry', look: [[0, [900, 450]], [3, [1500, 450]]] }] }));
+  sh(17, r => ({ set: 'busstop', cam: [[0, 700, 400, 1.2], [2.6, 800, 400, 1.35]], deco: (t, lt) => ({ behind: G.W.bus(720, 460, 0.95, 1, {}) }),
+    actors: [{ c: 'elias', x: [[0, 200], [1.8, 860, 'out'], [2.6, 900]], y: 545, s: 0.85, p: 'run', e: [[0, 'worry'], [1.8, 'sheepish']], look: [880, 420], op: [[0, 1], [2.3, 1], [2.9, 0]] }] }));
+  sh(17, r => ({ set: 'busin', so: { speed: 0.6 }, cam: [[0, 300, 330, 1.2], [4.2, 560, 330, 1.35]], actors: [
+    { c: 'raul', x: 640, y: 556, s: 0.9, p: 'sitIdle', e: 'flat', look: [900, 190] }, { c: 'elias', x: [[0, 120], [3.8, 480, 'out']], y: 556, s: 0.9, p: 'relax', e: 'worry', look: [640, 330] }] }), 8);
+  sh(18, r => ({ set: 'busin', so: { speed: 0.6 }, cam: H.face(640,556,1.0,2.1,.15,true), actors: [{ c: 'raul', x: 640, y: 556, s: 1.0, p: [[0, 'sitLean'], [0.9, 'sitIdle']], e: [[0, 'flat'], [1.0, 'curious']], look: [[0, [900, 480]], [1.1, [300, 330]]] }] }));
+  sh(19, r => ({ set: 'busin', so: { speed: 0.4 }, cam: [520, 360, 1.5, 1.55], actors: [{ c: 'raul', x: 640, y: 556, s: 0.92, p: 'sitIdle', e: 'stare', look: [380, 330] }, { c: 'elias', x: 380, y: 556, s: 0.92, p: 'relax', e: 'shock', look: [640, 330], f: 1 }] }));
+  sh(20, r => ({ set: 'busin', so: { speed: 0.4 }, cam: H.face(640,556,1.0,1.8,.1,true), actors: [{ c: 'raul', x: 640, y: 556, s: 1.0, p: 'sitIdle', e: 'stare', look: [380, 340] }] }));
+  sh(21, r => ({ set: 'busin', so: { speed: 0.4 }, cam: H.face(640,556,1.0,2.1,.15,true), actors: [{ c: 'raul', x: 640, y: 556, s: 1.0, p: 'sitIdle', e: 'curious', talk: [[0.05, 0.95]], look: [380, 340] }] }));
+  sh(22, r => ({ set: 'busin', so: { speed: 0.4 }, cam: H.face(400,556,1.0,2.0,.15,true), actors: [{ c: 'elias', x: 400, y: 556, s: 1.0, p: 'relax', e: [[0, 'shock'], [0.7, 'curious']], look: [640, 340] }] }));
+  sh(23, r => ({ set: 'busin', so: { speed: 0.4 }, cam: H.face(400,556,1.0,2.0,.1,true), actors: [{ c: 'elias', x: 400, y: 556, s: 1.0, p: 'relax', e: 'curious', talk: [[0.05, 0.8]], look: [640, 340] }] }));
+  sh(24, r => ({ set: 'busin', so: { speed: 0.8 }, cam: H.face(640,556,1.0,1.7,.15,true), actors: [{ c: 'raul', x: 640, y: 556, s: 1.0, p: 'sitIdle', e: 'ponder', look: [[0, [380, 340]], [0.9, [900, 190]]] }] }));
+  sh(25, r => ({ set: 'busin', so: { speed: 0.8 }, cam: H.face(640,556,1.0,1.9,.15,true), actors: [{ c: 'raul', x: 640, y: 556, s: 1.0, p: 'sitIdle', e: 'ponder', look: [[0, [900, 190]], [0.7, [420, 340]]] }] }));
+  sh(26, r => ({ set: 'busin', so: { speed: 0.5 }, cam: H.face(640,556,1.0,2.2,.15,true), actors: [{ c: 'raul', x: 640, y: 556, s: 1.0, p: 'sitIdle', e: 'worry', talk: [[0.05, 1.5]], look: [380, 340] }] }));
+  sh(27, r => ({ set: 'busin', so: { speed: 0.5 }, cam: [520, 340, 1.4, 1.5], actors: [{ c: 'raul', x: 640, y: 556, s: 0.95, p: 'sitIdle', e: 'calm', look: [380, 340] }, { c: 'elias', x: 380, y: 556, s: 0.95, p: 'relax', e: 'curious', look: [640, 340] }] }));
+  // 28: mesmo rosto, mesma altura, cicatriz
+  sh(28, r => ({ set: 'plain', so: { c1: '#dfd0b4', c2: '#f4ead2', floor: 470 }, cam: [512, 362, 1.45, 1.55], actors: [{ c: 'elias', x: 400, y: 530, s: 1.0, e: 'curious', look: [620, 300], p: 'stand' }, { c: 'raul', x: 624, y: 530, s: 1.0, e: 'curious', look: [400, 300], p: 'stand', f: -1 }],
+    deco: (t, lt) => ({ front: `<g opacity="${(0.5 + 0.2 * Math.sin(t * 3)).toFixed(2)}"><path d="M330,222 L694,222" stroke="#d13b3b" stroke-width="3" stroke-dasharray="8 6"/></g>` }) }));
+  sh(28, r => ({ set: 'plain', so: { c1: '#dfd0b4', c2: '#f4ead2', floor: 470 }, cam: [512, 288, 1.0, 1.05], draw: (t, lt, s) => { const S = G.SETS.plain(t, s.so), sk = '#c58a60';
+    const arm = (x, cloth, cuff, flip) => `<g transform="translate(${x},330) scale(${flip},1)">` + CH.path('M-34,-170 C-44,-110 -28,-30 -22,36 L26,34 C28,-30 44,-110 36,-170Z', cloth, N, 4) + CH.path('M-30,-170 L40,-170 L36,-150 L-26,-150Z', cuff, N, 3.4) +
+      CH.path('M-20,-40 C-26,20 -20,60 -18,120 L24,118 C26,56 32,10 24,-40Z', sk, N, 4) + `<path d="M-2,20 q7,12 4,30 M-10,34 l18,-6" stroke="#8f342d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-2,20 q7,12 4,30" stroke="#fff" stroke-width="1.8" opacity=".55" fill="none"/>` + CH.hand({ skin: sk }, [2, 138], 90, 'mitt') + '</g>';
+    return S.far + S.mid + arm(330, '#5b86b8', '#456b98', 1) + arm(694, '#b5483f', '#8f342d', -1) + T(330, 505, 'ELIAS', 26, N) + T(694, 505, 'RAUL', 26, N); } }), 7);
+sh(29, r => ({ set: 'plain', so: { c1: '#cfe6ea', c2: '#f1f8f8', floor: 470 }, cam: [512, 288, 1.0, 1.05], draw: (t, lt, s) => { const S = G.SETS.plain(t, s.so); const u = i => Math.min(1, Math.max(0, (lt - [0.1, r(29, 6) - 0.2, r(29, 11) - 0.3][i]) / 0.35)); const pop = (i, svg) => `<g opacity="${u(i).toFixed(2)}" transform="scale(${(0.7 + 0.3 * u(i)).toFixed(2)})">${svg}</g>`;
+      return S.far + S.mid + `<g transform="translate(0,0)">` + `<g transform="translate(170,300)">${pop(0, G.icon.truck(0, 0, 1.3))}</g><g transform="translate(512,300)">${pop(1, G.icon.flag(-40, 40, 1.6, '#3a7bd5', '#fff') + G.icon.flag(60, 40, 1.6, '#e8553d', '#ffd24a'))}</g><g transform="translate(850,310)">${pop(2, G.icon.cupNo(0, 0, 1.4))}</g></g>` + T(170, 450, 'CAMINHÃO', 20, N) + T(512, 450, 'OUTRO TIME', 20, N) + T(850, 450, 'SEM CAFÉ', 20, N); } }));
+  sh(30, r => ({ set: 'workshop', cam: H.face(900,540,1.0,1.7,.1), actors: [{ c: 'elias', x: 900, y: 540, s: 1.0, p: 'play', e: [[0, 'warm'], [0.8, 'happy']], look: [980, 360], hold: { h: 'R', o: 'cup', dy: 6 } }] }));
+  sh(31, r => ({ set: 'busin', so: { speed: 0.3 }, cam: [520, 360, 1.5, 1.6], actors: [{ c: 'raul', x: 640, y: 556, s: 0.92, p: [[0, 'sitIdle'], [r(31, 1), 'phoneUp']], e: 'calm', look: [380, 340], hold: { h: 'R', o: 'phone', dy: -4, rot: -8 } }, { c: 'elias', x: 380, y: 556, s: 0.92, p: 'relax', e: 'curious', look: [560, 330] }] }));
+  const phone = (inner) => G.phoneFrame(inner);
+  sh(32, r => ({ set: 'plain', so: { c1: '#cfd8ee', c2: '#eef1fa' }, cam: [512, 288, 1, 1.04], draw: (t, lt, s) => { const S = G.SETS.plain(t, s.so); let g = ''; for (let i = 0; i < 6; i++) { const u = Math.min(1, Math.max(0, (lt - 0.15 * i) / 0.3)); g += `<g opacity="${u.toFixed(2)}">${G.polaroid(70 + (i % 3) * 140, 130 + Math.floor(i / 3) * 170, 120, 150, i * 3 + 1, {})}</g>`; } return S.far + S.mid + phone(R(0, 0, 420, 520, '#10142e', 0, 0) + g); } }));
+  sh(33, r => ({ set: 'plain', so: { c1: '#cfd8ee', c2: '#eef1fa' }, cam: [512, 288, 1, 1.04], draw: (t, lt, s) => G.SETS.plain(t, s.so).far + phone(G.VIG.gas(0, 0, 420, 520, t)) }));
+  sh(34, r => ({ set: 'plain', so: { c1: '#cfd8ee', c2: '#eef1fa' }, cam: [512, 288, 1, 1.04], draw: (t, lt, s) => G.SETS.plain(t, s.so).far + phone(G.VIG.beach(0, 0, 420, 520, t)) }));
+  sh(35, r => ({ set: 'plain', so: { c1: '#cfd8ee', c2: '#eef1fa' }, cam: [512, 288, 1, 1.04], draw: (t, lt, s) => G.SETS.plain(t, s.so).far + phone(G.VIG.patrol(0, 0, 420, 520, t)) }));
+  sh(36, r => ({ set: 'plain', so: { c1: '#f2e4c8', c2: '#fbf3e2', floor: 470 }, cam: [512, 290, 1.0, 1.08], actors: ['gas', 'beach', 'cop', 'chef', 'elias'].map((c, i) => ({ c, x: 130 + i * 190, y: 520, s: 0.95, p: 'relax', e: ['happy', 'warm', 'neutral', 'smile', 'curious'][i], look: [512, 270], ph: i * 0.7 })) }));
+  sh(37, r => ({ set: 'busin', so: { speed: 0.3 }, cam: [640, 330, 1.7, 1.85], stamps: [{ s: '23', x: 330, y: 300, sz: 120, c: '#ffd24a', t: 0.3 }], actors: [{ c: 'raul', x: 780, y: 556, s: 0.95, p: 'sitIdle', e: 'tired', look: [380, 340] }] }));
+  sh(38, r => ({ set: 'busin', so: { speed: 0.3 }, cam: H.face(780,556,1.0,1.9,.1,true), actors: [{ c: 'raul', x: 780, y: 556, s: 1.0, p: 'sitLean', e: 'sad', look: [[0, [380, 340]], [0.7, [700, 540]]] }] }));
+  sh(39, r => ({ set: 'busin', so: { speed: 0.3 }, cam: H.face(380,556,1.0,1.9,.1,true), actors: [{ c: 'elias', x: 380, y: 556, s: 1.0, p: 'relax', e: 'worry', talk: [[0.1, 1.0]], look: [780, 340] }] }));
+  sh(40, r => ({ set: 'busin', so: { speed: 0.3 }, cam: H.face(780,556,1.0,1.8,.1,true), actors: [{ c: 'raul', x: 780, y: 556, s: 1.0, p: 'sitIdle', e: 'ponder', look: [380, 340] }] }));
+  sh(41, r => ({ set: 'busin', so: { speed: 0.3 }, cam: H.face(780,556,1.0,2.2,.25,true), grade: { c: '#10163f', a: 0.12 }, actors: [{ c: 'raul', x: 780, y: 556, s: 1.0, p: 'sitIdle', e: [[0, 'worry'], [1.0, 'dread']], talk: [[0.05, 1.5]], look: [[0, [380, 340]], [1.6, [1000, 340]]] }] }));
+})(window);
