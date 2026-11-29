@@ -1,0 +1,163 @@
+{
+ "titulo": "O Chá de Domingo",
+ "narrador": "dav",
+ "duracao_max": 110,
+ "cauda": 3.2,
+ "frases": [
+  {
+   "id": "D01",
+   "voz": "dav",
+   "texto": "Duas e catorze da manhã. Um áudio de uma mulher que eu não conheço."
+  },
+  {
+   "id": "D02",
+   "voz": "dav",
+   "texto": "Quarenta e um segundos. Ela falava de chá."
+  },
+  {
+   "id": "C1",
+   "voz": "car",
+   "texto": "Oi, Má! É a Carol. O chá de domingo não vai dar. O Rui disse que vai chover, e eu estou sem guarda-chuva. De novo. Beijo, tá?"
+  },
+  {
+   "id": "D03",
+   "voz": "dav",
+   "texto": "Olhei pela janela. Não havia uma nuvem."
+  },
+  {
+   "id": "D04",
+   "voz": "dav",
+   "texto": "Ela dizia chover sorrindo. Do jeito de quem sorri com os dentes apertados."
+  },
+  {
+   "id": "D05",
+   "voz": "dav",
+   "texto": "Escrevi: acho que você errou o número."
+  },
+  {
+   "id": "D06",
+   "voz": "dav",
+   "texto": "Visto. Nenhuma resposta."
+  },
+  {
+   "id": "C2",
+   "voz": "car2",
+   "texto": "Má... se for você, a palavra é guarda-chuva. Rua dos Jacarandás, oitenta e dois. Apartamento três. Eu só preciso que alguém saiba."
+  },
+  {
+   "id": "D07",
+   "voz": "dav",
+   "texto": "Não era a Má. Era eu."
+  },
+  {
+   "id": "D08",
+   "voz": "dav",
+   "texto": "Eu podia dormir e fingir que era engano. Ou ligar."
+  },
+  {
+   "id": "D09",
+   "voz": "dav",
+   "texto": "Liguei para o cento e noventa. Passei o endereço e a palavra: guarda-chuva."
+  },
+  {
+   "id": "D10",
+   "voz": "dav",
+   "texto": "Depois escrevi para ela: eu estou aqui. Não precisa responder. Eu fico."
+  },
+  {
+   "id": "D11",
+   "voz": "dav",
+   "texto": "Fiquei até as cinco, olhando o visto azul."
+  },
+  {
+   "id": "D12",
+   "voz": "dav",
+   "texto": "Às sete e dois, um áudio."
+  },
+  {
+   "id": "C3",
+   "voz": "car",
+   "texto": "Oi... é a Carol. Eu estou na casa da minha irmã. Eu não sei o seu nome. Obrigada por ficar."
+  },
+  {
+   "id": "D13",
+   "voz": "dav",
+   "texto": "Eu nunca soube o sobrenome dela. Ela nunca soube o meu."
+  },
+  {
+   "id": "D14",
+   "voz": "dav",
+   "texto": "Número errado. Hora certa."
+  }
+ ],
+ "linha_do_tempo": [
+  {
+   "id": "D01",
+   "pausa": 0.0
+  },
+  {
+   "id": "D02",
+   "pausa": 0.35
+  },
+  {
+   "id": "C1",
+   "pausa": 0.5
+  },
+  {
+   "id": "D03",
+   "pausa": 0.55
+  },
+  {
+   "id": "D04",
+   "pausa": 0.4
+  },
+  {
+   "id": "D05",
+   "pausa": 0.6
+  },
+  {
+   "id": "D06",
+   "pausa": 0.6
+  },
+  {
+   "id": "C2",
+   "pausa": 1.6
+  },
+  {
+   "id": "D07",
+   "pausa": 0.8
+  },
+  {
+   "id": "D08",
+   "pausa": 0.5
+  },
+  {
+   "id": "D09",
+   "pausa": 0.6
+  },
+  {
+   "id": "D10",
+   "pausa": 0.6
+  },
+  {
+   "id": "D11",
+   "pausa": 0.55
+  },
+  {
+   "id": "D12",
+   "pausa": 1.0
+  },
+  {
+   "id": "C3",
+   "pausa": 0.6
+  },
+  {
+   "id": "D13",
+   "pausa": 0.8
+  },
+  {
+   "id": "D14",
+   "pausa": 0.9
+  }
+ ]
+}

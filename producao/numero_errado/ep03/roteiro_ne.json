@@ -1,0 +1,154 @@
+{
+ "titulo": "O Café Ruim",
+ "narrador": "jor",
+ "duracao_max": 110,
+ "cauda": 3.2,
+ "frases": [
+  {
+   "id": "J01",
+   "voz": "jor",
+   "texto": "Quatro e doze da manhã. Último ônibus da linha, vazio, e um áudio de dois minutos."
+  },
+  {
+   "id": "J02",
+   "voz": "jor",
+   "texto": "De uma mulher que eu nunca vi, falando com um tal de Antônio."
+  },
+  {
+   "id": "I1",
+   "voz": "iv",
+   "texto": "Antônio, é a Ivone. Eles disseram que hoje você não acorda. Depois das oito não deixam eu entrar. Hospital Santa Luzia, UTI, leito sete. Eu fiz o seu café. Ficou ruim. Acorda pra me dizer que ficou ruim."
+  },
+  {
+   "id": "J03",
+   "voz": "jor",
+   "texto": "Não era para mim. Eu só dirijo."
+  },
+  {
+   "id": "J04",
+   "voz": "jor",
+   "texto": "Mas o Santa Luzia fica a quatro quarteirões da minha rota."
+  },
+  {
+   "id": "J05",
+   "voz": "jor",
+   "texto": "Eu podia seguir o horário. Ou desviar."
+  },
+  {
+   "id": "J06",
+   "voz": "jor",
+   "texto": "Desviei."
+  },
+  {
+   "id": "J07",
+   "voz": "jor",
+   "texto": "A enfermeira da noite olhou para a minha farda e para o celular na minha mão."
+  },
+  {
+   "id": "J08",
+   "voz": "jor",
+   "texto": "Eu disse: tenho um recado da esposa dele. Ela fez café, ficou ruim."
+  },
+  {
+   "id": "J09",
+   "voz": "jor",
+   "texto": "Ela deixou. Cinco minutos."
+  },
+  {
+   "id": "J10",
+   "voz": "jor",
+   "texto": "Encostei o celular no ouvido dele e apertei o play."
+  },
+  {
+   "id": "I2",
+   "voz": "iv",
+   "texto": "Acorda pra me dizer que ficou ruim."
+  },
+  {
+   "id": "J11",
+   "voz": "jor",
+   "texto": "O aparelho, que fazia um bipe lento, começou a acelerar."
+  },
+  {
+   "id": "J12",
+   "voz": "jor",
+   "texto": "Às seis, uma mensagem."
+  },
+  {
+   "id": "J13",
+   "voz": "jor",
+   "texto": "Eu não sabia que dava para rir e chorar dentro de um ônibus."
+  },
+  {
+   "id": "J14",
+   "voz": "jor",
+   "texto": "Número errado. Ônibus certo."
+  }
+ ],
+ "linha_do_tempo": [
+  {
+   "id": "J01",
+   "pausa": 0.0
+  },
+  {
+   "id": "J02",
+   "pausa": 0.35
+  },
+  {
+   "id": "I1",
+   "pausa": 0.5
+  },
+  {
+   "id": "J03",
+   "pausa": 0.6
+  },
+  {
+   "id": "J04",
+   "pausa": 0.45
+  },
+  {
+   "id": "J05",
+   "pausa": 0.5
+  },
+  {
+   "id": "J06",
+   "pausa": 0.7
+  },
+  {
+   "id": "J07",
+   "pausa": 0.7
+  },
+  {
+   "id": "J08",
+   "pausa": 0.5
+  },
+  {
+   "id": "J09",
+   "pausa": 0.6
+  },
+  {
+   "id": "J10",
+   "pausa": 0.6
+  },
+  {
+   "id": "I2",
+   "pausa": 0.5
+  },
+  {
+   "id": "J11",
+   "pausa": 0.7
+  },
+  {
+   "id": "J12",
+   "pausa": 1.0
+  },
+  {
+   "id": "J13",
+   "pausa": 2.2
+  },
+  {
+   "id": "J14",
+   "pausa": 0.9
+  }
+ ]
+}

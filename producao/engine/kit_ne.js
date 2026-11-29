@@ -47,12 +47,12 @@
     // Lia sentada na cama, com o cobertor na frente (esconde as pernas)
     const lx = 340, ly = 790, pose = Object.assign({}, POSE0, POSE.sit, o.pose || {}, { hipDrop: 36 }); const ex = Object.assign({}, EXPR.calm, o.expr || {});
     s += `<ellipse cx="${lx}" cy="${ly - 100}" rx="150" ry="130" fill="#7a5a8a" opacity=".5"/>`;
-    s += drawChar({ cast: 'lia', x: lx, y: ly, s: 1.9, flip: 1, t, ph: 1.4, pose, expr: ex, look: o.look || [lx - 40, 540], turn: o.turn === undefined ? 0.05 : o.turn, light: { ox: 1, oy: -0.5, rim: '#7fe0ff' }, propsFn: J => `<g transform="translate(${f((J.hL[0] + J.hR[0]) / 2)},${f(J.hL[1] + 6)}) rotate(-6)">${K.phoneProp(o.scr || '#4a6bff')}</g>` }).svg;
+    s += drawChar({ cast: o.cast || 'lia', x: lx, y: ly, s: 1.9, flip: 1, t, ph: 1.4, pose, expr: ex, look: o.look || [lx - 40, 540], turn: o.turn === undefined ? 0.05 : o.turn, light: { ox: 1, oy: -0.5, rim: '#7fe0ff' }, propsFn: J => `<g transform="translate(${f((J.hL[0] + J.hR[0]) / 2)},${f(J.hL[1] + 6)}) rotate(-6)">${K.phoneProp(o.scr || '#4a6bff')}</g>` }).svg;
     s += `<path d="M120,716 Q340,690 576,720 L576,1024 L90,1024Z" fill="${morning ? '#e0a860' : '#c9852f'}" stroke="${NAVY}" stroke-width="5"/>`;
     for (let i = 0; i < 6; i++) s += `<path d="M${150 + i * 70},${728 + (i % 2) * 6} q-14,130 -36,296" stroke="#a06a1f" stroke-width="4" fill="none" opacity=".45"/>`;
     s += `<path d="M120,716 Q340,690 576,720" fill="none" stroke="#ffe0a0" stroke-width="6" opacity=".6"/>`;
     // luz da tela no rosto e no cobertor
-    const glow = o.glow === undefined ? 1 : o.glow; s += `<circle cx="${lx - 10}" cy="610" r="${f(250 + 10 * Math.sin(t * 3))}" fill="url(#pg)" opacity="${f(glow)}" style="mix-blend-mode:screen"/>`;
+    if (o.tint) s += `<rect width="576" height="1024" fill="#ffb97a" opacity="${f(o.tint * 0.28)}" style="mix-blend-mode:soft-light"/>`; const glow = o.glow === undefined ? 1 : o.glow; s += `<circle cx="${lx - 10}" cy="610" r="${f(250 + 10 * Math.sin(t * 3))}" fill="url(#pg)" opacity="${f(glow)}" style="mix-blend-mode:screen"/>`;
     return s; };
   // ---------- cozinha do seu Raimundo ----------
   NE.kitchen = (t, lt, o = {}) => {

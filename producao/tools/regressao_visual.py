@@ -17,6 +17,8 @@ ENGINE = os.path.join(RAIZ, "producao", "engine"); GOLD = os.path.join(RAIZ, "do
 QUADROS = {
     "s1": [1.0, 3.5, 7.0, 16.0, 28.5, 31.0, 35.0, 41.0, 46.0, 57.0, 60.0, 65.5, 76.0, 83.0, 91.8, 97.0, 101.5, 105.0],
     "s3": [0.5, 2.0, 4.0, 6.7, 9.7, 12.0, 15.0, 19.4, 22.0, 27.0, 30.5, 36.0, 38.0, 43.0, 47.5, 53.0, 57.0, 61.0, 65.0, 70.8, 73.0],
+    "s4": [0.5, 1.6, 4.2, 7.5, 12.6, 15.9, 19.8, 25.0, 29.0, 31.5, 36.7, 39.3, 43.2, 47.5, 52.3, 55.2, 58.0, 63.0, 68.0],
+    "s5": [0.5, 3.0, 4.7, 10.5, 14.6, 17.2, 24.5, 27.6, 32.8, 35.4, 38.0, 45.8, 49.7, 52.3, 54.7, 58.8, 61.4, 63.0, 68.0],
     "s2": [1.0, 4.2, 6.0, 9.4, 13.0, 20.8, 22.7, 26.0, 36.5, 45.0, 52.5, 58.5, 69.0, 73.4, 80.0, 86.5, 89.5, 91.8, 96.5, 101.5],
 }
 def renderizar(hist, tempos, saida):
@@ -24,9 +26,10 @@ def renderizar(hist, tempos, saida):
     r = subprocess.run(["node", "render.js", "main_s.html", saida, "--w", "576", "--h", "1024", "--q", f"s={n}", "--times", ",".join(f"{t:.2f}" for t in tempos)], cwd=ENGINE, capture_output=True, text=True)
     if r.returncode or "PAGEERROR" in (r.stderr or ""): sys.exit("falha ao renderizar " + hist + ": " + (r.stderr or r.stdout)[:400])
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--gerar", action="store_true"); ap.add_argument("--limite", type=float, default=6.0); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--gerar", action="store_true"); ap.add_argument("--limite", type=float, default=6.0); ap.add_argument("--so", default="", help="só estas histórias, ex.: s4,s5"); a = ap.parse_args()
     os.makedirs(GOLD, exist_ok=True); ruim = 0
     for hist, tempos in QUADROS.items():
+        if a.so and hist not in a.so.split(','): continue
         with tempfile.TemporaryDirectory() as tmp:
             renderizar(hist, tempos, tmp)
             for t in tempos:

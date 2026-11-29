@@ -1,0 +1,117 @@
+{
+ "dur": 71.203,
+ "frases": [
+  {
+   "id": "J01",
+   "voz": "jor",
+   "texto": "Quatro e doze da manhã. Último ônibus da linha, vazio, e um áudio de dois minutos.",
+   "ini": 0.0,
+   "fim": 5.679
+  },
+  {
+   "id": "J02",
+   "voz": "jor",
+   "texto": "De uma mulher que eu nunca vi, falando com um tal de Antônio.",
+   "ini": 6.029,
+   "fim": 9.339
+  },
+  {
+   "id": "I1",
+   "voz": "iv",
+   "texto": "Antônio, é a Ivone. Eles disseram que hoje você não acorda. Depois das oito não deixam eu entrar. Hospital Santa Luzia, UTI, leito sete. Eu fiz o seu café. Ficou ruim. Acorda pra me dizer que ficou ruim.",
+   "ini": 9.839,
+   "fim": 22.54
+  },
+  {
+   "id": "J03",
+   "voz": "jor",
+   "texto": "Não era para mim. Eu só dirijo.",
+   "ini": 23.14,
+   "fim": 25.638
+  },
+  {
+   "id": "J04",
+   "voz": "jor",
+   "texto": "Mas o Santa Luzia fica a quatro quarteirões da minha rota.",
+   "ini": 26.088,
+   "fim": 29.257
+  },
+  {
+   "id": "J05",
+   "voz": "jor",
+   "texto": "Eu podia seguir o horário. Ou desviar.",
+   "ini": 29.757,
+   "fim": 32.345
+  },
+  {
+   "id": "J06",
+   "voz": "jor",
+   "texto": "Desviei.",
+   "ini": 33.045,
+   "fim": 33.589
+  },
+  {
+   "id": "J07",
+   "voz": "jor",
+   "texto": "A enfermeira da noite olhou para a minha farda e para o celular na minha mão.",
+   "ini": 34.289,
+   "fim": 38.102
+  },
+  {
+   "id": "J08",
+   "voz": "jor",
+   "texto": "Eu disse: tenho um recado da esposa dele. Ela fez café, ficou ruim.",
+   "ini": 38.602,
+   "fim": 43.644
+  },
+  {
+   "id": "J09",
+   "voz": "jor",
+   "texto": "Ela deixou. Cinco minutos.",
+   "ini": 44.244,
+   "fim": 46.801
+  },
+  {
+   "id": "J10",
+   "voz": "jor",
+   "texto": "Encostei o celular no ouvido dele e apertei o play.",
+   "ini": 47.401,
+   "fim": 50.622
+  },
+  {
+   "id": "I2",
+   "voz": "iv",
+   "texto": "Acorda pra me dizer que ficou ruim.",
+   "ini": 51.122,
+   "fim": 52.687
+  },
+  {
+   "id": "J11",
+   "voz": "jor",
+   "texto": "O aparelho, que fazia um bipe lento, começou a acelerar.",
+   "ini": 53.387,
+   "fim": 56.545
+  },
+  {
+   "id": "J12",
+   "voz": "jor",
+   "texto": "Às seis, uma mensagem.",
+   "ini": 57.545,
+   "fim": 59.081
+  },
+  {
+   "id": "J13",
+   "voz": "jor",
+   "texto": "Eu não sabia que dava para rir e chorar dentro de um ônibus.",
+   "ini": 61.281,
+   "fim": 64.597
+  },
+  {
+   "id": "J14",
+   "voz": "jor",
+   "texto": "Número errado. Ônibus certo.",
+   "ini": 65.497,
+   "fim": 68.003
+  }
+ ]
+}

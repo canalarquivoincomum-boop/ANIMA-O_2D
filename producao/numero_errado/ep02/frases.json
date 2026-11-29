@@ -1,0 +1,124 @@
+{
+ "dur": 71.503,
+ "frases": [
+  {
+   "id": "D01",
+   "voz": "dav",
+   "texto": "Duas e catorze da manhã. Um áudio de uma mulher que eu não conheço.",
+   "ini": 0.0,
+   "fim": 3.275
+  },
+  {
+   "id": "D02",
+   "voz": "dav",
+   "texto": "Quarenta e um segundos. Ela falava de chá.",
+   "ini": 3.625,
+   "fim": 6.172
+  },
+  {
+   "id": "C1",
+   "voz": "car",
+   "texto": "Oi, Má! É a Carol. O chá de domingo não vai dar. O Rui disse que vai chover, e eu estou sem guarda-chuva. De novo. Beijo, tá?",
+   "ini": 6.672,
+   "fim": 13.806
+  },
+  {
+   "id": "D03",
+   "voz": "dav",
+   "texto": "Olhei pela janela. Não havia uma nuvem.",
+   "ini": 14.356,
+   "fim": 16.719
+  },
+  {
+   "id": "D04",
+   "voz": "dav",
+   "texto": "Ela dizia chover sorrindo. Do jeito de quem sorri com os dentes apertados.",
+   "ini": 17.119,
+   "fim": 21.174
+  },
+  {
+   "id": "D05",
+   "voz": "dav",
+   "texto": "Escrevi: acho que você errou o número.",
+   "ini": 21.774,
+   "fim": 23.632
+  },
+  {
+   "id": "D06",
+   "voz": "dav",
+   "texto": "Visto. Nenhuma resposta.",
+   "ini": 24.232,
+   "fim": 26.045
+  },
+  {
+   "id": "C2",
+   "voz": "car2",
+   "texto": "Má... se for você, a palavra é guarda-chuva. Rua dos Jacarandás, oitenta e dois. Apartamento três. Eu só preciso que alguém saiba.",
+   "ini": 27.645,
+   "fim": 35.601
+  },
+  {
+   "id": "D07",
+   "voz": "dav",
+   "texto": "Não era a Má. Era eu.",
+   "ini": 36.401,
+   "fim": 37.808
+  },
+  {
+   "id": "D08",
+   "voz": "dav",
+   "texto": "Eu podia dormir e fingir que era engano. Ou ligar.",
+   "ini": 38.308,
+   "fim": 40.939
+  },
+  {
+   "id": "D09",
+   "voz": "dav",
+   "texto": "Liguei para o cento e noventa. Passei o endereço e a palavra: guarda-chuva.",
+   "ini": 41.539,
+   "fim": 45.84
+  },
+  {
+   "id": "D10",
+   "voz": "dav",
+   "texto": "Depois escrevi para ela: eu estou aqui. Não precisa responder. Eu fico.",
+   "ini": 46.44,
+   "fim": 51.005
+  },
+  {
+   "id": "D11",
+   "voz": "dav",
+   "texto": "Fiquei até as cinco, olhando o visto azul.",
+   "ini": 51.555,
+   "fim": 53.724
+  },
+  {
+   "id": "D12",
+   "voz": "dav",
+   "texto": "Às sete e dois, um áudio.",
+   "ini": 54.724,
+   "fim": 56.43
+  },
+  {
+   "id": "C3",
+   "voz": "car",
+   "texto": "Oi... é a Carol. Eu estou na casa da minha irmã. Eu não sei o seu nome. Obrigada por ficar.",
+   "ini": 57.03,
+   "fim": 61.738
+  },
+  {
+   "id": "D13",
+   "voz": "dav",
+   "texto": "Eu nunca soube o sobrenome dela. Ela nunca soube o meu.",
+   "ini": 62.538,
+   "fim": 65.599
+  },
+  {
+   "id": "D14",
+   "voz": "dav",
+   "texto": "Número errado. Hora certa.",
+   "ini": 66.499,
+   "fim": 68.303
+  }
+ ]
+}

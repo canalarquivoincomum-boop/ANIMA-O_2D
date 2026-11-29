@@ -25,3 +25,10 @@
 - `estimate_only` antes de gerar; ver o saldo antes de escrever o roteiro.
 - Folhas de contato de **toda** a timeline pegam quase tudo; a regressão visual protege o passado; o lint de planos pega erros de índice/buraco/exceção.
 - Ferramentas bloqueadas (tag push, `sleep` longo) exigem alternativas: commit-baseline, laços `until`.
+
+## Número Errado ep.2 e ep.3 (aprendizados)
+- **Voz provisória offline** (Piper + filtro por personagem + Whisper por linha) destrava a animação quando o crédito acaba; mas os tempos mudam quando a voz final entrar → manter `data_sN.js` gerado por script e o render separado.
+- **Dividir áudio longo em planos com função** (cozinha → rosto → relógio → cartão) segura a atenção melhor que "tela + transcrição".
+- **Contagens visíveis** (08:00, 5:00, bpm 44→88) dão suspense sem narrar.
+- **Paciente em close** exige plano próprio; rotacionar um rig bodyless não serve em zoom.
+- Pistas visuais que o narrador não explica (casaco de homem na cadeira, sorriso de dentes apertados) deixam o espectador adivinhar antes — retenção por curiosidade. [HIP]

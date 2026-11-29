@@ -26,6 +26,11 @@
 | 22 | Créditos de voz insuficientes | Saldo free tier limitado | Texto enxuto + info na tela + `estimate_only` | `CLAUDE.md` ElevenLabs; estimar antes |
 | 23 | `import fonte_roteiros` escrevia arquivos no diretório atual | Código no escopo do módulo | Rodar de `roteiros/` | `04 §Armadilhas` |
 | 24 | Push de tag/ramo recusado ("hung up") | Proxy bloqueia refs extras; quedas de rede | Tentar de novo com espera; usar commit-baseline | Laço de retry nos comandos |
+| 25 | Cabeça do paciente (bodyless girada −82°) em close parecia uma bola com orelha | Rotacionar o rig inteiro deforma a leitura do rosto | Close do rosto **deitado levemente (−10°)** sobre travesseiro; plano aberto só como contexto | Contact sheet do ep.3; `kit_ne2 NE.bed` só em plano aberto |
+| 26 | Despertador cortado na borda esquerda durante o zoom (ep.2) | Objeto de cenário colado à borda + `K.pz` centrado à direita | Centro do zoom em x≈244 e zoom ≤ 1,18 nos planos do quarto; sem número quando o zoom passa disso | Olhar as bordas da folha de contato |
+| 27 | Etiqueta de endereço/apto. sumia na janela (ep.2) | Texto desenhado **dentro** do grupo com zoom (`K.ptr`) e índices de palavra errados | Texto fora do zoom + índices conferidos na lista `WORDS` | `checar_planos.js` + conferir `WORDS` ao indexar |
+| 27b | Hora das 8h desenhada como 7h (ep.3) | Ponteiros em ângulos improvisados | Hora a 240° e minuto a 0° | Conferir o relógio contra o texto |
+| 27c | Telefone solto em fundo vazio no plano da enfermeira | Peça decorativa sem personagem | Plano é um zoom do mesmo cenário (enfermeira / mão com o celular) | "Todo plano mostra o que a fala diz" |
 
 ## Padrões que se repetem (o que estudar)
 - **Camadas/ordem** (#18, #6, #7): sempre desenhar fundo → personagem → móvel da frente → luz.
