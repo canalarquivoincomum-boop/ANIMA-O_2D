@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANIMA-O 3D</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: rgba(16, 22, 30, 0.74);
+      --panel-border: rgba(255, 255, 255, 0.09);
+      --text: #e8edf3;
+      --muted: #93a1b1;
+      --accent: #ffb454;
+      --accent-2: #6fd1a6;
+      --danger: #ff6b6b;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
+      font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; }
+    canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; outline: none; }
+    #hud { position: fixed; inset: 0; pointer-events: none; padding: 12px; }
+    .col { position: absolute; top: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+    #left { left: 12px; width: 262px; }
+    #right { right: 12px; width: 300px; }
+    .panel { position: relative; background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 10px 12px; pointer-events: auto; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+    h1 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 6px; color: var(--accent); }
+    h2 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 10px 0 5px; font-weight: 600; }
+    .muted { color: var(--muted); }
+    .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    button, select { font: inherit; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid var(--panel-border);
+      border-radius: 8px; padding: 5px 9px; cursor: pointer; }
+    button:hover, select:hover { background: rgba(255,255,255,.12); }
+    button.on { background: rgba(255,180,84,.2); border-color: var(--accent); color: #fff; }
+    select option { background: #141b24; }
+
+    #clock { flex: none; }
+    #clock .date { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    #clock .sub { color: var(--muted); margin-bottom: 7px; }
+    #tools { flex: 0 1 auto; min-height: 0; overflow: auto; }
+    #tools .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    #tools .grid button { padding: 4px 2px; font-size: 11.5px; line-height: 1.1; }
+    #tools .grid button span { display: block; font-size: 16px; }
+    input[type=range] { width: 100%; accent-color: var(--accent); }
+    #inspector { flex: 0 1 auto; min-height: 0; overflow: auto; }
+    #inspector .name { font-size: 16px; font-weight: 650; }
+    #inspector .tag { display: inline-block; background: rgba(255,180,84,.18); color: var(--accent); border-radius: 6px; padding: 0 6px; margin-left: 4px; font-size: 11px; }
+    .stat { display: grid; grid-template-columns: 84px 1fr 34px; gap: 6px; align-items: center; margin: 2px 0; font-size: 12px; }
+    .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--accent-2); }
+    .link { color: var(--accent); cursor: pointer; text-decoration: underline dotted; }
+    #log { flex: none; margin-top: auto; max-height: 38%; overflow: hidden; }
+    #log .item { padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.05); animation: fade .5s; }
+    #log .item small { color: var(--muted); display: block; font-size: 10.5px; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    #bubbles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .bubble { position: absolute; transform: translate(-50%, -100%); font-size: 21px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); transition: opacity .3s; white-space: nowrap; }
+    .nameTag { position: absolute; transform: translate(-50%, -100%); background: rgba(10,14,20,.78); border: 1px solid var(--panel-border);
+      padding: 1px 7px; border-radius: 7px; font-size: 11.5px; white-space: nowrap; }
+    #hint { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); color: rgba(255,255,255,.55); font-size: 11.5px; text-align: center;
+      text-shadow: 0 1px 3px #000; pointer-events: none; max-width: 40%; }
+    #banner { position: fixed; inset: 0; display: grid; place-items: center; background: #0b0f14; z-index: 10; transition: opacity .6s; }
+    #banner.hide { opacity: 0; pointer-events: none; }
+    #banner div { text-align: center; }
+    #banner b { display: block; font-size: 22px; letter-spacing: .2em; color: var(--accent); margin-bottom: 6px; }
+    @media (max-width: 900px) { #left { width: 200px; } #right { width: 240px; } #hint { display: none; } }
+  </style>
+</head>
+<body>
+  <div id="banner"><div><b>ANIMA-O 3D</b><span class="muted">Criando o mundo…</span></div></div>
+  <div id="bubbles"></div>
+  <div id="hud">
+    <div class="col" id="left">
+      <div class="panel" id="clock"></div>
+      <div class="panel" id="tools"></div>
+    </div>
+    <div class="col" id="right">
+      <div class="panel" id="inspector" hidden></div>
+      <div class="panel" id="log"></div>
+    </div>
+  </div>
+  <div id="hint">Botão direito: girar · Roda: zoom · Botão do meio / WASD: mover · Q/E: girar · Espaço: pausar · F: seguir pessoa · [ ]: tamanho do pincel</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
