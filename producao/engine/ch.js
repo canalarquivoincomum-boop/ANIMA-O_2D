@@ -100,6 +100,7 @@
 
   // ---------- mão ----------
   function hand(c, p, ang, g) {
+    if (c.handFn) return c.handFn(c, p, ang, g);
     const sk = c.glove || c.skin, dk = shade(sk, c.glove ? 0.25 : -0.3);
     let s = `<g transform="translate(${f(p[0])},${f(p[1])}) rotate(${f(ang)})">`;
     if (g === 'fist' || g === 'grip') s += ell(2, 0, 14, 13, sk) + `<path d="M-4,-8 Q4,-10 10,-5 M-5,-2 Q4,-4 11,1 M-4,4 Q4,3 10,7" stroke="${dk}" stroke-width="2.4" fill="none" stroke-linecap="round"/>` + path('M-6,-10 Q2,-17 11,-11 Q6,-7 -2,-6Z', sk, NAVY, 3);

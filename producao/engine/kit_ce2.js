@@ -107,7 +107,7 @@
   // ================= personagem =================
   CE.P = (cast, x, y, s, t, o = {}) => { const ex = Object.assign({}, CH.EXPR.calm, typeof o.expr === 'string' ? CH.EXPR[o.expr] : (o.expr || {})); const mo = o.say ? G.KIT.mouth(t, o.say) : null; if (mo) Object.assign(ex, mo);
     if (o.talk) { const a = 0.25 + 0.55 * Math.abs(Math.sin(t * 13 + 1.3)); Object.assign(ex, { mo: a, mw: 11 + a * 5, mc: 0.3 }); }
-    return drawChar({ cast, x, y, s, flip: o.flip || 1, t, ph: o.ph === undefined ? (cast.length * 0.7) : o.ph, pose: Object.assign({}, CH.POSE0, CH.POSE[o.pose || 'stand'] || {}, o.pz || {}), expr: ex, look: o.look || [x, y - 190 * s - (o.pose === 'sit' ? 40 * s : 0)], light: o.light, turn: o.turn === undefined ? 0 : o.turn, walk: o.walk, idle: o.idle }).svg; };
+    return drawChar({ cast, x, y, s, flip: o.flip || 1, t, ph: o.ph === undefined ? (cast.length * 0.7) : o.ph, pose: Object.assign({}, CH.POSE0, CH.POSE[o.pose || 'stand'] || {}, o.pz || {}), expr: ex, look: o.look || [x, y - 208 * s + (o.pose === 'sit' ? 40 * s : 0)], light: o.light, turn: o.turn === undefined ? 0 : o.turn, walk: o.walk, idle: o.idle }).svg; };
   CE.X = (lt, keys) => G.L.track(keys.map(([t, v, d]) => ({ t, v, d: d === undefined ? 0.2 : d })), lt, v => typeof v === 'string' ? Object.assign({}, CH.EXPR[v]) : v);
   CE.at = (x, y, s) => [x, y - 190 * s];
   G.CE = CE;
