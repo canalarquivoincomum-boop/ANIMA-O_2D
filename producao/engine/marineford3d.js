@@ -12,16 +12,16 @@
     // nuvens (3 camadas, bordas iluminadas)
     for (let i = 0; i < 18; i++) { const L = i % 3, X = -300 + i * 36 + ((t * (0.8 + L * 0.6)) % 36), Y = 30 + (i * 19) % 90, Z = 380 + L * 90; it.push(C3.sprite(c, X, Y, Z, (x, y, k) => `<g opacity="${0.5 + L * 0.12}"><ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(38 * k)}" ry="${f(9 * k)}" fill="${['#4a2258', '#6a3068', '#8a3d6e'][L]}"/><ellipse cx="${f(x + 12 * k)}" cy="${f(y - 5 * k)}" rx="${f(24 * k)}" ry="${f(8 * k)}" fill="${['#5a2a62', '#7a3a70', '#9a4a72'][L]}"/><ellipse cx="${f(x + 8 * k)}" cy="${f(y - 8 * k)}" rx="${f(16 * k)}" ry="${f(3 * k)}" fill="#ffb27a" opacity=".5"/></g>`)); }
     // QG de Marineford (escalonado, branco, arcos)
-    it.push(C3.box(c, -120, 120, 0, 12, 196, 212, '#cfc8d2')); it.push(C3.box(c, -78, 78, 12, 26, 200, 212, '#ddd6dc')); it.push(C3.box(c, -36, 36, 26, 46, 204, 212, '#eae4ea')); it.push(C3.box(c, -14, 14, 46, 70, 206, 212, '#f4eff2'));
-    [-100, -60, 60, 100].forEach((x, i) => it.push(C3.spike(c, x, 204, 7, 36 + (i % 2) * 10, '#f0eaf0', { lw: 2.4 })));
+    it.push(C3.box(c, -120, 120, 0, 12, 196, 212, '#a59aab')); it.push(C3.box(c, -78, 78, 12, 26, 200, 212, '#b3a9b8')); it.push(C3.box(c, -36, 36, 26, 46, 204, 212, '#c2b8c6')); it.push(C3.box(c, -14, 14, 46, 70, 206, 212, '#d0c7d4'));
+    [-100, -60, 60, 100].forEach((x, i) => it.push(C3.spike(c, x, 204, 7, 36 + (i % 2) * 10, '#c9c0cd', { lw: 2.4 })));
     for (let i = -10; i <= 10; i++) it.push(C3.sprite(c, i * 10, 2, 195.5, (x, y, k) => arch(x, y, k, 1.6, 8)));
     for (let i = -5; i <= 5; i++) it.push(C3.sprite(c, i * 12, 13, 199.5, (x, y, k) => arch(x, y, k, 1.4, 7)));
     it.push(C3.sprite(c, 0, 58, 205, (x, y, k) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(5 * k)}" fill="#2a4a8a" stroke="${NAVY}" stroke-width="3"/><path d="M${f(x - 3 * k)},${f(y + 1.5 * k)} Q${f(x)},${f(y - 4.5 * k)} ${f(x + 3 * k)},${f(y + 1.5 * k)}" stroke="#fff" stroke-width="${f(0.8 * k)}" fill="none"/>`));
     // picos de gelo laterais (agrupados, alturas variadas)
     [-1, 1].forEach(sd => { for (let j = 0; j < 16; j++) { const X = sd * (36 + (j % 4) * 7 + rnd(j * 3.1) * 5), Z = -10 + j * 8.5 + rnd(j * 1.7) * 4, h = 16 + rnd(j * 5.3) * 30, w = 4 + rnd(j * 2.9) * 4; it.push(C3.spike(c, X, Z, w, h, '#a9d4e6', { ax: -sd * 2, shine: true })); } });
     // palco da execução (alto, branco, com escada e mastro com bandeira)
-    it.push(C3.box(c, -16, 16, 0, 14, 76, 94, '#e4dde4')); it.push(C3.box(c, -19, 19, 0, 3, 72, 98, '#b9b0bc')); it.push(C3.box(c, -4, 4, 0, 5, 70, 76, '#d0c8d2')); it.push(C3.box(c, -0.5, 0.5, 14, 24, 84, 85, '#554a58'));
-    it.push(C3.box(c, -10, 10, 14, 15, 80, 82, '#cfc8d2')); [-14, 14].forEach(x => it.push(C3.box(c, x - 0.4, x + 0.4, 14, 30, 78, 79, '#7a6a7e')));
+    it.push(C3.box(c, -16, 16, 0, 14, 76, 94, '#8d8294')); it.push(C3.box(c, -19, 19, 0, 3, 72, 98, '#6e6478')); it.push(C3.box(c, -4, 4, 0, 5, 70, 76, '#8a8092')); it.push(C3.box(c, -0.5, 0.5, 14, 24, 84, 85, '#554a58'));
+    it.push(C3.box(c, -10, 10, 14, 15, 80, 82, '#a59aab')); [-14, 14].forEach(x => it.push(C3.box(c, x - 0.4, x + 0.4, 14, 30, 78, 79, '#7a6a7e')));
     it.push(C3.sprite(c, 14, 30, 78, (x, y, k) => `<path d="M${f(x)},${f(y)} h${f(8 * k)} l${f(-1.5 * k)},${f(2 * k)} l${f(1.5 * k)},${f(2 * k)} h${f(-8 * k)}Z" fill="#e8e0d0" stroke="${NAVY}" stroke-width="2"/>`));
     // navios (casco, mastros, velas) acima do gelo, ao fundo
     [[-100, 60, '#6a4a3a'], [105, 90, '#5a4a4a'], [-130, 140, '#5a4a4a'], [140, 150, '#6a4a3a']].forEach(([x, z, col]) => { it.push(C3.box(c, x - 20, x + 20, 0, 9, z, z + 58, col)); [0, 1].forEach(m => { const mz = z + 14 + m * 26; it.push(C3.box(c, x - 0.6, x + 0.6, 9, 46, mz, mz + 1.2, '#3a2a2a')); it.push(C3.box(c, x - 13, x + 13, 18 + m * 2, 40, mz + 0.6, mz + 1.0, '#eee6d4')); }); });
@@ -30,6 +30,9 @@
     for (let ix = -9; ix < 9; ix++) for (let iz = 0; iz < 26; iz++) { const x0 = ix * T0, z0 = iz * T0 - 6; if (z0 + T0 < c.z + 0.3) continue; ground += C3.gpoly(c, [[x0, z0], [x0 + T0, z0], [x0 + T0, z0 + T0], [x0, z0 + T0]], (ix + iz) % 2 ? '#8a7482' : '#6f5c6c', 0.92, 0); }
     it.push({ z: 1e8, svg: ground });
     for (let i = 0; i < 9; i++) { const X = (rnd(i * 4.3) - 0.5) * 30, Z = 4 + rnd(i * 8.1) * 40; it.push({ z: 1e8 - 1, svg: C3.disc(c, X, Z, 1.2 + rnd(i * 6.1) * 2.4, '#1a1020', 0.5) }); }
+    // rachaduras e manchas (cada rachadura é uma polilinha no chão)
+    let cr = ''; for (let i = 0; i < 26; i++) { let X = (rnd(i * 6.1) - 0.5) * 40, Z = 3 + rnd(i * 2.7) * 48; let d = []; for (let k = 0; k < 5; k++) { X += (rnd(i * 9 + k) - 0.5) * 3.2; Z += 1.2 + rnd(i * 4 + k) * 2.2; const p = C3.P(c, X, 0, Z); if (p) d.push(f(p.x) + ',' + f(p.y)); } if (d.length > 2) cr += `<path d="M${d.join(' L')}" stroke="#120a1c" stroke-width="${f(1.2 + rnd(i) * 1.8)}" fill="none" opacity=".7" stroke-linecap="round"/>`; }
+    it.push({ z: 1e8 - 2, svg: cr });
     it.push(C3.grid(c, { z0: 0, z1: 160, dz: 6, x: 60, dx: 6, col: '#150d22', op: 0.35 }));
     // entulho, barris, canhões, caixas
     for (let i = 0; i < 30; i++) { const X = (rnd(i * 3.7) - 0.5) * 56, Z = 3 + rnd(i * 9.1) * 70, w = 0.4 + rnd(i * 5.3) * 1.4, h = 0.3 + rnd(i * 2.9) * 1.0; if (Math.abs(X) < 3.2 && Z < 12) continue; it.push(C3.box(c, X - w, X + w, 0, h, Z - w, Z + w, i % 3 ? '#8a7a8a' : '#6a5a6a', { lw: 2 })); }

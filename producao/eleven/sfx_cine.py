@@ -29,3 +29,12 @@ def choir(m, t0, d, notes, g):
     t = tt(d)
     y = sum((np.sin(2 * np.pi * midi(n) * t * (1 + 0.003 * np.sin(2 * np.pi * 5.2 * t + n))) + 0.45 * np.sin(2 * np.pi * midi(n) * 2 * t) + 0.25 * np.sin(2 * np.pi * midi(n) * 3 * t)) for n in notes)
     m.b(t0, y * env(len(t), d * 0.45, d * 0.45), g)
+# ---- extras para a Parte 1 v3
+def gasp(d=0.55, g=1.0):
+    t = tt(d); n = bp(noise(d), 500, 2600) * (np.sin(np.pi * np.minimum(t / d, 1)) ** 1.5) * (0.3 + 0.7 * (t / d)); return n * g
+def chain(d=0.9):
+    x = np.zeros(int(d * SR)); r = np.random.default_rng(11)
+    for _ in range(7): i = int(r.uniform(0, d - 0.25) * SR); m = metal(0.25, r.uniform(1800, 3200)) * r.uniform(0.3, 1.0); x[i:i + len(m)] += m[:len(x) - i]
+    return x
+def glint():
+    a = chime(3136, 0.7) * 0.7; b = chime(4186, 0.5) * 0.5; n = max(len(a), len(b)); x = np.zeros(n); x[:len(a)] += a; x[:len(b)] += b; return x
