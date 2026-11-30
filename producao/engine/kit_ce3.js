@@ -34,8 +34,8 @@
   CE.leave = (n, from, path, t, t0, seed = 0, o = {}) => {
     let out = ''; const arr = [];
     for (let i = 0; i < n; i++) { const r1 = rnd(seed + i * 3.3), r2 = rnd(seed + i * 5.9), r3 = rnd(seed + i * 7.7); const delay = t0 + r1 * (o.spread || 1.6); const lt = t - delay; if (lt < -0.05) { arr.push({ i, pos: [lerp(from[0], from[2], r2), lerp(from[1], from[3], r3)], arc: 0, dir: -1, sc: 0.5 + r3 * 0.2, op: 1 }); continue; }
-      const pts = [[lerp(from[0], from[2], r2), lerp(from[1], from[3], r3)]].concat(path.map(p => [p[0] + (r2 - 0.5) * 14, p[1] + (r3 - 0.5) * 8])); const leg = 0.46; const L = Math.floor(lt / leg), u = (lt % leg) / leg; if (L >= pts.length - 1) continue;
-      const A = pts[Math.max(0, L)], B = pts[Math.min(pts.length - 1, L + 1)]; const hgt = Math.min(150, 30 + Math.abs(B[1] - A[1]) * 0.7 + 30 * r1); const x = lerp(A[0], B[0], E.ease(u)), y = lerp(A[1], B[1], E.ease(u)) - 4 * u * (1 - u) * hgt;
+      const pts = [[lerp(from[0], from[2], r2), lerp(from[1], from[3], r3)]].concat(path.map(p => [p[0] + (r2 - 0.5) * 44, p[1] + (r3 - 0.5) * 10])); const leg = 0.46; const L = Math.floor(lt / leg), u = (lt % leg) / leg; if (L >= pts.length - 1) continue;
+      const A = pts[Math.max(0, L)], B = pts[Math.min(pts.length - 1, L + 1)]; const hgt = Math.min(150, 30 + Math.abs(B[1] - A[1]) * 0.7 + 30 * r1); const x = lerp(A[0], B[0], E.ease(u)) + Math.sin(u * Math.PI) * (r1 - 0.5) * 70, y = lerp(A[1], B[1], E.ease(u)) - 4 * u * (1 - u) * hgt;
       arr.push({ i, pos: [x, y], arc: 4 * u * (1 - u), dir: B[0] >= A[0] ? 1 : -1, sc: 0.52 + r3 * 0.18, op: L === pts.length - 2 ? 1 - E.ease(clamp((u - 0.3) / 0.7)) * 0.9 : 1 }); }
     arr.sort((a, b) => a.pos[1] - b.pos[1]); arr.forEach(q => { out += `<g opacity="${f(q.op)}">${CE.grilo(q.pos[0], q.pos[1], q.sc, t + q.i, q.i, { flip: q.dir, chirp: false })}</g>`; }); return out; };
   // ---------- luz ----------

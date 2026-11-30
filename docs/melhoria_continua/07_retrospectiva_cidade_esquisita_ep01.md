@@ -28,3 +28,20 @@
 - Biblioteca de micro-gestos para grupos (inclinar cabeça, riso, passo) → subir movimento interno para ~0,2.
 - Efeito "enxame que flui" (partículas com campo de velocidade) para as saídas de grilos.
 - Mix: reduzir campo de grilos contínuo em pausas para voz − leito ≥ 13 dB.
+
+---
+# v2 (após a crítica do usuário) — o que mudou e o que foi medido
+**Entrega:** `producao/cidade_esquisita/ep01/cidade_esquisita_ep01_piada_ruim_v2_1080x1920.mp4` (a v1 foi removida do repositório; está no histórico git).
+
+| Métrica | Modelos | v1 | v2 |
+|---|---|---|---|
+| Movimento interno (resíduo) | ~0,2 (0,13–0,68) | 0,088 | **0,196** |
+| Pull-outs / tilts de revelação | presentes | 1 | **8** |
+| Planos/min (detector) | 28–42 | 42 | 38 (64 planos no storyboard) |
+| Mediana de plano | 1,2–2,4 s | 1,58 s | 1,6 s |
+| Voz − leito | 9,5–21 dB | 11,7 | 11,8 (inalterado) |
+| `qa_video.py` | 0 falhas | 0 | 0 |
+
+**Mudanças:** grilos agora vivem em superfícies (chão, tapete, mesa, peitoril, prateleira, telhado) com salto balístico, sombra e *squash*; saída em cadeia chão → banco → peitoril → janela. Câmera em 2 camadas (paralaxe) com tremor, tilt e rotação lenta. Fundo mutado × personagem saturado + foco atrás do personagem + raios de luz na sala. Gestos de fala, entradas/saídas, sequência de expressões, lip-sync, multidão que se encolhe ao receber os grilos; inserts curtos (cartas, olho, grilos em macro).
+
+**Ainda fraco (honesto):** (1) voz − leito continua ~11,8 dB (grilos de fundo); (2) risada do vô é TTS e não foi ouvida por mim; (3) o enxame que sai pela janela ainda forma um fluxo vertical junto à parede (aceitável, mas não "bonito"); (4) rig com mãos de luva limita gestos finos; (5) a eficácia para retenção/viralização **não** é medível aqui.
