@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#f3e6cf}</style>
+<script>['lib','ch','sets','world','sets3','ui3','data_sc1','kit','kit_ce'].forEach(n=>document.write('<script src="'+n+'.js"><\/script>'));</script></head>
+<body><div id="r"></div><script>
+const {drawChar,EXPR,POSE}=CH;
+function render(){ const names=[['nico','Nico (10)',0.9],['zeca','Vô Zeca (80)',1.1],['prefeito','Prefeito',1.1],['palhaco','Palhaço Pipo',1.05],['marta','Dona Marta',1.0],['padeiro','Seu Dito (padeiro)',1.1],['e1','Extra 1',0.9],['e2','Extra 2',0.9]];
+ let s='<rect width="1600" height="800" fill="#f3e6cf"/>';
+ names.forEach(([c,n,k],i)=>{ const x=200+(i%4)*400, y=330+Math.floor(i/4)*400; s+=`<text x="${x}" y="${y+50}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#1f2a44">${n}</text>`+drawChar({cast:c,x,y,s:k,flip:1,t:1,idle:0,pose:POSE.stand,expr:EXPR.smile,look:[x,y-300]}).svg; });
+ document.getElementById('r').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="'+innerWidth+'" height="'+innerHeight+'" viewBox="0 0 1600 800">'+s+'</svg>'; }
+</script></body></html>

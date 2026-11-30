@@ -32,6 +32,12 @@
 | 27b | Hora das 8h desenhada como 7h (ep.3) | Ponteiros em ângulos improvisados | Hora a 240° e minuto a 0° | Conferir o relógio contra o texto |
 | 27c | Telefone solto em fundo vazio no plano da enfermeira | Peça decorativa sem personagem | Plano é um zoom do mesmo cenário (enfermeira / mão com o celular) | "Todo plano mostra o que a fala diz" |
 
+| 28 | Elenco novo não aparecia na página de teste (Cidade Esquisita) | `drawChar` devolve objeto `{svg, J}`; concatenei o objeto como string | Usar `.svg` | Helper `CE.P` já devolve string |
+| 29 | `main_s.html` deixa tudo azulado/escuro (grade de noite do Nando) e o canal novo é de dia | Grade e vinheta fixos no HTML | Criado `main_ce.html` com grade quente e leve | Uma página por canal |
+| 30 | `librosa` `onset_detect` → *segmentation fault* (numba, `peak_pick`) | Incompatibilidade de ambiente | `scipy.signal.find_peaks` + tempo por autocorrelação | `docs/analise/estudo_profundo/ferramentas/audio_camadas.py` não usa numba |
+| 31 | Zoom de plano usava duração digitada à mão (errava a taxa de push-in) | `PZ(..., d)` com literais | `G.__D` = duração real do plano, taxa fixa ≈ 5%/s | Lint por medição (`video_cortes_camera.py`) |
+| 32 | Personagens muito grandes e olhando para baixo em quase todos os planos (1ª folha de contato) | `look` apontava para pontos do chão; escala 1,9–3,4 em planos abertos | Olhar para a câmera por padrão (`CE.P`), escala 1,3–1,5 em planos abertos, grande só nos closes | Folha de contato com checagem de escala |
+
 ## Padrões que se repetem (o que estudar)
 - **Camadas/ordem** (#18, #6, #7): sempre desenhar fundo → personagem → móvel da frente → luz.
 - **Tempo × palavra** (#13, #14, #17): a fonte da verdade é a lista `WORDS`; automatizar a conferência.

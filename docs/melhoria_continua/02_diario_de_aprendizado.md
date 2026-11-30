@@ -32,3 +32,10 @@
 - **Contagens visíveis** (08:00, 5:00, bpm 44→88) dão suspense sem narrar.
 - **Paciente em close** exige plano próprio; rotacionar um rig bodyless não serve em zoom.
 - Pistas visuais que o narrador não explica (casaco de homem na cadeira, sorriso de dentes apertados) deixam o espectador adivinhar antes — retenção por curiosidade. [HIP]
+
+## Estudo dos 14 modelos e canal Cidade Esquisita (aprendizados)
+- **O que faz um roteiro dos modelos prender** (relido no V09): regra **social** com vocabulário próprio ("vira-casaca"), mistério concreto plantado, criança com **objetivo e plano que falha**, virada **simétrica**, final que **quebra a regra**. Minhas 2 primeiras tentativas (sombra da saudade, guarda-chuva que engorda) eram abstratas → "genérico e confuso". [OBS]
+- **Medição > impressão:** o Luffy v3 tinha 53 planos/min, 0,98 s/plano e SFX colados em corte; os modelos têm ~33/min, ~1,75 s e SFX sem relação com o corte. O ritmo nervoso e o excesso de som explicam o "bizarro" mais que qualquer detalhe de arte. [MED]
+- **Uma linguagem visual só** (traço plano do rig + cenários cheios de detalhe) rendeu uma 1ª folha de contato consistente em poucas horas; câmera 3D/bloom/arte pontual foram o que quebrou o Luffy.
+- **Escala:** planos abertos com personagem a 1,3–1,5 mostram o cenário; closes a 3+ só em momentos de emoção.
+- **Honestidade:** o *push-in* de 5%/s é medido nos modelos; a eficácia sobre retenção **não** foi medida (sem dados de audiência).
