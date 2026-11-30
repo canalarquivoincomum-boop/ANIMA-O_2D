@@ -18,7 +18,8 @@ def cri(f=4600, n=2, gap=0.12):
     parts = []
     for i in range(n): parts += [chirp(f * (1 + 0.01 * i), 3), np.zeros(int(gap * SR))]
     return np.concatenate(parts)
-def field(m, t0, t1, dens, g=0.02, f0=4300):   # campo de grilos: dens = chilros/s
+def field(m, t0, t1, dens, g=0.02, f0=4300):
+    g = g * 0.7   # campo de grilos: dens = chilros/s
     n = int((t1 - t0) * dens)
     for _ in range(n): m.s(t0 + rg.random() * (t1 - t0), cri(f0 + rg.random() * 900, 1 + int(rg.random() * 3), 0.1), g * (0.5 + rg.random()), rg.uniform(-0.8, 0.8))
 def pop(g=1.0): t = tt(0.12); return np.sin(2 * np.pi * (700 - 4000 * t) * t) * np.exp(-40 * t) * g
