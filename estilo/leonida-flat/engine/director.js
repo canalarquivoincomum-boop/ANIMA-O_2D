@@ -2,7 +2,8 @@
 // Plano = { a: índice da frase onde começa, set, so, cam, actors, deco, tr, grade, ov, shake, ... }  (tempos locais em segundos desde o início do plano)
 (function (G) {
   const { clamp, lerp, E, f, noise1, track } = G.L; const CH = G.CH; const Wd = G.W;
-  const Q = new URLSearchParams(location.search); const STY = Q.get('style') || 'flat', SIL = STY === 'sil', NOIR = STY === 'noir' || SIL;
+  const Q = new URLSearchParams(location.search); const VERT = Q.get('fmt') === 'v'; G.VERT = VERT; G.VW = VERT ? 300 : 900;
+  const STY = Q.get('style') || 'flat', SIL = STY === 'sil', NOIR = STY === 'noir' || SIL;
   G.SILMODE = SIL; if (NOIR) { G.CH.setStyle('noir'); if (G.applyNoir) G.applyNoir(SIL); }
   const FR = G.FRASES.frases, WORDS = G.WORDS; G.DUR = G.FRASES.dur;
   const SC = window.innerWidth / 1024;
@@ -88,6 +89,18 @@
     txt.forEach((s, k) => { const act = t >= ws[k].ini - 0.02 && (k === txt.length - 1 || t < ws[k + 1].ini - 0.02); out += `<text x="${f(x + wd[k] / 2)}" y="${y}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="${size}" fill="${act ? '#ffc93c' : '#ffffff'}" stroke="#1a2038" stroke-width="7" stroke-linejoin="round" paint-order="stroke">${s}</text>`; x += wd[k] + SP; });
     return out;
   }
+
+  // ---------- legendas verticais (Shorts): 2–3 palavras, grandes, zona segura ----------
+  let vch = null; const cv2 = document.createElement('canvas').getContext('2d'); cv2.font = '800 27px Poppins';
+  function capsV(t) {
+    if (!vch) { vch = []; let cur = []; WORDS.forEach((w, i) => { cur.push(i); const nx = WORDS[i + 1]; const wsum = cur.reduce((a, j) => a + cv2.measureText(clean(WORDS[j].w)).width + 9, 0); if (!nx || /[,.:?!]$/.test(w.w) || cur.length >= 3 || wsum + cv2.measureText(clean(nx.w)).width > 270) { vch.push(cur); cur = []; } }); }
+    let ch = null; for (let i = 0; i < vch.length; i++) { const a = WORDS[vch[i][0]], b = WORDS[vch[i][vch[i].length - 1]], nx = vch[i + 1] ? WORDS[vch[i + 1][0]].ini : 1e9; if (t >= a.ini - 0.03 && t < Math.min(b.fim + 0.3, nx - 0.005)) { ch = vch[i]; break; } }
+    if (!ch) return '';
+    const ws = ch.map(i => WORDS[i]), txt = ws.map(w => clean(w.w).toUpperCase()), wd = txt.map(s => cv2.measureText(s).width), SP = 8, total = wd.reduce((a, b) => a + b, 0) + SP * (txt.length - 1); let x = 162 - total / 2, out = '';
+    txt.forEach((s, k) => { const act = t >= ws[k].ini - 0.02 && (k === txt.length - 1 || t < ws[k + 1].ini - 0.02), pop = act ? 1 + 0.16 * Math.max(0, 1 - (t - ws[k].ini) / 0.14) : 1, cx = x + wd[k] / 2;
+      out += `<text x="0" y="0" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="27" fill="${act ? '#ffd23c' : '#ffffff'}" stroke="#05060f" stroke-width="7" stroke-linejoin="round" paint-order="stroke" transform="translate(${f(cx)},418) scale(${f(pop)})">${s}</text>`; x += wd[k] + SP; });
+    return out;
+  }
   // ---------- overlays ----------
   function overlay(s, t, lt) {
     let o = '';
@@ -101,7 +114,7 @@
   }
   const grade = `<defs><radialGradient id="vg" cx="50%" cy="48%" r="78%"><stop offset="0.55" stop-color="#1a1530" stop-opacity="0"/><stop offset="1" stop-color="#1a1530" stop-opacity=".36"/></radialGradient><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a20" stop-opacity="0"/><stop offset="1" stop-color="#0a0a20" stop-opacity=".55"/></linearGradient><pattern id="pg" width="256" height="256" patternUnits="userSpaceOnUse"><image href="grain.png" width="256" height="256"/></pattern></defs>`;
   function shotAt(t) { for (const s of SH) if (t >= s.t0 && t < s.t1) return s; return SH[SH.length - 1]; }
-  const NOCAP = Q.get('nocap') === '1';
+  const NOCAP = Q.get('nocap') === '1' || VERT;
   G.shotSVG = shotSVG;
   G.panel = (x, y, w, h, cfg, t, t0) => { const m = Object.assign({ t0: t0 || 0, d: 99 }, cfg); const id = 'pn' + Math.round(x * 3 + y * 5 + w * 7); return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})"><g transform="translate(${x},${y}) scale(${w / 1024}) ">${shotSVG(t, m)}</g></g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#1d2747" stroke-width="4"/>`; };
   G.render = function (t) {
@@ -116,9 +129,10 @@
         body = `<g transform="translate(${f(s1 * 0.3)},0)">${k}</g>` + band(1, 46) + band(2, 28) + band(3, 64) + `<g opacity="${f(0.55 * j)}" filter="url(#cy)" transform="translate(${f(-14 * j)},0)">${k}</g>`; }
       else if (tr === 'f') { body = `<g>${u < 0.5 ? pb : body}</g><rect width="1024" height="576" fill="#06061a" opacity="${f(1 - Math.abs(u * 2 - 1))}"/>`; }
     }
-    const fadeOut = clamp((t - (G.DUR - 2.5)) / 1.8), fadeIn = clamp(1 - t / 0.5);
+    const fadeOut = VERT ? 0 : clamp((t - (G.DUR - 2.5)) / 1.8), fadeIn = clamp(1 - t / 0.5);
     const inner = NOIR ? G.noirFinish(t, s, lt, body, NOCAP ? '' : captions(t, 562, 26), Math.max(fadeOut, 0))
       : `${body}${grade}<rect width="1024" height="576" fill="url(#vg)"/><rect width="1024" height="576" fill="url(#pg)" opacity=".3"/>${NOCAP ? '' : `<rect y="440" width="1024" height="136" fill="url(#cb)"/>${captions(t, 534)}`}<rect width="1024" height="576" fill="#06061a" opacity="${f(Math.max(fadeOut, fadeIn * 0))}"/>`;
+    if (VERT) return document.getElementById('r').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${innerWidth}" height="${innerHeight}" viewBox="0 0 324 576"><defs>${blurDefs}</defs><clipPath id="scr"><rect width="1024" height="576"/></clipPath><clipPath id="win"><rect width="324" height="576"/></clipPath><g clip-path="url(#win)"><g transform="translate(-350,0)"><g clip-path="url(#scr)">${inner}</g></g>${NOIR ? '' : ''}${capsV(t)}</g></svg>`;
     return document.getElementById('r').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${innerWidth}" height="${innerHeight}" viewBox="0 0 1024 576"><defs>${blurDefs}</defs><clipPath id="scr"><rect width="1024" height="576"/></clipPath><g clip-path="url(#scr)">${inner}</g></svg>`;
   };
 })(window);
