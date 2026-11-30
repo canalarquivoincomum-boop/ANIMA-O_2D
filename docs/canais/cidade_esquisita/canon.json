@@ -3,7 +3,7 @@
   "versao": 1,
   "premissa": "Cidade com uma regra surreal por episódio, contada em 1ª pessoa por uma criança que mora nela. Molde dos 14 modelos: regra (gancho) → exemplos visuais → ferida pessoal → problema → 3 tentativas → virada que reinterpreta → ação pequena → frase final curta.",
   "regras_lint": {
-    "max_palavras": 330,
+    "max_palavras": 345,
     "palavras_por_segundo": 2.95,
     "frases_proibidas": [
       "inscreva-se",
@@ -58,6 +58,20 @@
       "final": "Foi o melhor silêncio que eu já ouvi.",
       "arquivo": "producao/cidade_esquisita/ep01/cidade_esquisita_ep01_piada_ruim_1080x1920.mp4",
       "duracao_s": 104.9
+    },
+    {
+      "n": 2,
+      "titulo": "Borboletas",
+      "narradora": "Manu, 12 anos",
+      "regra": "quando alguém gosta de você, saem borboletas dele toda vez que chega perto",
+      "medidor": "quantidade de borboletas (rosa = Manu, azul = Théo)",
+      "plantio": [
+        "Théo de casaco abotoado com 35 graus",
+        "mochila do Théo se mexendo",
+        "voz do Théo tremendo atrás da porta"
+      ],
+      "virada": "ele não sentia frio: segurava as borboletas dele",
+      "final": "O Théo conseguiu por dois anos."
     }
   ],
   "estado_atual": {
