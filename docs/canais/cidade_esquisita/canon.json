@@ -55,7 +55,22 @@
         "a mesma piada do pão todo dia"
       ],
       "virada": "o caderninho tem 712 risquinhos 'Nico riu de mentira': o vô sabia e contava para o neto aparecer",
-      "final": "Foi o melhor silêncio que eu já ouvi."
+      "final": "Foi o melhor silêncio que eu já ouvi.",
+      "arquivo": "producao/cidade_esquisita/ep01/cidade_esquisita_ep01_piada_ruim_1080x1920.mp4",
+      "duracao_s": 104.9
     }
-  ]
+  ],
+  "estado_atual": {
+    "ultimo_episodio": 1,
+    "proxima_regra": "banco em 00_conceito_e_formato.md",
+    "fios_abertos": [
+      "mapa fixo: praça, casa do vô Zeca (nº 7), padaria do seu Dito, escola"
+    ],
+    "cameos_fixos": [
+      "palhaço Pipo + grilo Roberto",
+      "dona Marta",
+      "seu Dito (padeiro)",
+      "prefeito de cartola"
+    ]
+  }
 }
