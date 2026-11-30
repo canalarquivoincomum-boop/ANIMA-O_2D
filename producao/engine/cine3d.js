@@ -43,7 +43,8 @@
   C3.char = (c, cast, X, Z, o = {}) => { const Y = o.y || 0, H = (o.h || 1.75) * (o.size || 1); const p = C3.P(c, X, Y, Z); if (!p) return { z: 1e5, svg: '' };
     const s = H * p.k / 270; if (s < 0.02) return { z: p.z, svg: '' };
     const d = drawChar(Object.assign({ cast, x: p.x, y: p.y, s, flip: o.flip || 1, t: o.t || 0, ph: o.ph || 0, pose: o.pose, expr: o.expr, look: o.look, turn: o.turn, light: o.light || { ox: 1, oy: -0.7, rim: o.rim || '#ffd9a0' }, propsFn: o.propsFn, idle: o.idle, walk: o.walk }, o.raw || {}));
-    return { z: p.z, svg: (o.under || '') + d.svg + (o.over || ''), x: p.x, y: p.y, s }; };
+    const ca = G.CH.CAST[cast], hy = p.y + s * (-208 - (ca.legExt || 0) + ((ca.headS || 1) < 1 ? (1 - ca.headS) * 30 : 0)), body = o.rot ? `<g transform="rotate(${o.rot} ${f(p.x)} ${f(p.y)})">${d.svg}</g>` : d.svg;
+    return { z: p.z, svg: (o.under || '') + body + (o.over || ''), x: p.x, y: p.y, s, hx: p.x, hy }; };
   C3.glow = (c, X, Y, Z, r, col, op = 0.6) => C3.sprite(c, X, Y, Z, (x, y, k) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * k)}" fill="${col}" opacity="${op}" style="mix-blend-mode:screen"/>`);
   C3.embers = (c, t, n, box, seed = 1) => { let s = ''; for (let i = 0; i < n; i++) { const r1 = rnd(i * 7.1 + seed), r2 = rnd(i * 3.3 + seed), r3 = rnd(i * 5.9 + seed), u = (t * (0.25 + r1 * 0.4) + r2) % 1;
       const X = lerp(box[0], box[1], r1), Y = lerp(box[2], box[3], 1 - u) + Math.sin(t * 2 + i) * 0.3, Z = lerp(box[4], box[5], r3), p = C3.P(c, X, Y, Z); if (!p) continue;
@@ -62,5 +63,23 @@
   C3.flash = (a, col = '#fff') => a > 0.01 ? `<rect width="576" height="1024" fill="${col}" opacity="${f(clamp(a))}"/>` : '';
   C3.rings = (x, y, u, col = '#fff', n = 3, R = 420) => { let s = ''; for (let i = 0; i < n; i++) { const q = clamp(u - i * 0.12); if (q <= 0 || q >= 1) continue; s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(q * R)}" fill="none" stroke="${col}" stroke-width="${f(16 * (1 - q) + 2)}" opacity="${f(0.85 * (1 - q))}"/>`; } return s; };
   C3.bars = (a) => a > 0.01 ? `<rect width="576" height="${f(110 * a)}" fill="#000"/><rect y="${f(1024 - 110 * a)}" width="576" height="${f(110 * a)}" fill="#000"/>` : '';
+
+  // polígono no chão (Y=0) a partir de pontos [x,z]
+  C3.groundPoly = (c, pts, fill, op = 1, stroke = 'none', sw = 0) => { const q = pts.map(p => C3.P(c, p[0], p[1] === undefined ? 0 : (p.length > 2 ? p[2] : 0), p.length > 2 ? p[1] : p[1])); return ''; };
+  C3.gpoly = (c, pts, fill, op = 1, y = 0, stroke = 'none', sw = 0) => { const q = pts.map(p => C3.P(c, p[0], y, p[1])); if (q.some(v => !v)) return ''; return `<path d="M${q.map(v => f(v.x) + ',' + f(v.y)).join(' L')}Z" fill="${fill}" opacity="${op}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`; };
+  C3.disc = (c, X, Z, r, fill, op = 1, n = 14) => { const pts = []; for (let i = 0; i < n; i++) { const a = i / n * 6.2832; pts.push([X + Math.cos(a) * r, Z + Math.sin(a) * r]); } return C3.gpoly(c, pts, fill, op); };
+  // pirâmide/pico (gelo, torres): base quadrada w×w, altura h, ápice deslocado ax
+  C3.spike = (c, X, Z, w, h, col, o = {}) => { const ax = X + (o.ax || 0), P = (x, y, z) => C3.P(c, x, y, z), a = P(ax, h, Z), b = [P(X - w, 0, Z - w), P(X + w, 0, Z - w), P(X + w, 0, Z + w), P(X - w, 0, Z + w)]; if (!a || b.some(v => !v)) return { z: 1e5, svg: '' };
+    const face = (p, q, fill) => `<path d="M${f(p.x)},${f(p.y)} L${f(q.x)},${f(q.y)} L${f(a.x)},${f(a.y)}Z" fill="${fill}" stroke="${NAVY}" stroke-width="${o.lw || 2.4}" stroke-linejoin="round"/>`;
+    let s = ''; const sides = [[b[0], b[1], 0.0, c.z < Z - w], [b[1], b[2], -0.22, c.x > X + w], [b[2], b[3], -0.14, c.z > Z + w], [b[3], b[0], -0.3, c.x < X - w]];
+    sides.forEach(q => { if (q[3]) s += face(q[0], q[1], shade(col, q[2])); });
+    if (o.shine) s += `<path d="M${f(a.x)},${f(a.y)} L${f(lerp(b[0].x, b[1].x, 0.3))},${f(lerp(b[0].y, b[1].y, 0.3))}" stroke="#fff" stroke-width="2.2" opacity=".7"/>`;
+    return { z: a.z, svg: s }; };
+  // raios de luz (god rays) saindo de um ponto da tela
+  C3.rays = (x, y, t, n = 9, col = '#ffd9a0', op = 0.18) => { let s = ''; for (let i = 0; i < n; i++) { const a = -Math.PI * (0.1 + 0.8 * i / (n - 1)) + Math.sin(t * 0.4 + i) * 0.02, w = 0.05 + (i % 3) * 0.02, L = 1500;
+      s += `<path d="M${f(x)},${f(y)} L${f(x + Math.cos(a - w) * L)},${f(y + Math.sin(a - w) * L)} L${f(x + Math.cos(a + w) * L)},${f(y + Math.sin(a + w) * L)}Z" fill="${col}" opacity="${f(op * (0.6 + 0.4 * Math.sin(t * 0.8 + i * 2)))}" style="mix-blend-mode:screen"/>`; } return s; };
+  // lágrimas a partir de um personagem desenhado (ch = retorno de C3.char)
+  C3.tears = (ch, t, n = 2, k = 1) => { if (!ch || !ch.s) return ''; let s = ''; for (let side = -1; side <= 1; side += 2) for (let i = 0; i < n; i++) { const u = ((t * 0.9 + i / n + (side > 0 ? 0.3 : 0)) % 1), x = ch.hx + side * 25 * ch.s * 0.9 * k, y = ch.hy + 12 * ch.s + u * 70 * ch.s;
+      s += `<path d="M${f(x)},${f(y - 7 * ch.s)} q${f(5 * ch.s)},${f(9 * ch.s)} 0,${f(13 * ch.s)} q${f(-5 * ch.s)},${f(-4 * ch.s)} 0,${f(-13 * ch.s)}Z" fill="#bfe3ff" stroke="#6aa0c8" stroke-width="${f(1.4 * ch.s)}" opacity="${f(0.95 * Math.sin(u * Math.PI))}"/>`; } return s; };
   G.C3 = C3;
 })(window);

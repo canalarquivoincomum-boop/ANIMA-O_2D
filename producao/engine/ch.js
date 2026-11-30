@@ -322,7 +322,7 @@
       head += ell(-c.W * 0.97, 5, 11, 13, c.skin) + ell(c.W * 0.97, 5, 11, 13, c.skin) + ell(-c.W * 0.97, 6, 5, 7.5, shade(c.skin, -0.2), 'none', 0) + ell(c.W * 0.97, 6, 5, 7.5, shade(c.skin, -0.2), 'none', 0) + `<ellipse cx="0" cy="${c.H * 0.92}" rx="${c.W * 0.6}" ry="9" fill="#000" opacity=".16"/>` + path(hs, c.skin) + lit(hs, 9, shade(c.skin, -0.24), 0.78, 0.28);
       head += `<g>${face(c, e, turn, look, uid)}${mustache(c, turn)}</g>` + (o.helmet ? '' : hairFront(c) + (c.hatFn ? c.hatFn(c, turn, e) : ''));
       if (o.helmet) { head += helmetSvg(c, o.helmet, turn); }
-    } else head += path(headShape(c), c.hair) + ((c.style === 'curly' || c.style === 'cap') ? hairFront(c) : '');
+    } else head += path(headShape(c), c.hair) + ((c.style === 'curly' || c.style === 'cap') ? hairFront(c) : '') + (c.hatFn ? c.hatFn(c, 0, e) : '');
     main += `<g transform="${headT}">${head}</g></g>`;
 
     let maskDef = '', maskAttr = '', glass = '', glassOut = '';

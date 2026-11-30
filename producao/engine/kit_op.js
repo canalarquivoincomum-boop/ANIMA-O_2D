@@ -1,8 +1,27 @@
 // kit_op.js — elenco de "Luffy do Futuro" (fanfic de One Piece, estilo próprio chibi do motor; NÃO é cópia de quadros oficiais).
 // Reusa o rig (ch.js) através dos ganchos: torsoFn, hatFn, faceFn, backFn.
 (function (G) {
-  const { f, shade, NAVY, lerp, clamp } = G.L; const { CAST, path, ell } = G.CH;
+  const { f, shade, NAVY, lerp, clamp, E } = G.L; const { CAST, path, ell } = G.CH;
   const OL = 3.6;
+
+  // ---------- mais emoções ----------
+  const XB = { browY: 0, browA: 0, lid: 0.1, lidB: 0, arc: 0, pup: 1, mw: 14, mc: 0.45, mo: 0, mround: 0, blush: 0.35, nose: 0, brow2: 0 };
+  const X = o => Object.assign({}, XB, o), EX = G.CH.EXPR;
+  Object.assign(EX, {
+    laugh: X({ arc: 1, mc: 1.3, mw: 30, mo: 1, blush: 0.8, browY: -6, browA: 6 }),
+    giggle: X({ arc: 1, mc: 1.1, mw: 22, mo: 0.55, blush: 0.7, browY: -4 }),
+    angry: X({ browA: -17, browY: 3, lid: 0.22, mc: -0.5, mw: 15, mo: 0.35, pup: 0.8, blush: 0.15, nose: 0.6 }),
+    rage: X({ browA: -22, browY: 4, lid: 0.28, lidB: 0.2, mc: -0.6, mw: 22, mo: 0.95, pup: 0.7, blush: 0.1, nose: 1 }),
+    grit: X({ browA: -14, browY: 4, lid: 0.3, lidB: 0.25, mc: -0.2, mw: 20, mo: 0.45, nose: 1, blush: 0.3 }),
+    determined: X({ browA: -12, browY: 1, lid: 0.15, mc: 0.25, mw: 15, pup: 0.95, blush: 0.25 }),
+    smug: X({ browA: -6, browY: 1, lid: 0.32, mc: 1.0, mw: 16, blush: 0.4 }),
+    cry: X({ browA: 20, browY: -4, lid: 0.4, lidB: 0.3, mc: -1.0, mw: 14, mo: 0.5, mround: 0.2, blush: 0.8, pup: 1.1 }),
+    tearful: X({ browA: 18, browY: -3, lid: 0.35, mc: -0.8, mw: 11, blush: 0.7, pup: 1.15 }),
+    awe: X({ browY: -12, browA: 6, lid: 0, pup: 0.9, mo: 0.4, mround: 0.4, mw: 8, mc: 0.2, blush: 0.5 }),
+    relief: X({ arc: 1, mc: 0.9, mw: 17, mo: 0.2, blush: 0.9, browA: 14, browY: -3 }),
+    shout: X({ browA: -10, browY: 0, lid: 0.15, mc: -0.2, mw: 24, mo: 1, nose: 0.5, blush: 0.3 })
+  });
+
   // ---------- peças ----------
   const hatStraw = (c, tilt = 0) => { const W = c.W, H = c.H, y = -H * 0.42;
     const brim = `M${-W * 1.5},${y} Q${-W * 1.2},${y - 17} 0,${y - 15} Q${W * 1.2},${y - 17} ${W * 1.5},${y} Q${W * 1.2},${y + 15} 0,${y + 14} Q${-W * 1.2},${y + 15} ${-W * 1.5},${y}Z`;
@@ -52,13 +71,30 @@
   const afro = (col, k = 1) => (c) => ell(0, -c.H * 0.62, c.W * 1.55 * k, c.H * 1.35 * k, col, NAVY, 3.4) + ell(-c.W * 0.7, -c.H * 1.05, c.W * 0.7, c.H * 0.55, shade(col, 0.1), 'none', 0, 'opacity=".5"');
   const longHair = (col, len = 90) => (c, sw) => path(`M${-c.W * 0.95},-6 Q${-c.W * 1.25},${len * 0.6} ${-c.W * 0.82},${len + 28} L${c.W * 0.82},${len + 28} Q${c.W * 1.25},${len * 0.6} ${c.W * 0.95},-6 Q0,${-c.H * 1.25} ${-c.W * 0.95},-6Z`, col, NAVY, 3.4);
   const sideWhite = (col) => (c) => path(`M${-c.W * 0.95},-6 Q${-c.W * 1.35},${c.H * 0.5} ${-c.W * 1.05},${c.H * 1.0} Q${-c.W * 0.7},${c.H * 0.8} ${-c.W * 0.7},-4Z`, col, NAVY, 3) + path(`M${c.W * 0.95},-6 Q${c.W * 1.35},${c.H * 0.5} ${c.W * 1.05},${c.H * 1.0} Q${c.W * 0.7},${c.H * 0.8} ${c.W * 0.7},-4Z`, col, NAVY, 3);
+
+  // ---------- Luffy: cabelo preto espetado sob o chapéu + cordão do chapéu ----------
+  const luffyHair = (c) => { const W = c.W, H = c.H, col = c.hair;
+    const tuft = (sx) => path(`M${sx * W * 0.62},${-H * 0.42} L${sx * W * 1.02},${-H * 0.5} L${sx * W * 0.86},${-H * 0.3} L${sx * W * 1.04},${-H * 0.12} L${sx * W * 0.74},${-H * 0.16} Z`, col, NAVY, 2.8);
+    return tuft(-1) + tuft(1) + `<path d="M${-W * 0.98},${-H * 0.38} Q${-W * 1.04},${H * 0.55} ${-W * 0.5},${H * 1.02} M${W * 0.98},${-H * 0.38} Q${W * 1.04},${H * 0.55} ${W * 0.5},${H * 1.02}" stroke="#a0782e" stroke-width="2.6" fill="none" opacity=".9"/>`; };
+  // ---------- Gear 5: cabelo-nuvem branco e volumoso (sem chapéu; o chapéu pende nas costas), cachecol de nuvem ----------
+  const puffs = (c, sc) => [[-1.0, -0.15, 0.5], [-0.95, -0.7, 0.55], [-0.55, -1.12, 0.6], [0.0, -1.3, 0.66], [0.55, -1.12, 0.6], [0.95, -0.7, 0.55], [1.0, -0.15, 0.5], [0, -0.7, 0.9]].map(q => [q[0] * c.W * sc, q[1] * c.H * sc, q[2] * c.W * sc]);
+  const g5Back = (c) => { const W = c.W, H = c.H; let s = `<g transform="translate(0,${H * 1.12}) rotate(-6)">` + path(`M${-W * 1.7},0 Q0,${H * 0.36} ${W * 1.7},0 Q0,${-H * 0.34} ${-W * 1.7},0Z`, '#f0cf6a', NAVY, 3.2) + path(`M${-W * 0.9},-2 C${-W},${-H * 0.9} ${W},${-H * 0.9} ${W * 0.9},-2Z`, '#f6d97a', NAVY, 3) + `<path d="M${-W * 0.88},${-H * 0.14} Q0,${H * 0.0} ${W * 0.88},${-H * 0.14}" stroke="#d42d2d" stroke-width="6" fill="none"/></g>`;
+    puffs(c, 1.12).forEach(q => { s += `<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="${f(q[2])}" ry="${f(q[2] * 0.92)}" fill="#f7f8ff" stroke="${NAVY}" stroke-width="3.2"/>`; });
+    puffs(c, 1.12).forEach(q => { s += `<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="${f(q[2] - 3)}" ry="${f(q[2] * 0.92 - 3)}" fill="#f7f8ff"/>`; }); return s; };
+  const g5Front = (c) => { const W = c.W, H = c.H; let s = '';
+    [[-0.78, -1.0, 0.3], [-0.4, -1.22, 0.34], [0.02, -1.3, 0.36], [0.44, -1.22, 0.34], [0.8, -1.0, 0.3]].forEach(q => { s += path(`M${f(q[0] * W - q[2] * W)},${f(q[1] * H + q[2] * H * 0.9)} q${f(0)},${f(-q[2] * H * 1.6)} ${f(q[2] * W)},${f(-q[2] * H * 1.0)} q${f(q[2] * W)},${f(q[2] * H * 0.4)} ${f(q[2] * W)},${f(q[2] * H * 1.6)} q${f(-q[2] * W * 0.9)},${f(q[2] * H * 0.5)} ${f(-q[2] * W * 2)},${f(0)}Z`, '#f7f8ff', NAVY, 3); });
+    return s; };
+  const torsoLuffy5 = (c) => { let s = torsoLuffy(true)(c);
+    [[-50, -150], [-30, -156], [-10, -158], [10, -158], [30, -156], [50, -150], [-40, -140], [40, -140]].forEach(q => { s += `<ellipse cx="${q[0]}" cy="${q[1]}" rx="17" ry="14" fill="#f7f8ff" stroke="${NAVY}" stroke-width="3"/>`; });
+    [[-40, -150], [-20, -156], [0, -158], [20, -156], [40, -150]].forEach(q => { s += `<ellipse cx="${q[0]}" cy="${q[1] + 1}" rx="14" ry="11" fill="#f7f8ff"/>`; }); return s; };
+
   // ---------- elenco ----------
   const tuft = (col) => (c) => `<path d="M${-c.W * 0.5},${-c.H * 1.0} Q${-c.W * 0.7},${-c.H * 1.4} ${-c.W * 0.3},${-c.H * 1.3} Q0,${-c.H * 1.6} ${c.W * 0.3},${-c.H * 1.3} Q${c.W * 0.7},${-c.H * 1.4} ${c.W * 0.5},${-c.H * 1.0}Z" fill="${col}" stroke="${NAVY}" stroke-width="3.2" stroke-linejoin="round"/>`;
   const base = { W: 54, H: 50, limb: [38, 36, 21], brow: '#17141a', nose: 1.0, style: 'short', torso: 'jacket' };
   Object.assign(CAST, {
-    luffy: Object.assign({}, base, { skin: '#f2c8a2', hair: '#17141a', pants: null, shoe: '#d9b87a', sock: '#f2c8a2', cloth: '#d93a2f', cloth2: '#b02a22', torsoFn: torsoLuffy(true), hatFn: c => hatStraw(c, -3), faceFn: (c, k, ox) => scarEye(c, k, ox, 1) }),
-    luffyJovem: Object.assign({}, base, { skin: '#f2c8a2', hair: '#17141a', pants: null, shoe: '#d9b87a', sock: '#f2c8a2', cloth: '#d93a2f', cloth2: '#b02a22', W: 52, H: 48, torsoFn: torsoLuffy(false), hatFn: c => hatStraw(c, 3), faceFn: (c, k, ox) => scarEye(c, k, ox, 1) }),
-    luffy5: Object.assign({}, base, { backFn: c => [[-1.0, -0.2, 0.5], [-0.8, -0.8, 0.55], [-0.2, -1.15, 0.6], [0.5, -1.1, 0.58], [0.95, -0.55, 0.5], [1.0, 0.05, 0.4], [0.0, -0.5, 0.9]].map(q => `<ellipse cx="${f(q[0] * c.W)}" cy="${f(q[1] * c.H)}" rx="${f(q[2] * c.W)}" ry="${f(q[2] * c.H * 0.9)}" fill="#f7f8ff" stroke="${NAVY}" stroke-width="3"/>`).join('') + [[-1.0, -0.2, 0.5], [-0.8, -0.8, 0.55], [-0.2, -1.15, 0.6], [0.5, -1.1, 0.58], [0.95, -0.55, 0.5], [1.0, 0.05, 0.4], [0.0, -0.5, 0.9]].map(q => `<ellipse cx="${f(q[0] * c.W)}" cy="${f(q[1] * c.H)}" rx="${f(q[2] * c.W - 3)}" ry="${f(q[2] * c.H * 0.9 - 3)}" fill="#f7f8ff"/>`).join(''), skin: '#f2c8a2', hair: '#f4f6ff', pants: null, shoe: '#d9b87a', sock: '#f2c8a2', cloth: '#d93a2f', cloth2: '#b02a22', torsoFn: torsoLuffy(true), hatFn: c => tuft('#f8f9ff')(c) + hatStraw(c, -3), faceFn: (c, k, ox) => scarEye(c, k, ox, 1) }),
+    luffy: Object.assign({}, base, { skin: '#f2c8a2', hair: '#17141a', pants: null, shoe: '#d9b87a', sock: '#f2c8a2', cloth: '#d93a2f', cloth2: '#b02a22', torsoFn: torsoLuffy(true), hatFn: c => luffyHair(c) + hatStraw(c, -3), faceFn: (c, k, ox) => scarEye(c, k, ox, 1) }),
+    luffyJovem: Object.assign({}, base, { skin: '#f2c8a2', hair: '#17141a', pants: null, shoe: '#d9b87a', sock: '#f2c8a2', cloth: '#d93a2f', cloth2: '#b02a22', W: 52, H: 48, torsoFn: torsoLuffy(false), hatFn: c => luffyHair(c) + hatStraw(c, 3), faceFn: (c, k, ox) => scarEye(c, k, ox, 1) }),
+    luffy5: Object.assign({}, base, { skin: '#f2c8a2', hair: '#f4f6ff', brow: '#dfe6f6', pants: null, shoe: '#d9b87a', sock: '#f2c8a2', cloth: '#d93a2f', cloth2: '#b02a22', torsoFn: torsoLuffy5, backFn: g5Back, hatFn: g5Front, faceFn: (c, k, ox) => scarEye(c, k, ox, 1) }),
     ace: Object.assign({}, base, { skin: '#e2ad82', hair: '#17141a', pants: null, shoe: '#6a4a2a', sock: '#e2ad82', W: 56, H: 50, freckles: 1, torsoFn: torsoAce, hatFn: c => hatCowboy(c) }),
     akainu: Object.assign({}, base, { skin: '#c98e6a', hair: '#1c1618', pants: '#6a1b1b', shoe: '#2a2020', sock: '#2a2020', W: 62, H: 52, brow: '#1c1618', wrinkle: 1, nose: 1.4, torsoFn: torsoCoat('#8a1f1f', '#e9d6c2', '#f4f4f0', { belt: '#2a2020' }), faceFn: (c, k, ox) => `<path d="M${f(-30 * k + ox)},-16 q18,-8 36,0 M${f(8 * k + ox)},-16 q18,-8 34,0" stroke="${shade(c.skin, -0.45)}" stroke-width="3" fill="none" opacity=".6"/>` }),
     garp: Object.assign({}, base, { skin: '#d9a47e', hair: '#d6d6d6', pants: '#2e3d6a', shoe: '#2a2a30', sock: '#2a2a30', W: 66, H: 54, brow: '#c4c4c4', wrinkle: 1, nose: 1.7, torsoFn: torsoCoat('#34508a', '#f1eadc', '#f4f4f0', { belt: '#2a2a30' }) }),
@@ -105,5 +141,19 @@
   const aura5 = (cx, cy, t, sc = 1) => { let s = `<circle cx="${cx}" cy="${cy}" r="${f(190 * sc)}" fill="#ffffff" opacity=".16"/>`; for (let i = 0; i < 3; i++) { const u = ((t * 0.9 + i / 3) % 1), r = 60 + u * 220; s += `<circle cx="${cx}" cy="${cy}" r="${f(r * sc)}" fill="none" stroke="#fff" stroke-width="${f(7 * (1 - u))}" opacity="${f(0.7 * (1 - u))}"/>`; }
     for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + t * 0.6, rr = 120 * sc + (i % 3) * 18; s += `<ellipse cx="${f(cx + Math.cos(a) * rr)}" cy="${f(cy + Math.sin(a) * rr * 0.8)}" rx="${f(26 * sc)}" ry="${f(18 * sc)}" fill="#fff" opacity=".55"/>`; } return s; };
   const magma = (cx, cy, t, sc = 1) => `<circle cx="${cx}" cy="${cy}" r="${f(60 * sc)}" fill="#ff7a1a" opacity=".35"/><circle cx="${cx}" cy="${cy}" r="${f(34 * sc)}" fill="#ffb02e" opacity=".8"/>` + [0, 1, 2, 3, 4].map(i => `<path d="M${f(cx)},${f(cy)} l${f(Math.cos(i * 1.3 + t * 3) * 52 * sc)},${f(Math.sin(i * 1.3 + t * 3) * 52 * sc)}" stroke="#ffe0a0" stroke-width="4" stroke-linecap="round"/>`).join('');
+  // Luffy visto de costas (colete liso, sem cicatriz em X)
+  CAST.luffyBack = Object.assign({}, CAST.luffy, { faceFn: null, torsoFn: (c) => path(body(c), c.skin) + path(`M-40,-152 Q-50,-118 -50,-70 L50,-70 Q50,-118 40,-152 Q0,-164 -40,-152Z`, '#d93a2f', NAVY, 3.4) + `<path d="M-36,-140 q10,40 4,66 M36,-140 q-10,40 -4,66" stroke="#9c1f1a" stroke-width="2.4" fill="none" opacity=".7"/>` + shorts('#2d4f9b', '#e8d9a8') });
   G.OP = { hatStraw, mf, aura5, magma, ship };
+  // ---------- atuação: poses e expressões por chaves de tempo ----------
+  const lv = (a, b, u) => Array.isArray(a) ? a.map((x, i) => lerp(x, b[i], u)) : (typeof a === 'number' ? lerp(a, b, u) : (u < 0.5 ? a : b));
+  const POSE0 = G.CH.POSE0, EXPRS = G.CH.EXPR;
+  const ACT = {
+    pose: (keys, lt) => { let a = keys[0], b = keys[0], u = 0; for (let i = 0; i < keys.length; i++) if (lt >= keys[i].t) { a = keys[i]; b = keys[i + 1] || keys[i]; }
+      if (b !== a) u = E.io(clamp((lt - a.t) / Math.max(1e-6, b.t - a.t))); const out = {}; new Set([...Object.keys(a), ...Object.keys(b)]).forEach(k => { if (k === 't') return; out[k] = lv(a[k] !== undefined ? a[k] : POSE0[k], b[k] !== undefined ? b[k] : POSE0[k], u); }); return Object.assign({}, POSE0, out); },
+    ex: (keys, lt) => { const tx = k => typeof k.v === 'string' ? EXPRS[k.v] : k.v; let a = keys[0], b = keys[0], u = 0; for (let i = 0; i < keys.length; i++) if (lt >= keys[i].t) { a = keys[i]; b = keys[i + 1] || keys[i]; }
+      if (b !== a) { const d = b.d || 0.25; u = E.io(clamp((lt - (b.t - d)) / d)); } const A = tx(a), B = tx(b), out = {}; Object.keys(A).forEach(k => { out[k] = typeof A[k] === 'number' ? lerp(A[k], B[k], u) : A[k]; }); return out; },
+    osc: (lt, hz, amp, ph = 0) => Math.sin(lt * hz * 6.2832 + ph) * amp
+  };
+  G.ACT = ACT;
+
 })(window);

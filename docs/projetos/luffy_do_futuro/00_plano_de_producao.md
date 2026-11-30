@@ -39,3 +39,11 @@ Roteiro do usuário: [`roteiro.txt`](roteiro.txt) · 212 linhas · 1.487 palavra
 - **Rig** (`ch.js`, ganchos opcionais, episódios antigos intactos pela regressão visual): `legExt` (pernas mais longas), `headS` (cabeça menor), `eyeK/irisK` (olhos), `torsoFn/hatFn/faceFn/backFn`, `bareArms`.
 - **Som** (`producao/eleven/sfx_cine.py`, tudo sintetizado): impacto com reverb, riser, taiko, batimento, fogo, vento, coro. Teaser: `producao/luffy_futuro/teaser/teaser_luffy_do_futuro_1080x1920.mp4`.
 - **Limites honestos:** o rig continua sendo 2D vetorial (não é a qualidade do anime da Toei); os personagens ainda têm cara cartunesca e poses simples; o chão e os prédios são caixas. A melhoria vem da câmera, do ritmo, da luz e do som.
+
+## Teaser v2 (29,2 s) — revisão pedida pelo usuário
+- **Gancho:** Luffy de costas no campo de batalha (contra-plongée) → corte para o rosto → **a risada clássica** ("Shishishishi!", ElevenLabs, voz "Zel – Hero Anime", 1 geração, 24 créditos) com a boca sincronizada ao envelope do áudio, ombros balançando, linhas de velocidade nos picos.
+- **Gear 5 sem chapéu:** cabelo-nuvem branco volumoso, cachecol de nuvem, chapéu pendurado nas costas; tambores e anéis de aura.
+- **Atuação:** `G.ACT` (poses/expressões por chaves); 12 expressões novas (risada, raiva, fúria, dentes cerrados, determinado, convencido, choro, marejado, espanto, alívio, grito). Lágrimas, Garp/Ace chorando, jovem Luffy caído.
+- **Ambiente:** praça de ladrilhos, QG escalonado com arcos, picos de gelo, palco alto, navios com velas, multidão com armas, fogueiras animadas, raios de sol, névoa.
+- **Áudio equilibrado:** a risada/voz fica sempre por cima (compressão lateral da trilha), efeitos entre −17 e −22 dB de média por trecho, pico −1,5 dBFS.
+- **Saldo ElevenLabs:** 24 créditos usados; sobram ≈ 9.976 → ainda cabe o roteiro inteiro (9.218) com 758 de folga.
