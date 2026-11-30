@@ -112,7 +112,7 @@
 
   // ---------- rosto ----------
   function face(c, e, turn, look, uid) {
-    const W = c.W, H = c.H, sk = c.skin, k = 1 - 0.22 * Math.abs(turn), ox = turn * 17, ex = 25 * k, ey = 6, rx = 16.5, ry = 19.5;
+    const W = c.W, H = c.H, sk = c.skin, k = 1 - 0.22 * Math.abs(turn), ox = turn * 17, ex = 25 * k, ey = 6, rx = 16.5 * (c.eyeK || 1), ry = 19.5 * (c.eyeK || 1);
     let s = '';
     const eye = (sgn, far) => {
       const cx = sgn * ex + ox, sc = far ? 1 - 0.28 * Math.abs(turn) : 1;
@@ -121,7 +121,7 @@
       else {
         const id = `ec${uid}${sgn > 0 ? 'R' : 'L'}`;
         g += `<clipPath id="${id}"><ellipse cx="0" cy="0" rx="${rx}" ry="${ry}"/></clipPath>` + ell(0, 0, rx, ry, '#ffffff', NAVY, 2.6);
-        const lx = clamp(look[0], -1, 1) * 6.2 + turn * 4, ly = clamp(look[1], -1, 1) * 7.5, ir = 8.6 * e.pup + 0.4;
+        const lx = clamp(look[0], -1, 1) * 6.2 + turn * 4, ly = clamp(look[1], -1, 1) * 7.5, ir = (8.6 * e.pup + 0.4) * (c.irisK || 1);
         g += `<g clip-path="url(#${id})"><circle cx="${f(lx)}" cy="${f(ly + 1)}" r="${f(ir)}" fill="#2a1a18"/><ellipse cx="${f(lx)}" cy="${f(ly + 1 + ir * 0.35)}" rx="${f(ir * 0.7)}" ry="${f(ir * 0.45)}" fill="#6b3f2a" opacity=".55"/><circle cx="${f(lx + 2.6)}" cy="${f(ly - 3)}" r="2.9" fill="#fff"/><circle cx="${f(lx - 3)}" cy="${f(ly + 4)}" r="1.4" fill="#fff" opacity=".8"/>`;
         const lt = clamp(e.lid, 0, 0.95);
         if (lt > 0.02) { const y = -ry + lt * 2 * ry; g += `<path d="M${-rx - 3},${-ry - 4} L${rx + 3},${-ry - 4} L${rx + 3},${f(y)} Q0,${f(y + 5 * (1 - lt))} ${-rx - 3},${f(y)}Z" fill="${sk}"/><path d="M${-rx - 1},${f(y)} Q0,${f(y + 4.5 * (1 - lt))} ${rx + 1},${f(y)}" fill="none" stroke="${NAVY}" stroke-width="3" stroke-linecap="round"/>`; }
@@ -233,7 +233,7 @@
     const sk = c.skin; return `<path d="M-16,-176 L-16,-150 Q0,-142 16,-150 L16,-176Z" fill="${sk}" stroke="${NAVY}" stroke-width="3"/><path d="M-16,-160 Q0,-150 16,-160 L16,-150 Q0,-142 -16,-150Z" fill="${shade(sk, -0.22)}" opacity=".7"/>`;
   }
   function legSvg(c, hip, foot, kd) {
-    const r = ik(hip, foot, 34, 34, p => p[0] * kd), t = tube(hip, r.mid, r.end, 23, 19), base = c.pants || c.skin;
+    const LL = 34 + (c.legExt || 0) / 2, r = ik(hip, foot, LL, LL, p => p[0] * kd), t = tube(hip, r.mid, r.end, 23, 19), base = c.pants || c.skin;
     let s = path(t.d, base) + lit(t.d, 6, shade(base, -0.22), 0.8, 0.25);
     if (!c.pants) { const t2 = tube(lerp2(r.mid, r.end, 0.45), lerp2(r.mid, r.end, 0.75), r.end, 19.5, 19.5, 6); s += path(t2.d, c.sock, NAVY, 2.8); }
     s += ell(foot[0] + 6, foot[1] - 5, 22, 11, c.shoe, NAVY, 3.4) + `<path d="M${foot[0] - 8},${foot[1] - 8} q8,-6 17,0" stroke="${shade(c.shoe, -0.25)}" stroke-width="2.4" fill="none"/><ellipse cx="${f(foot[0] + 6)}" cy="${f(foot[1] - 0.5)}" rx="21" ry="3.2" fill="${shade(c.shoe, -0.35)}" opacity=".7"/>`;
@@ -289,7 +289,8 @@
       hipBob = -Math.abs(Math.cos(p)) * 4 * a; hL[0] += Math.sin(p + Math.PI) * 14 * a; hR[0] += Math.sin(p) * 14 * a; hL[1] += Math.cos(p) * 3 * a; hR[1] += -Math.cos(p) * 3 * a;
     }
     hL[0] += Math.sin(t * 1.3 + ph) * 1.6; hL[1] += Math.cos(t * 1.1 + ph) * 1.3; hR[0] += Math.cos(t * 1.2 + ph) * 1.6; hR[1] += Math.sin(t * 1.05 + ph) * 1.3;
-    const hd = pose.hipDrop, hipY = -66 + hd * 0.9 + hipBob, shY = -146 + hd + bob * 0.4 + hipBob;
+    const ext = c.legExt || 0, hs = c.headS || 1; hL[1] -= ext; hR[1] -= ext;
+    const hd = pose.hipDrop, hipY = -66 - ext + hd * 0.9 + hipBob, shY = -146 - ext + hd + bob * 0.4 + hipBob;
     const hip = [[-17 + wsx, hipY], [17 + wsx, hipY]], sh = [[-34 + wsx, shY + 6], [34 + wsx, shY + 6]];
     const [u, lo, aw] = c.limb, prefL = p => -p[0] + p[1] * 0.35, prefR = p => p[0] + p[1] * 0.35;
     const aL = ik(sh[0], hL, u, lo, prefL), aR = ik(sh[1], hR, u, lo, prefR), tL = tube(sh[0], aL.mid, aL.end, aw + 3, aw - 1.5, 14), tR = tube(sh[1], aR.mid, aR.end, aw + 3, aw - 1.5, 14);
@@ -302,8 +303,8 @@
     };
     const lag = o.lag ? Object.assign({}, POSE0, o.lag) : pose;
     const braidSw = (o.braid || 0) + sw * 2.2 - pose.lean * 1.2 - (pose.lean - lag.lean) * 3.4 - (pose.headTilt - lag.headTilt) * 1.7 + (o.sway || 0) + (o.walk ? Math.sin(o.walk.ph * 2 * Math.PI) * 9 : 0);
-    const hx = wsx * 1.1, hy = -208 + hd + bob + hipBob, tilt = pose.headTilt + sw * 0.8 + turn * 2 + drift + (pose.lean - lag.lean) * -0.8;
-    const headT = `translate(${f(hx + pose.lean * 0.9)},${f(hy + pose.headDown)}) rotate(${f(tilt)})`;
+    const hx = wsx * 1.1, hy = -208 - ext + (hs < 1 ? (1 - hs) * 30 : 0) + hd + bob + hipBob, tilt = pose.headTilt + sw * 0.8 + turn * 2 + drift + (pose.lean - lag.lean) * -0.8;
+    const headT = `translate(${f(hx + pose.lean * 0.9)},${f(hy + pose.headDown)}) rotate(${f(tilt)})${hs !== 1 ? ` scale(${hs})` : ''}`;
     const sq = o.squash || 0;
 
     let main = (o.bodyless ? '' : ell(2, 3, 46, 9, NAVY, 'none', 0, 'opacity=".2"')) + `<g transform="scale(${f(1 + sq * 0.5)},${f(1 - sq)})">`;
@@ -311,7 +312,7 @@
     if (!o.bodyless) {
     if (pose.farBehind) main += armSvg(sh[0], aL, tL, angL, pose.gL);
     main += legSvg(c, hip[0], fL, pose.kd) + legSvg(c, hip[1], fR, pose.kd);
-    main += `<g transform="rotate(${f(lean)} 0 ${f(hipY)})"><g transform="translate(${f(wsx)},${f(bob * 0.5 + hd * 0.9)}) scale(1,${f(1 + br * 0.012)})">${torsoSvg(c)}${neckSvg(c)}</g></g>`;
+    main += `<g transform="rotate(${f(lean)} 0 ${f(hipY)})"><g transform="translate(${f(wsx)},${f(bob * 0.5 + hd * 0.9 - ext)}) scale(1,${f(1 + br * 0.012)})">${torsoSvg(c)}${neckSvg(c)}</g></g>`;
     if (!pose.farBehind) main += armSvg(sh[0], aL, tL, angL, pose.gL);
     main += armSvg(sh[1], aR, tR, angR, pose.gR);
     }

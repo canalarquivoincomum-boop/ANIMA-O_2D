@@ -32,3 +32,10 @@ Roteiro do usuário: [`roteiro.txt`](roteiro.txt) · 212 linhas · 1.487 palavra
 - Poses de braço ainda simples; o abraço e o clash de punhos precisam de mais acabamento.
 - Efeitos (Gear 5, magma) são formas vetoriais simples, sem a energia do original.
 - Muitos personagens em cena aberta (Marineford) serão silhuetas/cameos, não atuação completa.
+
+## Atualização — câmera 3D, proporções de anime e teaser (22,7 s, sem voz)
+- **Câmera 2.5D** (`producao/engine/cine3d.js`): projeção em perspectiva de um mundo em metros, personagens como billboards; permite dolly, órbita, contra-plongée, rolagem (dutch), tremor, paralaxe real. Efeitos: linhas de velocidade, anéis de impacto, flash, vinheta, grade de cor.
+- **Marineford 3D** (`marineford3d.js`): praça com grade em perspectiva, muralha do QG, paredes de gelo, palco da execução com Ace, navios, multidão em fileiras, fogueiras, brasas, névoa no horizonte.
+- **Rig** (`ch.js`, ganchos opcionais, episódios antigos intactos pela regressão visual): `legExt` (pernas mais longas), `headS` (cabeça menor), `eyeK/irisK` (olhos), `torsoFn/hatFn/faceFn/backFn`, `bareArms`.
+- **Som** (`producao/eleven/sfx_cine.py`, tudo sintetizado): impacto com reverb, riser, taiko, batimento, fogo, vento, coro. Teaser: `producao/luffy_futuro/teaser/teaser_luffy_do_futuro_1080x1920.mp4`.
+- **Limites honestos:** o rig continua sendo 2D vetorial (não é a qualidade do anime da Toei); os personagens ainda têm cara cartunesca e poses simples; o chão e os prédios são caixas. A melhoria vem da câmera, do ritmo, da luz e do som.

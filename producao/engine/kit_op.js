@@ -75,6 +75,12 @@
     sanji: Object.assign({}, base, { skin: '#f2c8a2', hair: '#f1d36a', pants: '#14141c', shoe: '#14141c', sock: '#14141c', W: 52, H: 50, torso: 'jacket', cloth: '#14141c', cloth2: '#0c0c12' }),
   });
   ['luffy', 'luffyJovem', 'luffy5', 'ace', 'barbaBranca', 'zoro'].forEach(n => { CAST[n].bareArms = 1; });
+  // proporções de anime (menos chibi): cabeça menor, pernas mais longas; olhos de ponto para os piratas
+  const prop = { luffy: [14, 0.9], luffyJovem: [4, 0.95], luffy5: [14, 0.9], ace: [22, 0.86], akainu: [34, 0.8], garp: [24, 0.84], sengoku: [26, 0.82], barbaBranca: [16, 0.8], barbaNegra: [18, 0.8], kizaru: [40, 0.78], aokiji: [40, 0.78], mihawk: [30, 0.8], doflamingo: [36, 0.78], nami: [24, 0.84], robin: [34, 0.8], zoro: [26, 0.84], sanji: [32, 0.8] };
+  Object.keys(prop).forEach(n => { CAST[n].legExt = prop[n][0]; CAST[n].headS = prop[n][1]; });
+  ['luffy', 'luffyJovem', 'ace'].forEach(n => { CAST[n].irisK = 1.65; });
+  CAST.luffy5.eyeK = 1.22; CAST.luffy5.irisK = 0.5;
+  CAST.akainu.eyeK = 0.88; CAST.akainu.irisK = 1.2; CAST.garp.irisK = 1.2; CAST.barbaBranca.irisK = 1.2;
   const sleeves = { akainu: ['#8a1f1f', '#6a1717'], garp: ['#34508a', '#283e6a'], sengoku: ['#34508a', '#283e6a'], barbaNegra: ['#26222c', '#1a1820'], kizaru: ['#e3bf3c', '#bf9d2a'], aokiji: ['#2a2630', '#1c1a22'], mihawk: ['#26222c', '#1a1820'], doflamingo: ['#f89cc4', '#d6709c'], sanji: ['#14141c', '#0c0c12'] };
   Object.keys(sleeves).forEach(n => { CAST[n].cloth = sleeves[n][0]; CAST[n].cloth2 = sleeves[n][1]; });
 
