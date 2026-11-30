@@ -20,17 +20,18 @@
 - 280–330 palavras (≈ 95–112 s a 2,95 palavras/s); frases de 5–12 palavras; última de 3–8.
 - **Premissas já usadas pelos 14 modelos (não repetir):** mentiras que viram verdade, espelho de autoimagem, preço por salário, placa no peito, validade na nuca, posts, videogame/P2, pontos/níveis, camisa de time, salário em sono, padrinho, inveja que passa talento, palavrão-tijolo, orelhão ao passado.
 
-## Banco de regras originais (próximos episódios)
-| Nº | Regra | Emoção | Medidor visível |
-|---|---|---|---|
-| 1 | Quando você sente saudade, **sua sombra visita** a pessoa | saudade | sombra |
-| 2 | Quem **adia um "obrigado"** carrega uma pedra no bolso que cresce | gratidão | pedra/peso |
-| 3 | A **janela de quem espera visita** brilha mais a cada dia | solidão (vô) | brilho |
-| 4 | **Segredo faz barulho** de cigarra, proporcional ao tamanho | medo de contar | volume |
-| 5 | Quem **mente com a boca fechada** (finge estar bem) fica transparente | orgulho | transparência |
-| 6 | A **chuva só cai** em cima de quem ainda está bravo com alguém | perdão | nuvem |
-| 7 | O **eco** devolve o que você nunca disse em voz alta | coragem | eco |
-| 8 | Quem **ri sozinho** acende um poste na rua | solidão → comunidade | postes |
+## Como escrever (o que os 14 modelos fazem e eu errei nas 2 primeiras tentativas)
+Os roteiros que prendem têm **sempre**: (1) regra **social** com vocabulário e gags próprios (ex. V09: bebê nasce de camisa do time, "vira-casaca", casamento de torcidas rivais tem juiz de apito); (2) **mistério concreto plantado** (uniforme abotoado até o pescoço); (3) criança com **objetivo claro e plano que falha de forma engraçada** ("o verde voltou na primeira lavada"); (4) virada **simétrica** (os dois "traíam" por amor); (5) final que **quebra a regra** em 1 frase. Mundo em ≥ 4 gags nos primeiros 20 s. Sem metáfora vaga e sem saltos de tempo.
+
+## Banco de regras (rascunho; cada uma precisa de vocabulário próprio, gags, objetivo e virada simétrica antes de virar roteiro)
+| Nº | Regra | Emoção |
+|---|---|---|
+| 1 | Toda piada que ninguém ri vira um grilo (**feito**) | carinho / honestidade |
+| 2 | Todo "depois eu te ligo" vira um passarinho de papel no seu ombro até você ligar | culpa → reencontro |
+| 3 | Quem fura a fila fica um passo mais curto, até devolver o lugar | respeito |
+| 4 | Sempre que alguém diz "tô bem" sem estar, nasce uma folha na cabeça dele | orgulho / pedir ajuda |
+| 5 | A fofoca vira pardal com a voz de quem falou e voa até quem foi citado | arrependimento |
+| 6 | Quem não dá tchau ao sair fica invisível para quem ficou | saudade |
 
 ## Calibração antes do render completo (alvos medidos nos 14)
 28–36 planos/min · mediana 1,6–2,0 s · push-in lento em ~65% dos planos · animação calma · voz 15 dB acima do leito · SFX só na virada · −14 LUFS / pico −1 dBFS. Medir com `docs/analise/estudo_profundo/ferramentas/`.

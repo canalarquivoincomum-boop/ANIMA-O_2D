@@ -5,7 +5,18 @@
   "regras_lint": {
     "max_palavras": 330,
     "palavras_por_segundo": 2.95,
-    "frases_proibidas": ["inscreva-se", "se inscreva", "deixe seu like", "deixe o seu like", "ative o sininho", "compartilhe este vídeo", "a moral", "aprendi que", "a lição", "senti tristeza"],
+    "frases_proibidas": [
+      "inscreva-se",
+      "se inscreva",
+      "deixe seu like",
+      "deixe o seu like",
+      "ative o sininho",
+      "compartilhe este vídeo",
+      "a moral",
+      "aprendi que",
+      "a lição",
+      "senti tristeza"
+    ],
     "gancho_regex_nas_3_primeiras_linhas": "\\bNesta cidade\\b|\\bNa minha cidade\\b",
     "assinatura": {
       "regra_do_mundo": "\\bNesta cidade\\b|\\bNa minha cidade\\b",
@@ -15,8 +26,36 @@
     },
     "contradicoes_apos": {}
   },
-  "mundo": {"nome": "Cidade Esquisita", "locais_fixos": ["praça com ponte", "padaria da dona Marta", "rua das Hortênsias", "estrada/posto"], "cameos": ["dona Marta (padeira)", "o cachorro da praça"]},
+  "mundo": {
+    "nome": "Cidade Esquisita",
+    "locais_fixos": [
+      "praça do palhaço",
+      "casa do vô Zeca (3.000 grilos)",
+      "padaria",
+      "escola",
+      "prefeitura"
+    ],
+    "cameos": [
+      "dona Marta",
+      "o padeiro",
+      "o prefeito de cartola",
+      "palhaço da praça com o grilo Roberto"
+    ]
+  },
   "episodios": [
-    {"n": 1, "titulo": "A Sombra do Meu Pai", "narrador": "Teo, 9 anos", "regra": "quando você sente saudade de alguém, a sua sombra vai visitar essa pessoa", "medidor": "a sombra (some à noite, volta com cheiro/poeira, cobertor puxado)", "plantio": ["cheiro de óleo e poeira na sombra", "cobertor puxado até o pescoço"], "virada": "a sombra que cheirava a estrada era a do pai, que vinha toda noite", "final": "Duas sombras tomaram café na cozinha."}
+    {
+      "n": 1,
+      "titulo": "Piada Ruim",
+      "narrador": "Nico, 10 anos",
+      "regra": "toda piada que ninguém ri vira um grilo que canta atrás de quem contou até alguém rir de verdade",
+      "medidor": "nuvem de grilos (barulho + quantidade)",
+      "plantio": [
+        "vô sorri antes do final da piada",
+        "caderninho com risquinhos aberto na mesa",
+        "a mesma piada do pão todo dia"
+      ],
+      "virada": "o caderninho tem 712 risquinhos 'Nico riu de mentira': o vô sabia e contava para o neto aparecer",
+      "final": "Foi o melhor silêncio que eu já ouvi."
+    }
   ]
 }
