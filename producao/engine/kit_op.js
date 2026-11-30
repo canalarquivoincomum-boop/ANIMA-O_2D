@@ -1,0 +1,103 @@
+// kit_op.js — elenco de "Luffy do Futuro" (fanfic de One Piece, estilo próprio chibi do motor; NÃO é cópia de quadros oficiais).
+// Reusa o rig (ch.js) através dos ganchos: torsoFn, hatFn, faceFn, backFn.
+(function (G) {
+  const { f, shade, NAVY, lerp, clamp } = G.L; const { CAST, path, ell } = G.CH;
+  const OL = 3.6;
+  // ---------- peças ----------
+  const hatStraw = (c, tilt = 0) => { const W = c.W, H = c.H, y = -H * 0.42;
+    const brim = `M${-W * 1.5},${y} Q${-W * 1.2},${y - 17} 0,${y - 15} Q${W * 1.2},${y - 17} ${W * 1.5},${y} Q${W * 1.2},${y + 15} 0,${y + 14} Q${-W * 1.2},${y + 15} ${-W * 1.5},${y}Z`;
+    const crown = `M${-W * 0.82},${y - 2} C${-W * 0.9},${y - 44} ${-W * 0.45},${y - 62} 0,${y - 62} C${W * 0.45},${y - 62} ${W * 0.9},${y - 44} ${W * 0.82},${y - 2} Q0,${y + 8} ${-W * 0.82},${y - 2}Z`;
+    return `<g transform="rotate(${tilt})">` + path(brim, '#f0cf6a', NAVY, OL) + `<path d="M${-W * 1.3},${y - 1} Q0,${y + 12} ${W * 1.3},${y - 1}" stroke="#c9a23f" stroke-width="2" fill="none" opacity=".8"/>` + path(crown, '#f6d97a', NAVY, OL) +
+      path(`M${-W * 0.84},${y - 9} Q0,${y + 1} ${W * 0.84},${y - 9} L${W * 0.82},${y - 1} Q0,${y + 8} ${-W * 0.82},${y - 1}Z`.replace('L', 'L'), '#d42d2d', NAVY, 2.6) +
+      [0, 1, 2, 3].map(i => `<path d="M${-W * 0.6 + i * W * 0.4},${y - 18} q${W * 0.1},-10 ${W * 0.05},-26" stroke="#d8b552" stroke-width="2" fill="none" opacity=".6"/>`).join('') + '</g>'; };
+  const hatCowboy = (c) => { const W = c.W, H = c.H, y = -H * 0.5;
+    return path(`M${-W * 1.45},${y + 6} Q${-W * 0.6},${y + 24} 0,${y + 14} Q${W * 0.6},${y + 24} ${W * 1.45},${y + 6} Q${W * 1.1},${y - 14} 0,${y - 10} Q${-W * 1.1},${y - 14} ${-W * 1.45},${y + 6}Z`, '#e9873b', NAVY, OL) +
+      path(`M${-W * 0.8},${y - 2} C${-W * 0.85},${y - 40} ${-W * 0.3},${y - 52} 0,${y - 40} C${W * 0.3},${y - 52} ${W * 0.85},${y - 40} ${W * 0.8},${y - 2} Q0,${y + 8} ${-W * 0.8},${y - 2}Z`, '#f09848', NAVY, OL) +
+      path(`M${-W * 0.82},${y - 6} Q0,${y + 5} ${W * 0.82},${y - 6} L${W * 0.8},${y + 3} Q0,${y + 12} ${-W * 0.8},${y + 3}Z`, '#8a4a22', NAVY, 2.4) +
+      `<g transform="translate(${-W * 0.38},${y - 20})">${ell(0, 0, 9, 9, '#ffe9b8', NAVY, 2.4)}<path d="M-4,-2 h0 M4,-2 h0" stroke="${NAVY}" stroke-width="2.6" stroke-linecap="round"/><path d="M-4,3 Q0,7 4,3" stroke="${NAVY}" stroke-width="2" fill="none"/></g><g transform="translate(${W * 0.38},${y - 20})">${ell(0, 0, 9, 9, '#ffe9b8', NAVY, 2.4)}<path d="M-4,-2 h0 M4,-2 h0" stroke="${NAVY}" stroke-width="2.6" stroke-linecap="round"/><path d="M-4,5 Q0,1 4,5" stroke="${NAVY}" stroke-width="2" fill="none"/></g>`; };
+  const bandana = (c, col = '#3a5bb0') => { const W = c.W, H = c.H;
+    return path(`M${-W - 2},${-H * 0.42} Q0,${-H * 0.7} ${W + 2},${-H * 0.42} L${W + 3},${-H * 0.2} Q0,${-H * 0.48} ${-W - 3},${-H * 0.2}Z`, col, NAVY, OL) + path(`M${W + 2},${-H * 0.32} q22,6 28,28 q-14,-8 -26,-8Z`, col, NAVY, 2.8) + `<path d="M${-W * 0.6},${-H * 0.58} q8,-6 16,0 M${W * 0.15},${-H * 0.6} q8,-6 16,0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".8"/>`; };
+  const scarEye = (c, k, ox, side = 1) => { const x = side * 25 * k + ox, y = 6 + 24;
+    return `<path d="M${f(x - 9)},${y} q9,5 18,0" stroke="${shade(c.skin, -0.5)}" stroke-width="3" fill="none" stroke-linecap="round"/>` + [-5, 0, 5].map(d => `<path d="M${f(x + d)},${y + 1} l0,6" stroke="${shade(c.skin, -0.5)}" stroke-width="2.2" stroke-linecap="round"/>`).join(''); };
+  const sunglasses = (col = '#14141c') => (c, k, ox) => { const ex = 25 * k;
+    return `<g><rect x="${f(-ex + ox - 22)}" y="-14" width="44" height="30" rx="10" fill="${col}" stroke="${NAVY}" stroke-width="3"/><rect x="${f(ex + ox - 22)}" y="-14" width="44" height="30" rx="10" fill="${col}" stroke="${NAVY}" stroke-width="3"/><path d="M${f(-ex + ox + 22)},0 H${f(ex + ox - 22)}" stroke="${NAVY}" stroke-width="3"/><path d="M${f(-ex + ox - 14)},-8 l10,0 M${f(ex + ox - 14)},-8 l10,0" stroke="#fff" stroke-width="2.4" opacity=".5"/></g>`; };
+  const beard = (col, big = 1) => (c, k, ox) => path(`M${f(-34 * k + ox)},34 Q${f(-44 * k + ox)},${f(70 + 14 * big)} ${f(ox)},${f(72 + 16 * big)} Q${f(44 * k + ox)},${f(70 + 14 * big)} ${f(34 * k + ox)},34 Q${f(ox)},${f(54 + 4 * big)} ${f(-34 * k + ox)},34Z`, col, NAVY, 3);
+  // ---------- troncos ----------
+  const body = (c, skin) => `M-40,-152 Q-50,-118 -50,-70 L50,-70 Q50,-118 40,-152 Q0,-164 -40,-152Z`;
+  const shorts = (col, belt) => path(`M-52,-84 L52,-84 L55,-46 L8,-46 L0,-60 L-8,-46 L-55,-46Z`, col, NAVY, 3.2) + (belt ? path(`M-52,-84 L52,-84 L52,-74 L-52,-74Z`, belt, NAVY, 2.6) : '');
+  const torsoLuffy = (x) => (c) => { const d = body(c);
+    let s = path(d, c.skin) + `<path d="M-40,-152 Q-50,-118 -50,-70 L50,-70 Q50,-118 40,-152 Q0,-164 -40,-152Z" fill="none" stroke="${shade(c.skin, -0.25)}" stroke-width="1" opacity=".0"/>`;
+    s += path(`M-40,-152 Q-50,-118 -50,-70 L-23,-70 Q-24,-118 -11,-152 Q-26,-158 -40,-152Z`, '#d93a2f', NAVY, 3.4) + path(`M40,-152 Q50,-118 50,-70 L23,-70 Q24,-118 11,-152 Q26,-158 40,-152Z`, '#d93a2f', NAVY, 3.4);
+    s += `<path d="M-36,-120 q8,6 8,16 M36,-120 q-8,6 -8,16" stroke="#9c1f1a" stroke-width="2.4" fill="none" opacity=".7"/>`;
+    if (x) s += `<path d="M-14,-128 L12,-92 M12,-128 L-14,-92" stroke="#b43a3a" stroke-width="4.2" stroke-linecap="round" opacity=".85"/><path d="M-14,-128 L12,-92 M12,-128 L-14,-92" stroke="${shade(c.skin, -0.2)}" stroke-width="1.6" stroke-dasharray="2.5 3.5" stroke-linecap="round"/>`;
+    s += shorts('#2d4f9b', '#e8d9a8'); return s; };
+  const torsoAce = (c) => { const d = body(c);
+    let s = path(d, c.skin) + lit0(c) + `<path d="M-34,-148 Q0,-128 34,-148" stroke="#c9302c" stroke-width="3" fill="none"/>` + [-30, -17, -4, 9, 22].map((x, i) => ell(x, -138 + Math.abs(x) * 0.12 + (i % 2) * 2, 4.2, 4.2, '#d63a3a', NAVY, 1.8)).join('');
+    s += path(`M-52,-84 L52,-84 L55,-46 L8,-46 L0,-60 L-8,-46 L-55,-46Z`, '#2b3548', NAVY, 3.2) + path(`M-52,-84 L52,-84 L52,-74 L-52,-74Z`, '#cf8a2e', NAVY, 2.6) + ell(0, -79, 8, 6, '#f0d27a', NAVY, 2);
+    return s; };
+  const lit0 = (c) => `<path d="M-40,-150 Q-48,-118 -48,-76" stroke="${shade(c.skin, -0.2)}" stroke-width="5" fill="none" opacity=".25"/>`;
+  const torsoCoat = (suit, shirt, coat, o = {}) => (c) => { const d = body(c);
+    let s = path(d, suit) + `<path d="M0,-156 L0,-72" stroke="${NAVY}" stroke-width="3"/>` + path(`M-14,-153 L0,-136 L14,-153`, shirt, NAVY, 3);
+    if (o.tie) s += path(`M-4,-140 L4,-140 L6,-104 L0,-98 L-6,-104Z`, o.tie, NAVY, 2.4);
+    if (coat) s += path(`M-30,-157 Q-62,-156 -66,-128 Q-68,-104 -60,-92 L-48,-94 Q-48,-122 -38,-142Z`, coat, NAVY, 3.2) + path(`M30,-157 Q62,-156 66,-128 Q68,-104 60,-92 L48,-94 Q48,-122 38,-142Z`, coat, NAVY, 3.2) + `<path d="M-60,-120 q-3,12 0,24 M60,-120 q3,12 0,24" stroke="${shade(coat, -0.25)}" stroke-width="2" fill="none"/>`;
+    if (o.belt) s += path(`M-50,-84 L50,-84 L50,-74 L-50,-74Z`, o.belt, NAVY, 2.4);
+    return s; };
+  const torsoBare = (cape, band) => (c) => { const d = body(c);
+    let s = path(d, c.skin) + lit0(c);
+    s += `<path d="M-20,-130 Q0,-120 20,-130 M-18,-108 Q0,-98 18,-108" stroke="${shade(c.skin, -0.3)}" stroke-width="2.4" fill="none" opacity=".6"/>`;
+    s += path(`M-52,-84 L52,-84 L55,-46 L8,-46 L0,-60 L-8,-46 L-55,-46Z`, band, NAVY, 3.2);
+    if (cape) s += path(`M-44,-152 Q-72,-126 -68,-60 L-46,-62 Q-50,-112 -34,-150Z`, cape, NAVY, 3) + path(`M44,-152 Q72,-126 68,-60 L46,-62 Q50,-112 34,-150Z`, cape, NAVY, 3);
+    return s; };
+  // ---------- cabelos de fundo (atrás da cabeça) ----------
+  const afro = (col, k = 1) => (c) => ell(0, -c.H * 0.62, c.W * 1.55 * k, c.H * 1.35 * k, col, NAVY, 3.4) + ell(-c.W * 0.7, -c.H * 1.05, c.W * 0.7, c.H * 0.55, shade(col, 0.1), 'none', 0, 'opacity=".5"');
+  const longHair = (col, len = 90) => (c, sw) => path(`M${-c.W * 0.95},-6 Q${-c.W * 1.25},${len * 0.6} ${-c.W * 0.82},${len + 28} L${c.W * 0.82},${len + 28} Q${c.W * 1.25},${len * 0.6} ${c.W * 0.95},-6 Q0,${-c.H * 1.25} ${-c.W * 0.95},-6Z`, col, NAVY, 3.4);
+  const sideWhite = (col) => (c) => path(`M${-c.W * 0.95},-6 Q${-c.W * 1.35},${c.H * 0.5} ${-c.W * 1.05},${c.H * 1.0} Q${-c.W * 0.7},${c.H * 0.8} ${-c.W * 0.7},-4Z`, col, NAVY, 3) + path(`M${c.W * 0.95},-6 Q${c.W * 1.35},${c.H * 0.5} ${c.W * 1.05},${c.H * 1.0} Q${c.W * 0.7},${c.H * 0.8} ${c.W * 0.7},-4Z`, col, NAVY, 3);
+  // ---------- elenco ----------
+  const tuft = (col) => (c) => `<path d="M${-c.W * 0.5},${-c.H * 1.0} Q${-c.W * 0.7},${-c.H * 1.4} ${-c.W * 0.3},${-c.H * 1.3} Q0,${-c.H * 1.6} ${c.W * 0.3},${-c.H * 1.3} Q${c.W * 0.7},${-c.H * 1.4} ${c.W * 0.5},${-c.H * 1.0}Z" fill="${col}" stroke="${NAVY}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  const base = { W: 54, H: 50, limb: [38, 36, 21], brow: '#17141a', nose: 1.0, style: 'short', torso: 'jacket' };
+  Object.assign(CAST, {
+    luffy: Object.assign({}, base, { skin: '#f2c8a2', hair: '#17141a', pants: null, shoe: '#d9b87a', sock: '#f2c8a2', cloth: '#d93a2f', cloth2: '#b02a22', torsoFn: torsoLuffy(true), hatFn: c => hatStraw(c, -3), faceFn: (c, k, ox) => scarEye(c, k, ox, 1) }),
+    luffyJovem: Object.assign({}, base, { skin: '#f2c8a2', hair: '#17141a', pants: null, shoe: '#d9b87a', sock: '#f2c8a2', cloth: '#d93a2f', cloth2: '#b02a22', W: 52, H: 48, torsoFn: torsoLuffy(false), hatFn: c => hatStraw(c, 3), faceFn: (c, k, ox) => scarEye(c, k, ox, 1) }),
+    luffy5: Object.assign({}, base, { backFn: c => [[-1.0, -0.2, 0.5], [-0.8, -0.8, 0.55], [-0.2, -1.15, 0.6], [0.5, -1.1, 0.58], [0.95, -0.55, 0.5], [1.0, 0.05, 0.4], [0.0, -0.5, 0.9]].map(q => `<ellipse cx="${f(q[0] * c.W)}" cy="${f(q[1] * c.H)}" rx="${f(q[2] * c.W)}" ry="${f(q[2] * c.H * 0.9)}" fill="#f7f8ff" stroke="${NAVY}" stroke-width="3"/>`).join('') + [[-1.0, -0.2, 0.5], [-0.8, -0.8, 0.55], [-0.2, -1.15, 0.6], [0.5, -1.1, 0.58], [0.95, -0.55, 0.5], [1.0, 0.05, 0.4], [0.0, -0.5, 0.9]].map(q => `<ellipse cx="${f(q[0] * c.W)}" cy="${f(q[1] * c.H)}" rx="${f(q[2] * c.W - 3)}" ry="${f(q[2] * c.H * 0.9 - 3)}" fill="#f7f8ff"/>`).join(''), skin: '#f2c8a2', hair: '#f4f6ff', pants: null, shoe: '#d9b87a', sock: '#f2c8a2', cloth: '#d93a2f', cloth2: '#b02a22', torsoFn: torsoLuffy(true), hatFn: c => tuft('#f8f9ff')(c) + hatStraw(c, -3), faceFn: (c, k, ox) => scarEye(c, k, ox, 1) }),
+    ace: Object.assign({}, base, { skin: '#e2ad82', hair: '#17141a', pants: null, shoe: '#6a4a2a', sock: '#e2ad82', W: 56, H: 50, freckles: 1, torsoFn: torsoAce, hatFn: c => hatCowboy(c) }),
+    akainu: Object.assign({}, base, { skin: '#c98e6a', hair: '#1c1618', pants: '#6a1b1b', shoe: '#2a2020', sock: '#2a2020', W: 62, H: 52, brow: '#1c1618', wrinkle: 1, nose: 1.4, torsoFn: torsoCoat('#8a1f1f', '#e9d6c2', '#f4f4f0', { belt: '#2a2020' }), faceFn: (c, k, ox) => `<path d="M${f(-30 * k + ox)},-16 q18,-8 36,0 M${f(8 * k + ox)},-16 q18,-8 34,0" stroke="${shade(c.skin, -0.45)}" stroke-width="3" fill="none" opacity=".6"/>` }),
+    garp: Object.assign({}, base, { skin: '#d9a47e', hair: '#d6d6d6', pants: '#2e3d6a', shoe: '#2a2a30', sock: '#2a2a30', W: 66, H: 54, brow: '#c4c4c4', wrinkle: 1, nose: 1.7, torsoFn: torsoCoat('#34508a', '#f1eadc', '#f4f4f0', { belt: '#2a2a30' }) }),
+    sengoku: Object.assign({}, base, { skin: '#d9a47e', hair: '#26262c', pants: '#34508a', shoe: '#2a2a30', sock: '#2a2a30', W: 58, H: 54, brow: '#26262c', wrinkle: 1, style: 'bald', backFn: afro('#2b2b32', 1.05), faceFn: beard('#26262c', 0.6), torsoFn: torsoCoat('#34508a', '#f1eadc', '#f4f4f0', { belt: '#2a2a30' }) }),
+    barbaBranca: Object.assign({}, base, { skin: '#d9a47e', hair: '#f2f2f2', pants: '#e6e0d0', shoe: '#6a4a2a', sock: '#e6e0d0', W: 76, H: 58, brow: '#e8e8e8', wrinkle: 1, nose: 1.5, style: 'bald', limb: [42, 40, 24], backFn: sideWhite('#f4f4f4'), hatFn: c => bandana(c, '#3a5bb0'), faceFn: (c, k, ox) => path(`M${f(ox - 8)},36 Q${f(ox - 40 * k)},50 ${f(ox - 58 * k)},12 Q${f(ox - 36 * k)},32 ${f(ox)},27 Q${f(ox + 36 * k)},32 ${f(ox + 58 * k)},12 Q${f(ox + 40 * k)},50 ${f(ox + 8)},36 Q${f(ox)},42 ${f(ox - 8)},36Z`, '#f6f6f6', NAVY, 3.2), torsoFn: torsoBare('#f2f2f2', '#2d4f9b') }),
+    barbaNegra: Object.assign({}, base, { skin: '#c68a64', hair: '#17141a', pants: '#2a2630', shoe: '#2a2020', sock: '#2a2020', W: 72, H: 56, brow: '#17141a', nose: 1.6, faceFn: beard('#17141a', 1.3), torsoFn: torsoCoat('#26222c', '#cfc6b4', '#3a3340', { belt: '#7a5a2a' }) }),
+    kizaru: Object.assign({}, base, { skin: '#d9a47e', hair: '#2a2630', pants: '#e0b93a', shoe: '#2a2a30', sock: '#2a2a30', W: 54, H: 52, style: 'curly', limb: [42, 40, 21], faceFn: sunglasses('#14141c'), torsoFn: torsoCoat('#e3bf3c', '#e9e2d6', '#f4f4f0', { tie: '#c9302c' }) }),
+    aokiji: Object.assign({}, base, { skin: '#d9a47e', hair: '#2a2630', pants: '#2a2630', shoe: '#2a2a30', sock: '#2a2a30', W: 58, H: 52, style: 'bald', limb: [42, 40, 21], backFn: afro('#2c2832', 0.95), hatFn: c => `<path d="M${-c.W * 0.6},${-c.H * 0.45} q${c.W * 0.6},-12 ${c.W * 1.2},0 l0,16 q${-c.W * 0.6},-8 ${-c.W * 1.2},0Z" fill="#9aa6c8" stroke="${NAVY}" stroke-width="3"/>`, torsoFn: torsoCoat('#2a2630', '#e9e2d6', '#f4f4f0', {}) }),
+    mihawk: Object.assign({}, base, { skin: '#d9a47e', hair: '#17141a', pants: '#26222c', shoe: '#2a2020', sock: '#2a2020', mustache: '#17141a', hatFn: c => path(`M${-c.W * 1.4},${-c.H * 0.5} Q0,${-c.H * 0.35} ${c.W * 1.4},${-c.H * 0.5} Q${c.W * 0.7},${-c.H * 0.7} 0,${-c.H * 0.7} Q${-c.W * 0.7},${-c.H * 0.7} ${-c.W * 1.4},${-c.H * 0.5}Z`, '#2a2630', NAVY, 3) + path(`M${-c.W * 0.7},${-c.H * 0.6} C${-c.W * 0.7},${-c.H * 1.5} ${c.W * 0.7},${-c.H * 1.5} ${c.W * 0.7},${-c.H * 0.6}Z`, '#2a2630', NAVY, 3) + path(`M${c.W * 0.3},${-c.H * 1.2} q${c.W * 0.9},${-c.H * 0.6} ${c.W * 1.1},${c.H * 0.2} q${-c.W * 0.5},${-c.H * 0.4} ${-c.W * 1.1},${-c.H * 0.2}Z`, '#e9e2d6', NAVY, 2.4), torsoFn: torsoCoat('#26222c', '#e9e2d6', null, {}) }),
+    doflamingo: Object.assign({}, base, { skin: '#f0c9a2', hair: '#f1d36a', pants: '#8a4a8a', shoe: '#2a2a30', sock: '#2a2a30', W: 56, H: 52, limb: [42, 40, 22], faceFn: sunglasses('#a21f45'), torsoFn: torsoCoat('#d64a8a', '#f4d0e0', '#f89cc4', {}) }),
+    nami: Object.assign({}, base, { skin: '#f2c8a2', hair: '#ff8a2a', pants: '#3a5bb0', shoe: '#d9b87a', sock: '#fff', W: 52, H: 50, lash: 1, brow: '#c95e1a', torso: 'dress', backFn: longHair('#ff8a2a', 70), torsoFn: undefined, cloth: '#2fa8d8', cloth2: '#2488b0' }),
+    robin: Object.assign({}, base, { skin: '#e0b394', hair: '#17141a', pants: '#4a3a7a', shoe: '#2a2020', sock: '#fff', W: 52, H: 50, lash: 1, torso: 'dress', backFn: longHair('#17141a', 100), cloth: '#7a5aa8', cloth2: '#5e4488' }),
+    zoro: Object.assign({}, base, { skin: '#d9a47e', hair: '#4f9a4a', pants: '#1c1c24', shoe: '#2a2020', sock: '#2a2020', W: 56, H: 50, torsoFn: (c) => { const d = body(c); return path(d, c.skin) + path(`M-52,-96 L52,-96 L52,-72 L-52,-72Z`, '#3d8a3a', NAVY, 3) + `<path d="M-24,-146 L8,-100" stroke="#e8e0cf" stroke-width="3.4"/>`; } }),
+    sanji: Object.assign({}, base, { skin: '#f2c8a2', hair: '#f1d36a', pants: '#14141c', shoe: '#14141c', sock: '#14141c', W: 52, H: 50, torso: 'jacket', cloth: '#14141c', cloth2: '#0c0c12' }),
+  });
+  ['luffy', 'luffyJovem', 'luffy5', 'ace', 'barbaBranca', 'zoro'].forEach(n => { CAST[n].bareArms = 1; });
+  const sleeves = { akainu: ['#8a1f1f', '#6a1717'], garp: ['#34508a', '#283e6a'], sengoku: ['#34508a', '#283e6a'], barbaNegra: ['#26222c', '#1a1820'], kizaru: ['#e3bf3c', '#bf9d2a'], aokiji: ['#2a2630', '#1c1a22'], mihawk: ['#26222c', '#1a1820'], doflamingo: ['#f89cc4', '#d6709c'], sanji: ['#14141c', '#0c0c12'] };
+  Object.keys(sleeves).forEach(n => { CAST[n].cloth = sleeves[n][0]; CAST[n].cloth2 = sleeves[n][1]; });
+
+  // ---------- Marineford (estilizado: céu de guerra, navios, fortaleza, gelo, praça de pedra) ----------
+  const ship = (x, y, sc, col) => `<g transform="translate(${x},${y}) scale(${sc})"><path d="M-70,0 L70,0 L52,26 L-52,26Z" fill="${col}" stroke="${NAVY}" stroke-width="3"/><path d="M0,0 V-120" stroke="${NAVY}" stroke-width="5"/><path d="M0,-112 L48,-84 L0,-30Z M0,-100 L-42,-76 L0,-34Z" fill="#e9e0d0" stroke="${NAVY}" stroke-width="3"/><path d="M0,-122 l22,6 l-22,6Z" fill="#2a2a30" stroke="${NAVY}" stroke-width="2"/></g>`;
+  const mf = (t, o = {}) => { const dusk = o.dusk === undefined ? 1 : o.dusk; let s = `<defs><linearGradient id="mfs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f2f78"/><stop offset="0.35" stop-color="#b64a6e"/><stop offset="0.6" stop-color="#ffb066"/><stop offset="0.63" stop-color="#4a3468"/><stop offset="1" stop-color="#2a1f46"/></linearGradient><linearGradient id="mfp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a8a9a"/><stop offset="1" stop-color="#4f4260"/></linearGradient><radialGradient id="mfg" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient></defs><rect width="576" height="1024" fill="url(#mfs)"/>`;
+    s += `<circle cx="430" cy="560" r="170" fill="url(#mfg)"/><circle cx="430" cy="572" r="58" fill="#ffd9a0"/>`;
+    for (let i = 0; i < 8; i++) { const x = ((i * 110 + t * 5 * (1 + i % 3)) % 720) - 70, y = 200 + (i * 61) % 300, r = 34 + (i % 3) * 12; s += `<g opacity="${0.5 + (i % 3) * 0.1}" fill="${i % 2 ? '#6a3a6e' : '#8a4a78'}"><circle cx="${f(x)}" cy="${y}" r="${r}"/><circle cx="${f(x + r * 0.9)}" cy="${y + 6}" r="${r * 0.8}"/><circle cx="${f(x - r * 0.9)}" cy="${y + 8}" r="${r * 0.7}"/><rect x="${f(x - r * 1.4)}" y="${y + 8}" width="${r * 3}" height="${r * 0.7}" rx="${r * 0.3}"/></g>`; }
+    for (let i = 0; i < 5; i++) { const x = 40 + i * 120 + (i % 2) * 30; s += `<path d="M${x},${620} q${6 + i},-80 ${-12 + i * 5},-170 q${22},60 ${6},170Z" fill="#3a2848" opacity=".55"/>`; }
+    s += `<path d="M0,606 H576" stroke="#ffb27a" stroke-width="3" opacity=".6"/>`;
+    s += ship(80, 608, 0.9, '#6a4a3a') + ship(210, 612, 0.6, '#5a4a4a') + ship(500, 606, 1.0, '#6a4a3a') + ship(370, 616, 0.5, '#5a4a4a');
+    // fortaleza (esq.) e gelo (dir.)
+    s += `<path d="M0,520 L110,520 L110,640 L0,640Z" fill="#c9c2c8" stroke="${NAVY}" stroke-width="3"/>` + [0, 1, 2, 3].map(i => `<rect x="${i * 28 + 4}" y="506" width="20" height="16" fill="#c9c2c8" stroke="${NAVY}" stroke-width="2.4"/>`).join('') + `<path d="M12,560 h86 M12,590 h86" stroke="#8a8490" stroke-width="3"/>`;
+    s += `<path d="M470,640 L500,470 L526,560 L548,430 L576,520 L576,640Z" fill="#b9e3ee" stroke="${NAVY}" stroke-width="3"/><path d="M500,470 L510,560 M548,430 L552,540" stroke="#fff" stroke-width="3" opacity=".7"/>`;
+    s += `<rect x="0" y="636" width="576" height="388" fill="url(#mfp)"/>`;
+    for (let i = 1; i < 12; i++) { const y = 640 + Math.pow(i / 12, 1.7) * 384; s += `<path d="M0,${f(y)} H576" stroke="#3a2f4a" stroke-width="${f(1 + i * 0.5)}" opacity=".55"/>`; }
+    for (let i = -8; i <= 8; i++) s += `<path d="M${288 + i * 8},640 L${288 + i * 90},1024" stroke="#3a2f4a" stroke-width="2" opacity=".5"/>`;
+    // plataforma da execução ao fundo
+    s += `<path d="M196,640 L380,640 L396,668 L180,668Z" fill="#6a5a6a" stroke="${NAVY}" stroke-width="3"/>` + `<rect x="200" y="668" width="180" height="22" fill="#4f4260" stroke="${NAVY}" stroke-width="3"/>`;
+    return s; };
+  // ---------- Gear 5: aura/ nuvens/ anéis de tambor ----------
+  const aura5 = (cx, cy, t, sc = 1) => { let s = `<circle cx="${cx}" cy="${cy}" r="${f(190 * sc)}" fill="#ffffff" opacity=".16"/>`; for (let i = 0; i < 3; i++) { const u = ((t * 0.9 + i / 3) % 1), r = 60 + u * 220; s += `<circle cx="${cx}" cy="${cy}" r="${f(r * sc)}" fill="none" stroke="#fff" stroke-width="${f(7 * (1 - u))}" opacity="${f(0.7 * (1 - u))}"/>`; }
+    for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + t * 0.6, rr = 120 * sc + (i % 3) * 18; s += `<ellipse cx="${f(cx + Math.cos(a) * rr)}" cy="${f(cy + Math.sin(a) * rr * 0.8)}" rx="${f(26 * sc)}" ry="${f(18 * sc)}" fill="#fff" opacity=".55"/>`; } return s; };
+  const magma = (cx, cy, t, sc = 1) => `<circle cx="${cx}" cy="${cy}" r="${f(60 * sc)}" fill="#ff7a1a" opacity=".35"/><circle cx="${cx}" cy="${cy}" r="${f(34 * sc)}" fill="#ffb02e" opacity=".8"/>` + [0, 1, 2, 3, 4].map(i => `<path d="M${f(cx)},${f(cy)} l${f(Math.cos(i * 1.3 + t * 3) * 52 * sc)},${f(Math.sin(i * 1.3 + t * 3) * 52 * sc)}" stroke="#ffe0a0" stroke-width="4" stroke-linecap="round"/>`).join('');
+  G.OP = { hatStraw, mf, aura5, magma, ship };
+})(window);

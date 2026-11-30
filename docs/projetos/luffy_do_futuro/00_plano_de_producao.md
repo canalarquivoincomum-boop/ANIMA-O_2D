@@ -1,0 +1,34 @@
+# Luffy do Futuro — plano de produção (fanfic de One Piece, vídeo longo ≈ 10–11 min)
+
+Roteiro do usuário: [`roteiro.txt`](roteiro.txt) · 212 linhas · 1.487 palavras · 9.218 caracteres. **Obra derivada** de One Piece (Eiichiro Oda / Shueisha / Toei): os personagens são desenhos próprios no estilo chibi do motor, não cópias de quadros oficiais. Monetizar no YouTube pode gerar reivindicação de direitos autorais (risco a decidir pelo usuário).
+
+## Voz (ElevenLabs, modelo `eleven_v4`)
+- Narrador único para tudo (as falas dos personagens estão no texto como linhas curtas).
+- **Estimativa feita (sem gerar nada):** 9.218 créditos para 1 geração com o texto inteiro. Saldo hoje: 0 de 10.000 usados (plano gratuito) → sobram 782 créditos. **Não dá para repetir nenhuma geração** neste mês.
+- Por isso a voz só é gerada depois que o usuário escolher a voz entre as amostras (`amostras/` fora do git) e aprovar o estilo.
+- Candidatas (prévias grátis): Otto (anime, épico), Wesley (documentário, grave), Luciano (contador de histórias, caloroso).
+
+## Capítulos (tempos estimados; serão reais após a voz)
+| # | Capítulo | Linhas do roteiro | ≈ Tempo | Cenário | Imagem-chave |
+|---|---|---|---|---|---|
+| 1 | Gancho | 1–10 | 0:00–0:45 | Marineford | O punho de Akainu segurado pela mão de cabelo branco; dois Luffys |
+| 2 | A Akuma no Mi | 11–23 | 0:45–1:40 | Sunny (convés) | Fruta, regras (10 min / realidade independente), Nami, Robin, Luffy some |
+| 3 | Chegada | 24–52 | 1:40–3:10 | Marineford | Plataforma, Haki do Rei, Sengoku, os dois Luffys, Mihawk, Doflamingo, Garp |
+| 4 | Nika × Akainu | 53–75 | 3:10–4:30 | Marineford | Tambores, cabelo branco (Gear 5), impacto, fuga dos dois |
+| 5 | Reencontro | 76–105 | 4:30–6:15 | Praça | O abraço, "Não volta, Ace", "Sou eu, seu idiota", Akainu ataca |
+| 6 | O cerco | 106–128 | 6:15–7:15 | Marineford | Kizaru, Aokiji, Barba Negra, 4 minutos, a cicatriz do peito |
+| 7 | Garp | 129–158 | 7:15–8:30 | Praça | Gear 5 acaba, Garp bloqueia Akainu, "O Ace morreu", casaco no chão |
+| 8 | Despedida | 159–193 | 8:30–10:15 | Navio | Luffy some, histórias dos amigos, Sabo, "Eu nunca precisei…" |
+| 9 | Epílogo | 194–212 | 10:15–11:15 | Sunny → outra realidade | "Consegui", Ace navegando, os três irmãos, "Ele mesmo." |
+
+## Estado
+- [x] Elenco 1ª versão: `elenco_v1.jpg` (`producao/engine/kit_op.js`, ganchos novos em `ch.js`: `torsoFn/hatFn/faceFn/backFn/bareArms`; regressão visual dos episódios antigos preservada).
+- [x] Cenário Marineford e efeitos (aura Gear 5, magma): `quadros_chave_v1.jpg` (`OP.mf`, `OP.aura5`, `OP.magma`).
+- [ ] Aprovação do usuário: estilo + voz.
+- [ ] Gerar voz (1 geração) → alinhar palavras → `data_s6.js`.
+- [ ] Storyboard por capítulo → animação (um capítulo por vez: contact sheets, checar_planos, regressão) → mixagem → QA.
+
+## Pontos fracos conhecidos do estilo (declarados antes da aprovação)
+- Poses de braço ainda simples; o abraço e o clash de punhos precisam de mais acabamento.
+- Efeitos (Gear 5, magma) são formas vetoriais simples, sem a energia do original.
+- Muitos personagens em cena aberta (Marineford) serão silhuetas/cameos, não atuação completa.

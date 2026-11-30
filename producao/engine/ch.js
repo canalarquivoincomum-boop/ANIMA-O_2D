@@ -146,6 +146,7 @@
     if (e.nose > 0.3) s += `<path d="M${-16 + ox},${ny - 3} q4,-3 8,0 M${8 + ox},${ny - 3} q4,-3 8,0" stroke="${shade(sk, -0.4)}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
     if (c.glasses) s += `<g fill="none" stroke="#5a4a52" stroke-width="3.2"><ellipse cx="${f(-ex + ox)}" cy="${ey}" rx="21" ry="23"/><ellipse cx="${f(ex + ox)}" cy="${ey}" rx="21" ry="23"/><path d="M${f(-ex + ox + 21)},${ey - 2} Q${ox},${ey - 8} ${f(ex + ox - 21)},${ey - 2}"/></g><ellipse cx="${f(-ex + ox - 7)}" cy="${ey - 9}" rx="4" ry="9" fill="#fff" opacity=".18"/>`;
     if (c.stubble) s += `<path d="M${-30 * k + ox},38 Q${ox},${58} ${30 * k + ox},38 Q${ox},${51} ${-30 * k + ox},38Z" fill="${shade(sk, -0.28)}" opacity=".55"/>`;
+    if (c.faceFn) s += c.faceFn(c, k, ox, e);
     if (c.wrinkle) s += `<path d="M${-44 * k + ox},12 q-5,8 0,16 M${44 * k + ox},12 q5,8 0,16" stroke="${shade(sk, -0.35)}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
     const mw = e.mw * k, my = 45, mx = ox * 0.9;
     if (e.mround > 0.4) s += ell(mx, my + 2, 6 + e.mround * 2.5, 8 + e.mround * 3, '#6a2a2e', NAVY, 2.8);
@@ -168,6 +169,7 @@
     return d + ` L${W + 2},8 Q${W * 0.7},${-H * 0.35} ${W * 0.3},${-H * 0.62} Q${-W * 0.05},${-H * 0.5} ${-W * 0.3},${-H * 0.62} Q${-W * 0.7},${-H * 0.35} ${-W - 2},8Z`;
   }
   function hairBack(c, sway) {
+    if (c.backFn) return c.backFn(c, sway);
     if (c.style === 'curly') {
       let s = ell(0, -c.H * 0.35, c.W * 1.1, c.H * 0.95, c.hair);
       s += `<g transform="translate(${-c.W * 0.78},${c.H * 0.35}) rotate(${f(sway)})">` + path(`M-14,-6 Q-26,40 -10,90 Q4,92 12,86 Q14,30 8,-6Z`, c.hair, NAVY, OL);
@@ -204,6 +206,7 @@
 
   // ---------- tronco ----------
   function torsoSvg(c) {
+    if (c.torsoFn) return c.torsoFn(c);
     let s = '', bd;
     if (c.torso === 'dress') {
       bd = `M-36,-150 Q-42,-118 -60,-74 Q0,-62 60,-74 Q42,-118 36,-150 Q0,-162 -36,-150Z`;
@@ -293,7 +296,7 @@
     const angL = Math.atan2(aL.end[1] - aL.mid[1], aL.end[0] - aL.mid[0]) * 180 / Math.PI, angR = Math.atan2(aR.end[1] - aR.mid[1], aR.end[0] - aR.mid[0]) * 180 / Math.PI;
     const armSvg = (S, ar, tt, ang, g) => {
       let a = path(tt.d, c.skin) + lit(tt.d, 5, shade(c.skin, -0.25), 0.8, 0.3);
-      if (c.torso === 'dress' && !c.longSleeve) { const m = [lerp(S[0], ar.mid[0], 0.55), lerp(S[1], ar.mid[1], 0.55)], sl = tube(S, lerp2(S, m, 0.5), m, aw + 8, aw + 5, 6); a += path(sl.d, c.cloth) + lit(sl.d, 5, c.cloth2, 0.85, 0.2); }
+      if (c.bareArms) { /* braço nu */ } else if (c.torso === 'dress' && !c.longSleeve) { const m = [lerp(S[0], ar.mid[0], 0.55), lerp(S[1], ar.mid[1], 0.55)], sl = tube(S, lerp2(S, m, 0.5), m, aw + 8, aw + 5, 6); a += path(sl.d, c.cloth) + lit(sl.d, 5, c.cloth2, 0.85, 0.2); }
       else { const m = [lerp(ar.mid[0], ar.end[0], 0.82), lerp(ar.mid[1], ar.end[1], 0.82)], tt2 = tube(S, ar.mid, m, aw + 5, aw + 1, 14), cf = tube(lerp2(m, ar.end, -0.1), m, lerp2(m, ar.end, 0.38), aw + 3.5, aw + 3.5, 4); a += path(tt2.d, c.cloth) + lit(tt2.d, 5, c.cloth2, 0.85, 0.2) + path(cf.d, shade(c.cloth, 0.3), NAVY, 3); }
       return a + hand(c, ar.end, ang, g);
     };
@@ -316,7 +319,7 @@
     if (!o.back) {
       const hs = headShape(c);
       head += ell(-c.W * 0.97, 5, 11, 13, c.skin) + ell(c.W * 0.97, 5, 11, 13, c.skin) + ell(-c.W * 0.97, 6, 5, 7.5, shade(c.skin, -0.2), 'none', 0) + ell(c.W * 0.97, 6, 5, 7.5, shade(c.skin, -0.2), 'none', 0) + `<ellipse cx="0" cy="${c.H * 0.92}" rx="${c.W * 0.6}" ry="9" fill="#000" opacity=".16"/>` + path(hs, c.skin) + lit(hs, 9, shade(c.skin, -0.24), 0.78, 0.28);
-      head += `<g>${face(c, e, turn, look, uid)}${mustache(c, turn)}</g>` + (o.helmet ? '' : hairFront(c));
+      head += `<g>${face(c, e, turn, look, uid)}${mustache(c, turn)}</g>` + (o.helmet ? '' : hairFront(c) + (c.hatFn ? c.hatFn(c, turn, e) : ''));
       if (o.helmet) { head += helmetSvg(c, o.helmet, turn); }
     } else head += path(headShape(c), c.hair) + ((c.style === 'curly' || c.style === 'cap') ? hairFront(c) : '');
     main += `<g transform="${headT}">${head}</g></g>`;
