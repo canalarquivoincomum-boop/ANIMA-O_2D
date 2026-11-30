@@ -47,3 +47,19 @@ Roteiro do usuário: [`roteiro.txt`](roteiro.txt) · 212 linhas · 1.487 palavra
 - **Ambiente:** praça de ladrilhos, QG escalonado com arcos, picos de gelo, palco alto, navios com velas, multidão com armas, fogueiras animadas, raios de sol, névoa.
 - **Áudio equilibrado:** a risada/voz fica sempre por cima (compressão lateral da trilha), efeitos entre −17 e −22 dB de média por trecho, pico −1,5 dBFS.
 - **Saldo ElevenLabs:** 24 créditos usados; sobram ≈ 9.976 → ainda cabe o roteiro inteiro (9.218) com 758 de folga.
+
+## Parte 1 horizontal (16:9, 1920×1080, 43,5 s, sem legendas) — revisão do usuário
+- **Formato:** `producao/engine/main_h.html` (viewBox 1024×576, sem legendas; só o título final tem texto). Plano a plano em `p1.js`; tempos da narração em `data_p1.js` (Whisper). `C3.view(w,h)` torna a câmera 3D independente do formato.
+- **Gancho:** preto → brilho vermelho → **extremo close do sorriso do Gear 5** (boca grande com dentes e língua, mão sobre os olhos) com a risada (ElevenLabs, voz Zel) e recuo de câmera → Gear 5 inteiro em contra-plongée (aura, nuvens) → corte seco para Marineford. Referência de design: o vídeo/imagem enviados (cabelo-nuvem branco, casaco branco com gola de pelúcia, faixa roxa, calça branca com punhos de pelúcia, mão cobrindo os olhos).
+- **Escala real** (`G.OP.H`): Barba Branca 6,66 m, Barba Negra 3,44 m, Akainu 3,06 m, Kizaru 3,02 m, Garp 2,85 m, Luffy 1,74 m etc.
+- **Voz:** narração com "Otto – Intimidating and Aggressive" (1 geração, 569 créditos, linhas 1–10). Saldo restante ≈ 9.407; as linhas 11–212 custam 8.649 → sobram ≈ 758.
+- **Áudio:** narração/risada por cima; trilha e efeitos abaixam sob a voz (compressão lateral); −13,7 LUFS, pico −1,7 dBFS. (O `qa_video.py` marca "falha" de resolução porque espera vertical; este vídeo é horizontal de propósito.)
+
+### Avaliação — melhorias que ainda faltam (prioridade)
+1. **Rig mais "anime":** rostos ainda cartunescos; faltam bocas/olhos específicos por personagem (Akainu e Garp parecem "bonecos"), narizes, sobrancelhas grossas, linhas de expressão, sombreamento de cel.
+2. **Poses dinâmicas:** só há pose em pé/braços; faltam socos, chutes, corridas, saltos, golpes com extensão de borracha (Gear 5), troca de peso. Biblioteca de poses de combate.
+3. **Efeitos de anime:** ondas de choque, rachaduras no chão, poeira, cortes de velocidade, quadros de impacto em preto e branco, "frames de sol" do Gear 5.
+4. **Cenário:** QG e gelo ainda são caixas/pirâmides; falta textura de pedra, mar e navios com mais detalhe (Moby Dick), céu pintado.
+5. **Câmera:** hoje cada plano tem uma curva; falta corte por ritmo da trilha, planos de reação rápidos e "whip pans".
+6. **Pipeline:** 1 cena = 1 função manual; automatizar o storyboard em JSON e re-renderizar só os planos alterados.
+7. **Áudio:** música própria mais melódica (hoje é coro/pad), foley de passos/tecidos, ambiente de batalha.

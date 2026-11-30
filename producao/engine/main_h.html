@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style>
+<script>const SQ=new URLSearchParams(location.search).get('p')||'1';['lib','ch','sets','world','sets3','ui3','rider','lot4','kit','kit_op','cine3d','marineford3d','data_p'+SQ,'p'+SQ].forEach(n=>document.write('<script src="'+n+'.js"><\/script>'));</script></head>
+<body><div id="r"></div><script>
+// main_h.html — página horizontal 1024×576 (16:9, renderizada em 1920×1080), sem legendas. Cada plano (SHOTS) desenha em coordenadas absolutas.
+const W0=1024,H0=576; const {SHOTS}=STORYX; const SC=window.innerWidth/W0;
+function shotAt(t){ for(const sh of SHOTS) if(t>=sh.t0&&t<sh.t1) return sh; return SHOTS[SHOTS.length-1]; }
+function render(t){ const sh=shotAt(t); const body=sh.draw(t,t-sh.t0);
+  const grain=`<filter id="gn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="${Math.floor(t*24)%97}"/><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.09 0"/></filter>`;
+  document.getElementById('r').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${W0*SC}" height="${H0*SC}" viewBox="0 0 ${W0} ${H0}"><defs>${grain}</defs><clipPath id="sc"><rect width="${W0}" height="${H0}"/></clipPath><g clip-path="url(#sc)">${body}<rect width="${W0}" height="${H0}" filter="url(#gn)"/></g></svg>`; }
+</script></body></html>

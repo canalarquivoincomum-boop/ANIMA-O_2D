@@ -2,7 +2,7 @@
 // Dá dolly, travelling, órbita, plongée/contra-plongée, rolagem (dutch), paralaxe real e profundidade, sobre o rig 2D do motor.
 (function (G) {
   const { f, lerp, clamp, E, noise1, rnd, shade, NAVY } = G.L; const { drawChar } = G.CH;
-  const C3 = {}; const CX = 288, CY = 470;
+  const C3 = {}; let CX = 288, CY = 470, W_ = 576, H_ = 1024; C3.view = (w, h, cy) => { W_ = w; H_ = h; CX = w / 2; CY = cy === undefined ? h * 0.46 : cy; C3.W = w; C3.H = h; }; C3.W = 576; C3.H = 1024;
   // ---------- câmera ----------
   // keys: [{t, x, y, z, yaw, pitch, roll, fov, e}] — t em segundos do plano; e = easing (io|out|in|lin)
   C3.cam = (keys, lt, shake) => {
@@ -24,7 +24,7 @@
   // ---------- peças ----------
   C3.sky = (c, stops, groundCols) => { const hy = clamp(C3.horizon(c), -2000, 3000), top = Math.min(hy, 1024);
     let s = `<defs><linearGradient id="sk3" gradientUnits="userSpaceOnUse" x1="0" y1="${f(Math.min(-100, hy - 900))}" x2="0" y2="${f(hy)}">${stops.map((q, i) => `<stop offset="${q[0]}" stop-color="${q[1]}"/>`).join('')}</linearGradient><linearGradient id="gr3" gradientUnits="userSpaceOnUse" x1="0" y1="${f(hy)}" x2="0" y2="${f(hy + 500)}"><stop offset="0" stop-color="${groundCols[0]}"/><stop offset="1" stop-color="${groundCols[1]}"/></linearGradient></defs>`;
-    s += `<rect x="-300" y="-1200" width="1200" height="${f(hy + 1200)}" fill="url(#sk3)"/><rect x="-300" y="${f(hy)}" width="1200" height="${f(Math.max(0, 1400 - hy))}" fill="url(#gr3)"/>`; return { z: 1e9, svg: s, hy }; };
+    s += `<rect x="-1500" y="-1200" width="4000" height="${f(hy + 1200)}" fill="url(#sk3)"/><rect x="-1500" y="${f(hy)}" width="4000" height="${f(Math.max(0, 1400 - hy))}" fill="url(#gr3)"/>`; return { z: 1e9, svg: s, hy }; };
   C3.line3 = (c, A, B, col, w, op = 1) => { const a = C3.P(c, A[0], A[1], A[2]), b = C3.P(c, B[0], B[1], B[2]); if (!a || !b) return ''; return `<path d="M${f(a.x)},${f(a.y)} L${f(b.x)},${f(b.y)}" stroke="${col}" stroke-width="${f(Math.max(0.6, w))}" opacity="${op}" fill="none"/>`; };
   C3.grid = (c, o) => { let s = ''; const z0 = o.z0 || 0, z1 = o.z1 || 120, dz = o.dz || 4, xs = o.x || 60, dx = o.dx || 4;
     for (let z = Math.ceil((c.z + 0.5) / dz) * dz; z < z1; z += dz) { const p = C3.P(c, 0, 0, z); if (!p) continue; s += C3.line3(c, [-xs, 0, z], [xs, 0, z], o.col, 0.4 + 4 * p.k / 100, Math.max(0.05, o.op * (1 - z / z1))); }
@@ -40,7 +40,7 @@
     const q = P((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return { z: q ? q.z : 1e5, svg: faces.join('') }; };
   C3.sprite = (c, X, Y, Z, fn) => { const p = C3.P(c, X, Y, Z); if (!p) return { z: 1e5, svg: '' }; return { z: p.z, svg: fn(p.x, p.y, p.k, p.z) }; };
   // personagem como billboard: height em metros (1.75 padrão); s do rig = altura_em_px / 270
-  C3.char = (c, cast, X, Z, o = {}) => { const Y = o.y || 0, H = (o.h || 1.75) * (o.size || 1); const p = C3.P(c, X, Y, Z); if (!p) return { z: 1e5, svg: '' };
+  C3.char = (c, cast, X, Z, o = {}) => { const Y = o.y || 0, H = (o.h || (G.OP && G.OP.H && G.OP.H[cast]) || 1.75) * (o.size || 1); const p = C3.P(c, X, Y, Z); if (!p) return { z: 1e5, svg: '' };
     const s = H * p.k / 270; if (s < 0.02) return { z: p.z, svg: '' };
     const d = drawChar(Object.assign({ cast, x: p.x, y: p.y, s, flip: o.flip || 1, t: o.t || 0, ph: o.ph || 0, pose: o.pose, expr: o.expr, look: o.look, turn: o.turn, light: o.light || { ox: 1, oy: -0.7, rim: o.rim || '#ffd9a0' }, propsFn: o.propsFn, idle: o.idle, walk: o.walk }, o.raw || {}));
     const ca = G.CH.CAST[cast], hy = p.y + s * (-208 - (ca.legExt || 0) + ((ca.headS || 1) < 1 ? (1 - ca.headS) * 30 : 0)), body = o.rot ? `<g transform="rotate(${o.rot} ${f(p.x)} ${f(p.y)})">${d.svg}</g>` : d.svg;
@@ -53,14 +53,14 @@
   // items: [{z, svg}] → desenha do mais longe para o mais perto
   C3.render = (c, items, o = {}) => { items.sort((a, b) => b.z - a.z);
     const zoom = 1 + Math.abs(c.roll) * 0.012 + (o.zoom || 0);
-    return `<g transform="translate(288,${CY}) rotate(${f(c.roll)}) scale(${f(zoom)}) translate(-288,${-CY})">${items.map(i => i.svg).join('')}</g>`; };
+    return `<g transform="translate(${CX},${CY}) rotate(${f(c.roll)}) scale(${f(zoom)}) translate(${-CX},${-CY})">${items.map(i => i.svg).join('')}</g>`; };
   // ---------- efeitos de pós ----------
   C3.speedLines = (x, y, t, n = 38, col = '#fff', op = 0.55, r0 = 90) => { let s = '';
     for (let i = 0; i < n; i++) { const a = rnd(i * 2.17) * 6.283, l0 = r0 + rnd(i * 5.3) * 120, l1 = l0 + 260 + rnd(i * 3.1) * 520, jit = Math.floor(t * 24) * 0.37, w = 1.5 + rnd(i * 9.1 + jit) * 4;
       s += `<path d="M${f(x + Math.cos(a) * l0)},${f(y + Math.sin(a) * l0)} L${f(x + Math.cos(a) * l1)},${f(y + Math.sin(a) * l1)}" stroke="${col}" stroke-width="${f(w)}" opacity="${f(op * (0.4 + rnd(i * 1.7 + jit) * 0.6))}" stroke-linecap="round"/>`; } return s; };
-  C3.vignette = (op = 0.55) => `<defs><radialGradient id="vg3" cx="0.5" cy="0.47" r="0.75"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${op}"/></radialGradient></defs><rect width="576" height="1024" fill="url(#vg3)"/>`;
-  C3.grade = (col, op, mode = 'soft-light') => `<rect width="576" height="1024" fill="${col}" opacity="${op}" style="mix-blend-mode:${mode}"/>`;
-  C3.flash = (a, col = '#fff') => a > 0.01 ? `<rect width="576" height="1024" fill="${col}" opacity="${f(clamp(a))}"/>` : '';
+  C3.vignette = (op = 0.55) => `<defs><radialGradient id="vg3" cx="0.5" cy="0.47" r="0.75"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${op}"/></radialGradient></defs><rect x="-50" y="-50" width="${W_ + 100}" height="${H_ + 100}" fill="url(#vg3)"/>`;
+  C3.grade = (col, op, mode = 'soft-light') => `<rect x="-50" y="-50" width="${W_ + 100}" height="${H_ + 100}" fill="${col}" opacity="${op}" style="mix-blend-mode:${mode}"/>`;
+  C3.flash = (a, col = '#fff') => a > 0.01 ? `<rect x="-50" y="-50" width="${W_ + 100}" height="${H_ + 100}" fill="${col}" opacity="${f(clamp(a))}"/>` : '';
   C3.rings = (x, y, u, col = '#fff', n = 3, R = 420) => { let s = ''; for (let i = 0; i < n; i++) { const q = clamp(u - i * 0.12); if (q <= 0 || q >= 1) continue; s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(q * R)}" fill="none" stroke="${col}" stroke-width="${f(16 * (1 - q) + 2)}" opacity="${f(0.85 * (1 - q))}"/>`; } return s; };
   C3.bars = (a) => a > 0.01 ? `<rect width="576" height="${f(110 * a)}" fill="#000"/><rect y="${f(1024 - 110 * a)}" width="576" height="${f(110 * a)}" fill="#000"/>` : '';
 

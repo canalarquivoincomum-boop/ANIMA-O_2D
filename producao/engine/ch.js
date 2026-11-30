@@ -152,7 +152,9 @@
     if (e.mround > 0.4) s += ell(mx, my + 2, 6 + e.mround * 2.5, 8 + e.mround * 3, '#6a2a2e', NAVY, 2.8);
     else if (e.mo > 0.08) {
       const o = e.mo * 13, cu = e.mc * 7;
-      s += `<path d="M${-mw + mx},${my} Q${mx},${my + cu - 2} ${mw + mx},${my} Q${mx},${my + o + cu + 6} ${-mw + mx},${my}Z" fill="#6a2a2e" stroke="${NAVY}" stroke-width="2.8" stroke-linejoin="round"/>`;
+      const md = `M${-mw + mx},${my} Q${mx},${my + cu - 2} ${mw + mx},${my} Q${mx},${my + o + cu + 6} ${-mw + mx},${my}Z`;
+      s += `<path d="${md}" fill="#6a2a2e" stroke="${NAVY}" stroke-width="2.8" stroke-linejoin="round"/>`;
+      if (e.mo > 1.2) s += `<clipPath id="mc${uid}"><path d="${md}"/></clipPath><ellipse cx="${f(mx)}" cy="${f(my + o * 0.55 + cu)}" rx="${f(mw * 0.5)}" ry="${f(o * 0.4)}" fill="#e8707a" clip-path="url(#mc${uid})"/>`;
       if (e.mo > 0.35) s += `<path d="M${-mw * 0.7 + mx},${my + 1.5} Q${mx},${my + cu * 0.5 + 1} ${mw * 0.7 + mx},${my + 1.5} L${mw * 0.62 + mx},${my + 6} Q${mx},${my + cu * 0.5 + 6} ${-mw * 0.62 + mx},${my + 6}Z" fill="#fff" opacity=".95"/>`;
     } else s += `<path d="M${-mw + mx},${my} Q${mx},${my + e.mc * 15} ${mw + mx},${my}" fill="none" stroke="${NAVY}" stroke-width="3.4" stroke-linecap="round"/>`;
     return s;
@@ -236,6 +238,7 @@
     const LL = 34 + (c.legExt || 0) / 2, r = ik(hip, foot, LL, LL, p => p[0] * kd), t = tube(hip, r.mid, r.end, 23, 19), base = c.pants || c.skin;
     let s = path(t.d, base) + lit(t.d, 6, shade(base, -0.22), 0.8, 0.25);
     if (!c.pants) { const t2 = tube(lerp2(r.mid, r.end, 0.45), lerp2(r.mid, r.end, 0.75), r.end, 19.5, 19.5, 6); s += path(t2.d, c.sock, NAVY, 2.8); }
+    if (c.legCuff) { const cx = r.end[0], cy = r.end[1] - 6; s += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="19" ry="11" fill="${c.legCuff}" stroke="${NAVY}" stroke-width="3"/>` + [-12, -4, 4, 12].map(d => `<path d="M${f(cx + d - 3)},${f(cy + 8)} q3,6 6,0" stroke="${NAVY}" stroke-width="1.8" fill="none" opacity=".55"/>`).join(''); }
     s += ell(foot[0] + 6, foot[1] - 5, 22, 11, c.shoe, NAVY, 3.4) + `<path d="M${foot[0] - 8},${foot[1] - 8} q8,-6 17,0" stroke="${shade(c.shoe, -0.25)}" stroke-width="2.4" fill="none"/><ellipse cx="${f(foot[0] + 6)}" cy="${f(foot[1] - 0.5)}" rx="21" ry="3.2" fill="${shade(c.shoe, -0.35)}" opacity=".7"/>`;
     return s;
   }
