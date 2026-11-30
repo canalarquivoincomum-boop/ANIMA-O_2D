@@ -38,6 +38,11 @@
 | 31 | Zoom de plano usava duração digitada à mão (errava a taxa de push-in) | `PZ(..., d)` com literais | `G.__D` = duração real do plano, taxa fixa ≈ 5%/s | Lint por medição (`video_cortes_camera.py`) |
 | 32 | Personagens muito grandes e olhando para baixo em quase todos os planos (1ª folha de contato) | `look` apontava para pontos do chão; escala 1,9–3,4 em planos abertos | Olhar para a câmera por padrão (`CE.P`), escala 1,3–1,5 em planos abertos, grande só nos closes | Folha de contato com checagem de escala |
 
+| 33 | Butterfly/enxame cobrindo rostos | Efeitos desenhados na frente do personagem | Marcadores `<!--B-->`: enxames contínuos vão para a camada de fundo; só rajadas ficam na frente | `SC()` do `sc2.js` |
+| 34 | Personagens olhando para baixo em quase todos os planos | `look` apontava para pontos do chão | Olhar para a câmera por padrão (`head center`) | `CE.P` |
+| 35 | "Sentado em nada" | Pose `sit` sem móvel alinhado | `CE.cadeira2`/`carteira`/`banco2`/`vaso` + `SEAT()` (quadril = y − 42·s) | planos de sala/pátio |
+| 36 | Voz TTS 136,8 s > 120 s | Voz lenta (2,5 palavras/s) | `atempo=1,2` + `silenceremove` → 113,9 s | `ep02/ep02_voz.wav` |
+
 ## Padrões que se repetem (o que estudar)
 - **Camadas/ordem** (#18, #6, #7): sempre desenhar fundo → personagem → móvel da frente → luz.
 - **Tempo × palavra** (#13, #14, #17): a fonte da verdade é a lista `WORDS`; automatizar a conferência.
