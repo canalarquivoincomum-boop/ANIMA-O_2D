@@ -3,7 +3,7 @@
   const { f, clamp, E } = G.L; const BAR = new URLSearchParams(location.search).get('thumb') ? 0 : 48;
 
   // LUT de cor do noir: dessatura, escurece, puxa sombras para verde-azulado e luzes para laranja. Aplicado nas cores dos cenários (o contorno azul-marinho fica).
-  const cache = {}; const TP = { k: 'n', sat: 0.6, gam: 1.22, mul: 0.93 }, SP = { k: 's', sat: 0.8, gam: 2.05, mul: 0.92 };
+  const cache = {}; const TP = { k: 'n', sat: 0.6, gam: 1.22, mul: 0.93 }, SP = { k: 's', sat: 0.85, gam: 1.95, mul: 0.92 };
   function toneHex(h, P) {
     P = P || TP; const ck = h + P.k; if (cache[ck]) return cache[ck]; if (h.toLowerCase() === '#1d2747') return h;
     let r = parseInt(h.substr(1, 2), 16) / 255, g = parseInt(h.substr(3, 2), 16) / 255, b = parseInt(h.substr(5, 2), 16) / 255;
@@ -37,7 +37,7 @@
   const stamp = (s, lt) => (s.stamp || []).map(m => { const u = clamp((lt - (m.t || 0)) / 0.18); if (u <= 0) return ''; const sc = 1 + (1 - E.out(u)) * 0.7, w = (m.w || 260), h = 64; return `<g transform="translate(${m.x},${m.y}) rotate(${m.r === undefined ? -8 : m.r}) scale(${f(sc)})" opacity="${f(0.92 * u)}"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="6" fill="none" stroke="${m.c || '#e0342f'}" stroke-width="6"/><rect x="${-w / 2 + 7}" y="${-h / 2 + 7}" width="${w - 14}" height="${h - 14}" rx="3" fill="none" stroke="${m.c || '#e0342f'}" stroke-width="2"/><text y="12" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="${m.sz || 34}" letter-spacing="3" fill="${m.c || '#e0342f'}">${m.s}</text></g>`; }).join('');
   G.noirFinish = (t, s, lt, body, caps, fade) => {
     const gw = Math.sin(t * 7) * 0.4;   // balanço de câmera na mão (quase imperceptível)
-    return `${defs}<g transform="translate(${f(gw)},0)">${body}</g>${G.SILMODE ? '' : '<rect width="1024" height="576" fill="#7d86a8" opacity=".12"/>'}<rect width="1024" height="576" fill="url(#nt)" opacity="${G.SILMODE ? 0.6 : 1}"/><rect width="1024" height="576" fill="url(#nw)"/>${G.SILMODE && s.look && G.LOOKS[s.look] && G.LOOKS[s.look].tint ? `<rect width="1024" height="576" fill="${G.LOOKS[s.look].tint}" opacity=".30"/>` : ''}<rect width="1024" height="576" fill="url(#nv)"/><rect width="1024" height="576" fill="url(#pg)" opacity="${G.SILMODE ? 0.2 : 0.42}"/>` +
+    return `${defs}<g transform="translate(${f(gw)},0)">${body}</g>${G.SILMODE ? '' : '<rect width="1024" height="576" fill="#7d86a8" opacity=".12"/>'}<rect width="1024" height="576" fill="url(#nt)" opacity="${G.SILMODE ? 0.6 : 1}"/><rect width="1024" height="576" fill="url(#nw)"/>${G.SILMODE && s.look && G.LOOKS[s.look] && G.LOOKS[s.look].tint ? `<rect width="1024" height="576" fill="${G.LOOKS[s.look].tint}" opacity=".10"/>` : ''}<rect width="1024" height="576" fill="url(#nv)"/><rect width="1024" height="576" fill="url(#pg)" opacity="${G.SILMODE ? 0.2 : 0.42}"/>` +
       stamp(s, lt) + lower(s, lt) + title(s, lt) + counter(s, lt) + emph(s, lt) + `<rect width="1024" height="${BAR}" fill="#04040c"/><rect y="${576 - BAR}" width="1024" height="${BAR}" fill="#04040c"/>` + caps + `<rect width="1024" height="576" fill="#04040c" opacity="${f(fade)}"/>`;
   };
 })(window);

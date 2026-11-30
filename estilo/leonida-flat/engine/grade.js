@@ -4,7 +4,7 @@
   const rad = (id, cx, cy, r, c, a0, a1 = 0) => `<defs><radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}"><stop offset="0" stop-color="${c}" stop-opacity="${a0}"/><stop offset="1" stop-color="${c}" stop-opacity="${a1}"/></radialGradient></defs><rect width="1024" height="576" fill="url(#${id})"/>`;
   const LOOKS = G.LOOKS = {
     // mundo normal: manhã quente, sol no canto, poeira dourada
-    day: { tint: '#d98a4a', rim: '#fff1c8', ov: t => rad('lkd', 0.85, 0.05, 0.9, '#ffe9a8', 0.22) + FX.motes(t, 26, 0, 40, 1024, 480) },
+    day: { tint: '#cfa86a', rim: '#fff1c8', ov: t => rad('lkd', 0.85, 0.05, 0.9, '#ffe9a8', 0.22) + FX.motes(t, 26, 0, 40, 1024, 480) },
     // mundo suspeito: dia lavado, frio, sombras azuladas
     wary: { tint: '#4a6a8a', rim: '#dff1ff', ov: t => `<rect width="1024" height="576" fill="#9aa8c8" opacity=".16"/>` + rad('lkw', 0.5, 0.5, 0.8, '#5a6cb0', 0, 0.2) },
     // a simulação aparece: ciano, grade fraca, falhas raras

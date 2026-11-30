@@ -36,9 +36,9 @@
       walk: walking ? { ph: Math.abs(x - x0) / 62, amp } : undefined, propsFn: a.hold ? G.holdFn(a.hold) : undefined, fade: a.fade ? { R: V(a.fade.R || 0, lt), L: V(a.fade.L || 0, lt), body: V(a.fade.body || 0, lt) } : undefined, squash: a.squash ? V(a.squash, lt) : 0, lag: undefined, bodyless: a.bodyless, light: a.light !== undefined ? a.light : (S._look && G.LOOKS[S._look] ? { ox: 1, oy: -0.7, rim: G.LOOKS[S._look].rim } : undefined) };
     if (a.vis !== undefined && V(a.vis, lt) <= 0) return '';
     const r = SIL ? G.FIG.draw(o) : CH.drawChar(o); let svg = r.svg;
-    if (SIL) { const lk = (S._look && G.LOOKS[S._look]) ? G.LOOKS[S._look].rim : '#ffb35c'; const rk = a.rim || G.FX.rimKey(lk); const ssc = (a.s || 1) * 0.94, fl = o.flip || 1, hx = x + fl * ssc * r.J.head[0], hy = y + ssc * r.J.head[1];
+    if (SIL) { const lk = (S._look && G.LOOKS[S._look]) ? G.LOOKS[S._look].rim : '#ffb35c'; const RD = { elias: 'amber', raul: 'cyan', arthur: 'cyan', jason: 'white', lucia: 'magenta', player: 'white' }, rk = a.rim || RD[a.c] || G.FX.rimKey(lk); const ssc = (a.s || 1) * 0.94, fl = o.flip || 1, hx = x + fl * ssc * r.J.head[0], hy = y + ssc * r.J.head[1];
       svg = G.FX.sil(svg, rk, fl * -4.2 * (a.s || 1), -2.6 * (a.s || 1), x, y);
-      if (!a.back) svg += G.FX.glints(hx, hy, ssc, fl, look, Math.min(0.9, expr.lid + (expr.arc > 0.5 ? 0.7 : 0)), expr.pup < 0.8 ? 1 : 0, a.eye || '#fff6d8', r.J.eyeEx * ssc) + G.FX.faceMarks(hx, hy, ssc, fl, expr, a.eye || '#fff6d8', r.J.eyeEx, o.turn || 0); }
+      if (!a.back) svg += G.FX.glints(hx, hy, ssc, fl, look, Math.min(0.9, expr.lid + (expr.arc > 0.5 ? 0.7 : 0)), expr.pup < 0.8 ? 1 : 0, a.eye || (a.c === 'raul' || a.c === 'arthur' ? '#c8f8ff' : '#fff6d8'), r.J.eyeEx * ssc) + G.FX.faceMarks(hx, hy, ssc, fl, expr, a.eye || (a.c === 'raul' || a.c === 'arthur' ? '#c8f8ff' : '#fff6d8'), r.J.eyeEx, o.turn || 0); }
     if (a.echo) svg = G.FX.echo(svg, a.echo[0] || 9, a.echo[1] || -3, a.echo[2] === undefined ? 0.45 : a.echo[2], a.echo[3] || 1);
     if (a.dissolve !== undefined) { const p = V(a.dissolve, lt), k = a.s || 1; svg = G.FX.dissolve(svg, p, [x - 95 * k, y - 300 * k, 190 * k, 330 * k], a.cell || 11, a.seed || 1); }
     if (a.op !== undefined) { const op = V(a.op, lt); svg = `<g opacity="${f(op)}">${svg}</g>`; }

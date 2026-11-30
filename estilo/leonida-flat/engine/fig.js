@@ -59,4 +59,6 @@
     return { svg: `<ellipse cx="${f(o.x)}" cy="${f(o.y + 2)}" rx="${f(40 * s)}" ry="${f(7 * s)}" fill="#000" opacity=".35"/>` + body, J };
   }
   G.FIG = { draw };
+  // desenha um personagem conforme o estilo ativo (silhueta ou cartoon)
+  G.chr = o => { if (!G.SILMODE) return G.CH.drawChar(o).svg; const r = draw(o), ss = (o.s || 1) * 0.94, fl = o.flip || 1; return G.FX.sil(r.svg, o.rim || 'amber', fl * -3.4 * (o.s || 1), -2.2 * (o.s || 1), o.x, o.y) + G.FX.glints(o.x + fl * ss * r.J.head[0], o.y + ss * r.J.head[1], ss, fl, o.look, 0.05, 0, '#fff6d8', r.J.eyeEx * ss); };
 })(window);

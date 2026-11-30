@@ -28,6 +28,26 @@ def riser(L): tt = np.arange(int(L * SR)) / SR; k = tt / L; return (rng.standard
 # drone (cama): duas senoides graves levemente desafinadas com tremolo, entra devagar
 drone = (np.sin(2 * np.pi * 55 * t) + 0.7 * np.sin(2 * np.pi * 55.6 * t) + 0.35 * np.sin(2 * np.pi * 110.5 * t)) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.11 * t)) * np.minimum(1, t / 3.0) * 0.16
 bed += drone.astype(np.float32)
+
+# ===== trilha original (sintetizada): pads por fase + plucks no mar; sempre baixa e com ducking =====
+def padnote(f, L, vol):
+    tt = np.arange(int(L * SR)) / SR; env_ = np.minimum(1, tt / 2.5) * np.minimum(1, (L - tt) / 2.5)
+    return (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 2.003 * tt) + 0.25 * np.sin(2 * np.pi * f * 3.01 * tt)) * env_ * vol * (0.8 + 0.2 * np.sin(2 * np.pi * 0.17 * tt))
+CH = {'m': [1, 1.189, 1.498], 'sus': [1, 1.335, 1.498], 'dim': [1, 1.189, 1.414]}
+PH = [(4.6, 46, 55.0, 'm', 0.05), (46, 130, 69.3, 'sus', 0.04), (130, 265, 58.3, 'm', 0.055), (265, 340, 65.4, 'm', 0.05), (340, 390, 49.0, 'dim', 0.06), (390, 560, 55.0, 'm', 0.06), (560, 690, 61.7, 'dim', 0.065), (690, 810, 49.0, 'm', 0.06), (810, 870, 55.0, 'sus', 0.055)]
+for a, b, root, ch, vol in PH:
+    if a >= DUR: continue
+    b = min(b, DUR)
+    for k in CH[ch]:
+        for oct_ in (1, 2):
+            add(bed, padnote(root * k * oct_, b - a, vol / oct_), a)
+pent = [220.0, 261.6, 293.7, 329.6, 392.0, 440.0, 523.3]
+for a, b in ((265, 395), (690, 735), (810, 859)):
+    tcur = a
+    while tcur < min(b, DUR):
+        f0 = pent[rng.integers(0, len(pent))]; tt = np.arange(int(2.2 * SR)) / SR
+        add(bed, (np.sin(2 * np.pi * f0 * tt) * np.exp(-tt / 0.7) * 0.05).astype(np.float32), tcur)
+        tcur += float(rng.uniform(1.6, 3.4))
 # batimento do teaser
 for a in (0.15, 0.42, 0.95, 1.22): add(mix, boom(52, 0.4, 0.09), a, 0.9)
 t0s = [s['t0'] for s in shots]
