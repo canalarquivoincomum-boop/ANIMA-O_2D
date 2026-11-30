@@ -29,7 +29,7 @@
   const L2 = K.S('sim');
   L2(171, r => ({ set: 'garage', so: { n: 140, strP: 1 }, cam: [[0, 430, 270, 1.1], [3.5, 430, 270, 1.3]], actors: [el(420, { y: 540, s: 0.95, p: 'writing', e: 'focus', look: [430, 200] })], deco: (t, lt) => ({ front: FX.motes(t, 20, 100, 60, 900, 480) }) }));
   const note = (i, lines) => K.doc(212 + (i % 2) * 0, 100, 600, 340, 'DIÁRIO DO ELIAS', lines, { rot: -1 });
-  const pages = (lines, k) => r => ({ set: 'plain', so: K.DK2, cam: [512, 288, 1.0, 1.05], draw: DR((t, lt, s) => G.SETS.plain(t, s.so).far + K.doc(212, 90, 600, 380, 'DIÁRIO DO ELIAS', lines.slice(0, Math.max(1, Math.min(lines.length, 1 + Math.floor(lt / 0.9)))), { rot: -1 })) });
+  const pages = (lines) => r => ({ set: 'plain', so: K.DK2, cam: [[0, 512, 288, 1.0], [3, 512, 288, 1.1]], draw: DR((t, lt, s) => { const n = Math.max(1, Math.min(lines.length, 1 + Math.floor(lt / 0.8))); return G.SETS.plain(t, s.so).far + `<g transform="translate(512,288) rotate(-1) translate(-512,-288)">` + W.R(180, 70, 664, 420, '#f1ead6', 4, 4) + W.T(512, 130, 'DIÁRIO DO ELIAS', 30, '#1d2747') + lines.slice(0, n).map((l, i) => `<text x="230" y="${210 + i * 70}" font-family="Poppins" font-weight="800" font-size="38" fill="#1d2747" opacity="${Math.min(1, Math.max(0, (lt - i * 0.8) / 0.3)).toFixed(2)}">${l}</text>`).join('') + '</g>'; }) });
   L2(172, pages(['Meu nome: ELIAS'])); L2(173, pages(['Meu nome: ELIAS', 'Profissão: mecânico']));
   L2(174, pages(['Meu nome: ELIAS', 'Profissão: mecânico', 'O que descobri: ...']));
   L2(175, r => ({ set: 'garage', so: { n: 140, strP: 1 }, cam: [[0, 420, 260, 1.4], [3, 420, 260, 1.7]], actors: [el(400, { y: 540, s: 1.0, p: 'writing', e: 'tired', look: [430, 200] })] }));

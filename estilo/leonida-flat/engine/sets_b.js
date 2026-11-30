@@ -68,7 +68,7 @@
     mid += P('M590,214 L880,214 L860,190 L610,190Z', '#d98a6c', 3);
     mid += W.palm(60, 420, 170, Math.sin(t * 1.3), 10) + W.palm(130, 426, 130, Math.sin(t * 1.1 + 1), -8) + W.palm(920, 420, 150, Math.sin(t * 1.2 + 2), 8);
     let near = R(-500, 400, 2100, 70, '#a8d8a0', 0, 0) + R(-500, 440, 2100, 160, '#cfcfd8', 0, 0) + `<path d="M-500,440 L1600,440" stroke="${N}" stroke-width="2.6"/><path d="M-500,400 L1600,400" stroke="${N}" stroke-width="3"/>` + R(-500, 530, 2100, 70, '#7d8499', 0, 0) + `<path d="M-500,530 L1600,530" stroke="${N}" stroke-width="2.6"/>`;
-    near += so.sale ? `<g transform="translate(520,470)">` + R(-5, -88, 10, 90, '#8a6a48', 1, 2.4) + R(-60, -140, 120, 58, '#fff', 4, 3) + T(0, -112, 'À VENDA', 20, '#d13b3b') + T(0, -90, 'Ligar: Elias', 11, N) + '</g>' : '';
+    near += so.sale ? `<g transform="translate(800,470)">` + R(-5, -88, 10, 90, '#8a6a48', 1, 2.4) + R(-60, -140, 120, 58, '#fff', 4, 3) + T(0, -112, 'À VENDA', 20, '#d13b3b') + T(0, -90, 'Ligar: Elias', 11, N) + '</g>' : '';
     near += `<g transform="translate(250,468)">` + R(-4, -50, 8, 50, '#8a6a48', 1, 2.2) + R(-16, -70, 32, 22, '#3a7bd5', 4, 2.6) + '</g>' + W.bush(120, 440, 1) + W.bush(760, 440, 1.1);
     return { far, mid, near, fore: '', floor: 500, sc: 1 };
   };
