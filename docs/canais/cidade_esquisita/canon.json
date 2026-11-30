@@ -1,0 +1,22 @@
+{
+  "canal": "Cidade Esquisita",
+  "versao": 1,
+  "premissa": "Cidade com uma regra surreal por episódio, contada em 1ª pessoa por uma criança que mora nela. Molde dos 14 modelos: regra (gancho) → exemplos visuais → ferida pessoal → problema → 3 tentativas → virada que reinterpreta → ação pequena → frase final curta.",
+  "regras_lint": {
+    "max_palavras": 330,
+    "palavras_por_segundo": 2.95,
+    "frases_proibidas": ["inscreva-se", "se inscreva", "deixe seu like", "deixe o seu like", "ative o sininho", "compartilhe este vídeo", "a moral", "aprendi que", "a lição", "senti tristeza"],
+    "gancho_regex_nas_3_primeiras_linhas": "\\bNesta cidade\\b|\\bNa minha cidade\\b",
+    "assinatura": {
+      "regra_do_mundo": "\\bNesta cidade\\b|\\bNa minha cidade\\b",
+      "narrador_1a_pessoa": "\\bEu sou o\\b|\\bEu sou a\\b|\\bmeu nome é\\b",
+      "gatilho": "\\bAté que\\b",
+      "acao_do_protagonista": "\\b(segurei|abri|empurrei|levei|bati|toquei|entrei|escrevi|chamei|liguei|carreguei|fechei|falei)\\b"
+    },
+    "contradicoes_apos": {}
+  },
+  "mundo": {"nome": "Cidade Esquisita", "locais_fixos": ["praça com ponte", "padaria da dona Marta", "rua das Hortênsias", "estrada/posto"], "cameos": ["dona Marta (padeira)", "o cachorro da praça"]},
+  "episodios": [
+    {"n": 1, "titulo": "A Sombra do Meu Pai", "narrador": "Teo, 9 anos", "regra": "quando você sente saudade de alguém, a sua sombra vai visitar essa pessoa", "medidor": "a sombra (some à noite, volta com cheiro/poeira, cobertor puxado)", "plantio": ["cheiro de óleo e poeira na sombra", "cobertor puxado até o pescoço"], "virada": "a sombra que cheirava a estrada era a do pai, que vinha toda noite", "final": "Duas sombras tomaram café na cozinha."}
+  ]
+}
