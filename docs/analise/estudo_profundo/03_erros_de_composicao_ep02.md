@@ -50,3 +50,14 @@
 
 Checagem desta rodada: 16 planos da sala (L04, L12–L15) renderizados em tamanho cheio e revistos; lint 1 aviso (figurantes de fundo L03a).
 **Ainda não feito:** auditoria de atuação nos demais planos (reação do ouvinte em todas as falas), mais movimento/gestos entre falas, mais variações de câmera, iluminação por cena fora da sala.
+
+---
+# Rodada 5
+| Erro apontado | Correção | Verificação |
+|---|---|---|
+| Crianças de costas "sentadas em nada" | `CE.f_chairBackView`: encosto com ripas, pernas traseiras e sombra desenhados à frente do aluno; carteira atrás | quadros L04c/L12a: cadeiras laranja visíveis |
+| Sem iluminação | `CE.grade` reforçada (chave quente à direita-cima 0,34, vinheta 0,42, gradiente lateral, feixes de luz, poeira em suspensão); luz de contorno por cena (`CE.LIGHT`) | visível nos quadros; **ainda moderada** |
+| Relógio | aro dourado, sombra e reflexo; frontal na parede frontal (salaB) e na parede do fundo (salaR) — **não consegui identificar qual relógio estava com perspectiva errada; ver quadro** | pendente do usuário |
+| Pouco movimento | camada de vida contínua em todo personagem (cabeça/tronco em fases diferentes; mão que escreve nos sentados) | só visível em vídeo; **não medido** |
+| Rostos repetidos de figurantes | 5 novos figurantes (boné, óculos, faixa, cabelo variado); figurantes em vagas fixas, no máximo 3–4 por plano, com distância mínima | quadros |
+**Falta:** design dos personagens (rig chibi), variação de câmera e interpretação nos demais planos (auditoria de atuação), iluminação fora da sala.

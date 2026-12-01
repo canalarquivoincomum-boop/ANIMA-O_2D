@@ -41,8 +41,8 @@
     return s; };
   // ---------- figurantes de fundo (pequenos, longe, ocupando o cenário) ----------
   CE.extras = (scn, t, n = 5, seed = 1, mains = []) => { const out = []; const slots = scn === 'patio' ? [[40, 600], [150, 575], [260, 610], [370, 580], [490, 605], [100, 640], [430, 650]] : [[40, 540], [140, 522], [240, 548], [340, 526], [440, 552], [530, 528]];
-    const names = ['x1', 'x2', 'x3', 'x4', 'bia', 'leo', 'dudu']; const close = mains.filter(m => !m.group && m.y < 800).map(m => m.x);
-    slots.forEach(([sx, sy], i) => { if (out.length >= n) return; if (close.some(mx => Math.abs(mx - sx) < 110)) return; const r1 = rnd(seed + i * 3.1), r2 = rnd(seed + i * 5.7), r3 = rnd(seed + i * 7.3), moving = r3 > 0.5, c = names[Math.floor(r1 * names.length)];
+    const names = ['x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7', 'x8', 'x9', 'bia', 'leo']; const close = mains.filter(m => !m.group && m.y < 800).map(m => m.x);
+    slots.forEach(([sx, sy], i) => { if (out.length >= n) return; if (close.some(mx => Math.abs(mx - sx) < 150) || out.some(o2 => Math.abs(o2.x - sx) < 125)) return; const r1 = rnd(seed + i * 3.1), r2 = rnd(seed + i * 5.7), r3 = rnd(seed + i * 7.3), moving = r3 > 0.5, c = names[Math.floor(r1 * names.length)];
       const x = moving ? sx + Math.sin(t * 0.5 + r1 * 6) * 32 : sx; out.push({ c, x, y: sy, flip: moving && Math.cos(t * 0.5 + r1 * 6) < 0 ? -1 : 1, walk: moving ? { ph: (t * 0.7 + r1) % 1, amp: 0.8 } : undefined, expr: r2 > 0.5 ? 'smile' : 'neutral', group: 1 }); }); return out; };
   // ---------- sombra projetada (luz vem da direita-cima): elipse alongada + sombra de contato ----------
   CE.cast = (x, y, u, dirx = -1) => `<ellipse cx="${f(x + dirx * 26 * u)}" cy="${f(y + 3)}" rx="${f(78 * u)}" ry="${f(11 * u)}" fill="#1a1226" opacity=".2" transform="rotate(${f(dirx * -3)} ${f(x)} ${f(y)})"/><ellipse cx="${f(x)}" cy="${f(y + 4)}" rx="${f(46 * u)}" ry="${f(8 * u)}" fill="#1a1226" opacity=".3"/>`;
@@ -50,5 +50,10 @@
   // ---------- acabamento do design: tênis com sola e cadarço, meias, brilho no cabelo ----------
   const hs = CH.__shoeHook; // marcador
   G.CH.legExtra = (c, foot) => `<path d="M${f(foot[0] - 14)},${f(foot[1] - 3)} q20,5 40,0" stroke="${shade(c.shoe, -0.45)}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M${f(foot[0] - 2)},${f(foot[1] - 14)} l6,-3 M${f(foot[0] + 4)},${f(foot[1] - 12)} l6,-3 M${f(foot[0] + 10)},${f(foot[1] - 10)} l6,-3" stroke="${shade(c.shoe, c.shoe === '#f3f0f0' || c.shoe === '#e8e8ee' ? -0.4 : 0.5)}" stroke-width="2.2" stroke-linecap="round"/>`;
+  const capH = (col) => (c) => `<path d="M${f(-c.W * 1.0)},${f(-c.H * 0.62)} C${f(-c.W)},${f(-c.H * 1.15)} ${f(c.W)},${f(-c.H * 1.15)} ${f(c.W)},${f(-c.H * 0.62)} Z" fill="${col}" ${O(NAVY, 3.2)}/><path d="M${f(-c.W * 0.1)},${f(-c.H * 0.68)} Q${f(c.W * 0.9)},${f(-c.H * 0.5)} ${f(c.W * 1.35)},${f(-c.H * 0.7)} Q${f(c.W * 1.0)},${f(-c.H * 0.82)} ${f(c.W * 0.1)},${f(-c.H * 0.86)}Z" fill="${shade(col, -0.2)}" ${O(NAVY, 3)}/>`;
+  const band = (col) => (c) => `<path d="M${f(-c.W * 0.95)},${f(-c.H * 0.7)} Q0,${f(-c.H * 1.0)} ${f(c.W * 0.95)},${f(-c.H * 0.7)}" stroke="${col}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  const base = (o) => Object.assign({ v2: 1, handFn: CAST.manu.handFn, torsoFn: CAST.x1.torsoFn, cloth: '#f7f3ea', cloth2: '#d8d0c0', W: 58, H: 54, limb: [34, 32, 19], torso: 'uniform', collar: '#2a4a8a', shoe: '#e8e8ee', sock: '#fff', brow: '#2a1b1d', nose: 1.0 }, o);
+  Object.assign(CAST, { x5: base({ skin: '#c58a64', hair: '#241a1c', style: 'short', pants: '#3a4a7a', hatFn: capH('#c9473b'), glasses: 1 }), x6: base({ skin: '#e6b895', hair: '#d9a63a', style: 'curly', skirt: '#2c3f7a', hatFn: band('#7fc8ff'), lash: 1, lashes: 1, freckleN: 1 }), x7: base({ skin: '#8a5a3d', hair: '#1c1618', style: 'curly', pants: '#3a4a7a', glasses: 1 }), x8: base({ skin: '#f0c7a5', hair: '#2a1b1d', style: 'bun', skirt: '#2c3f7a', lash: 1, lashes: 1, hatFn: band('#ffd36a') }), x9: base({ skin: '#b9774f', hair: '#6a3a18', style: 'short', pants: '#3a4a7a', hatFn: capH('#5a8ad0') }) });
+  CE.HT.x5 = 1.03; CE.HT.x6 = 0.96; CE.HT.x7 = 1.06; CE.HT.x8 = 0.94; CE.HT.x9 = 1.0;
   G.CE = CE;
 })(window);

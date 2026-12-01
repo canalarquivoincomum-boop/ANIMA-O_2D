@@ -12,7 +12,7 @@
   // plano = cenário + itens (ordenados por y) + câmera + efeitos {back, front} + HUD (tela)
   const S = (scn, items, cam, fx, o = {}) => (t, lt) => { const d = G.__D, t0 = t - lt; CE.REG = []; CE.SCNNOW = scn; const cmv = typeof cam === 'function' ? cam(t, lt, d) : cam;
     let arr = (typeof items === 'function' ? items(t, lt, d) : items).filter(Boolean);
-    if ((scn === 'corredor' || scn === 'patio') && cmv.z0 <= 1.3 && !o.noExtras) arr = arr.concat(CE.extras(scn, t, scn === 'patio' ? 5 : 4, G.__ID ? G.__ID.charCodeAt(1) * 7 + G.__ID.charCodeAt(2) : 3, arr));
+    if ((scn === 'corredor' || scn === 'patio') && cmv.z0 <= 1.3 && !o.noExtras) arr = arr.concat(CE.extras(scn, t, scn === 'patio' ? 4 : 3, G.__ID ? G.__ID.charCodeAt(1) * 7 + G.__ID.charCodeAt(2) : 3, arr));
     arr = arr.sort((a, b) => a.y - b.y);
     const bg = CE.SCN[scn](t, o.bgo ? o.bgo(t, lt) : {}); let fg = arr.map(i => i.prop ? i.prop : CE.item(i, t)).join('');
     const cm = typeof cam === 'function' ? cam(t, lt, d) : cam; const x = fx ? fx(t, lt, d, t0) : {};
