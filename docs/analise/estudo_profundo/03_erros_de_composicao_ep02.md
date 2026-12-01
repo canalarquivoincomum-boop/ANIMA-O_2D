@@ -39,3 +39,14 @@
 | Design | — | tênis com sola/cadarço, bochecha inflada/rosto corado com gradiente | **quase imperceptível**; o rig chibi continua o mesmo |
 
 **Honesto:** continuo sem 100%. Em folha de contato final: figurantes de corredor ainda posam de frente e parados; cabelos/rostos de figurantes se repetem; mãos em "pegada" fixa; iluminação fora da sala é plana; emoção e movimento (críticas anteriores) não foram refeitos.
+
+---
+# Rodada 4 — erros de DIREÇÃO (não de desenho)
+| Erro | Por que era errado | Regra nova |
+|---|---|---|
+| Balão "A Manu gosta do Théo!" sobre a própria Manu, ela sorrindo | a frase é da turma contra a Manu; o balão e a boca pertencem a **quem fala** (Dudu); a Manu **reage** (susto → vergonha) | **Regra de fala/reação:** plano 1 = quem fala (boca/balão nele); plano 2 = reação do alvo (emoção coerente com o conteúdo); plano 3 = os dois. Nunca sorrir quando a fala a humilha |
+| Quadro-negro na parede lateral | numa sala o quadro fica na parede da FRENTE | **dois ângulos**: `salaB` (câmera no fundo: quadro na frente, professora de frente, alunos de costas) e `salaR` (reverso: alunos de frente, parede do fundo). Nunca misturar no mesmo plano |
+| Iluminação | pouca | graduação por cena (`CE.grade`): chave quente à direita-cima, vinheta; poças de luz das janelas; sombras projetadas |
+
+Checagem desta rodada: 16 planos da sala (L04, L12–L15) renderizados em tamanho cheio e revistos; lint 1 aviso (figurantes de fundo L03a).
+**Ainda não feito:** auditoria de atuação nos demais planos (reação do ouvinte em todas as falas), mais movimento/gestos entre falas, mais variações de câmera, iluminação por cena fora da sala.

@@ -104,6 +104,7 @@
     if (it.seat === 'desk') { pre = CE.f_chairBack(it.x, it.y, u0, it.chair); post = CE.f_desk(it.x, it.y, u0, { nb: it.nb }); pose = 'sit2'; pz = Object.assign({ hL: [-34, -70], hR: [34, -70] }, pz); }
     else if (it.seat === 'chair') { pre = CE.f_chairBack(it.x, it.y, u0, it.chair); pose = 'sit2'; }
     else if (it.seat === 'bench') { pose = 'sitBench'; }
+    else if (it.seat === 'deskB') { pre = CE.f_desk(it.x, it.y, u0, { nb: it.nb }); pose = 'sit2'; pz = Object.assign({ hL: [-30, -50], hR: [30, -50] }, pz); }
     else if (it.seat === 'toilet0') { pose = 'sit2'; }
     else if (it.seat === 'toilet') { pre = CE.f_toilet(it.x, it.y, u0 * 1.1); pose = 'sit2'; pz = Object.assign({ hL: [-30, -60], hR: [30, -60] }, pz); }
     else if (it.seat === 'office') { pre = CE.f_officeChair(it.x, it.y, u0); post = CE.f_officeDesk(it.x, it.y + it.dy, u0); pose = 'sit2'; pz = Object.assign({ hL: [-40, -80], hR: [40, -80] }, pz); }
@@ -114,7 +115,7 @@
       cc.torsoFn = (c) => origTorso(c) + pack + (it.tx || ''); pz = Object.assign({ hL: [-46, -90], hR: [46, -90], gL: 'fist', gR: 'fist' }, pz); }
     else if (it.tx) { cc.torsoFn = (c) => origTorso(c) + it.tx; }
     CE.REG.push({ c: it.c, x: it.x, y: it.y, u, seat: it.seat, group: it.group, walking: !!it.walk });
-    const body = CE.P(it.c, it.x + jit, it.y - (it.seat === 'desk' || it.seat === 'chair' ? 4 * u : 0), u, t, { pose, expr: it.expr, say: it.say, talk: it.talk, flip: it.flip, walk: it.walk, pz, look: it.look, turn: it.turn, idle: it.idle, back: it.back, light: it.light || (it.x < 288 ? { ox: 0.7, oy: -0.7, rim: '#ffe3b0' } : { ox: -0.7, oy: -0.7, rim: '#ffe3b0' }) }); cc.torsoFn = origTorso;
+    CE.BACKNOW = !!it.back; const body = CE.P(it.c, it.x + jit, it.y - (it.seat === 'desk' || it.seat === 'chair' ? 4 * u : 0), u, t, { pose, expr: it.expr, say: it.say, talk: it.talk, flip: it.flip, walk: it.walk, pz, look: it.look, turn: it.turn, idle: it.idle, back: it.back, light: it.light || (it.x < 288 ? { ox: 0.7, oy: -0.7, rim: '#ffe3b0' } : { ox: -0.7, oy: -0.7, rim: '#ffe3b0' }) }); cc.torsoFn = origTorso; CE.BACKNOW = false;
     return sh + pre + body + post; };
   CE.f_bpFront = (x, y, u, col, k, t, o = {}) => { const bump = k > 0 ? `<ellipse cx="${f(Math.sin(t * 9) * 20 * k)}" cy="${f(Math.cos(t * 7) * 14 * k)}" rx="${f(14 + 8 * k)}" ry="${f(12 + 6 * k)}" fill="${shade(col, 0.2)}" ${O(NAVY, 2.6)}/>` : ''; const sh = k > 0 ? Math.sin(t * 34) * 2.2 * k : 0;
     return `<g transform="translate(${f(x + sh)},${f(y - (o.h || 108) * u)}) scale(${f(u * (o.sc || 1))})"><path d="M-50,-58 Q-64,-6 -54,52 Q0,66 54,52 Q64,-6 50,-58 Q0,-74 -50,-58Z" fill="${col}" ${O(NAVY, 3.8)}/><path d="M-36,-4 L36,-4 L34,30 L-34,30Z" fill="${shade(col, -0.14)}" ${O(NAVY, 2.8)}/><path d="M-26,-4 H26" stroke="#d9dde8" stroke-width="3"/><path d="M-26,-62 Q0,-82 26,-62" stroke="${NAVY}" stroke-width="5" fill="none"/>${bump}</g>`; };
