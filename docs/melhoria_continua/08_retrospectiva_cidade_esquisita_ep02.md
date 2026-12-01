@@ -33,3 +33,36 @@
 - Bochecha inflada (`mc/mo` + `cheek` no rig) e giro de cabeça com `turn` animado.
 - Reduzir flutter contínuo para ≥ 13 dB sobre o fundo.
 - Mais ângulos (costas/3/4) e uma segunda voz para a Dona Cláudia.
+
+---
+# v3 (após a crítica: "tremida, perspectiva errada, cenários fracos, bugs, gancho fraco")
+**Entrega:** `producao/cidade_esquisita/ep02/cidade_esquisita_ep02_borboletas_v3_1080x1920.mp4` (a v1 foi removida do repositório; está no histórico git).
+
+## Causa raiz do "tremido / baixo fps" (medida, não suposta)
+`f()` em `lib.js` arredondava para 0,01; o `scale()` do zoom lento da câmera crescia ~0,0017 por quadro, então só mudava a cada ~6 quadros: **degraus de 1%** (10–20 px nas bordas) — o olho lê isso como baixo fps. Isso afetava TODOS os vídeos feitos até aqui (ep.1 e Luffy também). Correção: 4 casas decimais. Medida: razão (p95 ÷ mediana) da diferença entre quadros em planos ≥ 1,2 s caiu de **2,15 → 1,27** (47 planos); nenhum quadro duplicado.
+
+## O que mudou
+| Crítica | Ação | Evidência |
+|---|---|---|
+| Perspectiva / crianças maiores e menores | `CE.sAt(cena, y, personagem)`: escala = f(altura no chão) com horizonte por cenário + altura individual por personagem; planos em pé usam `PL()`; sentados usam `SEATL()` | folhas de contato: grupos de fundo menores que os da frente |
+| Porta do banheiro com bug | `CE.boxe`: folha com vão embaixo, trinco verde/vermelho, sapatos no vão; fileira de 3 boxes em escala 0,62 | planos "L19" |
+| Cenários pouco detalhados | corredor com armários etiquetados, porta dupla "7º B", bebedouro, lixeira, piso em perspectiva; sala com estante, globo, mapa, janelas com cortinas, relógio; pátio com bandeira, quadra, árvores, nuvens; banheiro com pias | `kit_ce6.js` |
+| Escritas sobrepondo / flutuando | contadores (HUD) deslocados para o canto superior direito, fora dos rostos; plaquinha de "licença!" e "5 min" ancoradas; sem pop sobre rosto | folhas de contato |
+| Sala mostrada de longe onde era gatilho | L12–L16: planos próximos de Manu/Théo sentados lado a lado com coração, "2 min" e explosão rosa; turma só ao fundo e depois em plano de risada | planos L12–L15 |
+| Gancho fraco | primeiros 4 s: close do Leo → bando de borboletas azuis explode em anel + "x15/x79" subindo (efeito mágico da regra) | 0–7 s |
+| Personagens mais marcantes (sem exagero) | Manu: dois coques com presilhas rosa + estrelinha + sardas + mochila com chaveiro; Théo: topete, óculos, jaqueta com remendo-estrela e mochila que se mexe; Dudu: cabelo espetado laranja + band-aid; Profa: lápis no coque; diretor: cabeça maior, pernas curtas | elenco |
+| Rosto vermelho / roxo / bochecha inflada | `expr.tint` (vermelho nas bochechas, roxo na boca) e `expr.puff` (bochechas infladas) no plano de "prender a respiração" | planos L18 e L24 |
+| Flash branco (QA) | removido o flash de tela cheia; impacto = anel + explosão | `qa_video.py`: 0 falhas |
+
+## Medido
+- `qa_video.py`: 0 falhas; −14,5 LUFS; pico −1,5 dBFS; mediana de plano 1,20 s; 93 planos no roteiro.
+- Voz − fundo: **8,5 dB** (pior que os modelos, 9,5–21): continua alto.
+- Movimento interno 0,153 (v1: 0,193; modelos ~0,2): **caiu** porque as bochechas/expressões ficaram por interpolação lenta.
+
+## Ainda fraco (honesto)
+1. Voz sobre o fundo 8,5 dB — mixagem precisa de nova rodada (reduzir borboletas e trilha).
+2. Movimento interno abaixo dos modelos; poucos passos e virada de cabeça; muitos closes frontais.
+3. A cena "L19" no banheiro ainda tem a Manu sentada num vaso desenhado simples.
+4. As vozes do elenco falam por uma só narradora; rostos ainda parecidos entre figurantes.
+5. Não assisti ao vídeo em tempo real nem ouvi o áudio; revisei folhas de contato (2 folhas, 94 quadros) e tiras de movimento.
+6. Não há ferramenta automática de perspectiva; a conferência foi visual.

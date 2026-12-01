@@ -16,7 +16,7 @@
   const walk = (t, sp = 0.95) => ({ ph: (t * sp) % 1, amp: 1 });
   const LAUGH = { arc: 1, mc: 1.2, mw: 24, mo: 0.85, blush: 0.9 }, SH_ = { pup: 0.62, browY: -11, browA: 3, mo: 0.75, mround: 0.85, mw: 7, mc: 0, lid: 0 }, HEART = { arc: 0, lid: 0.15, mc: 1, mw: 16, blush: 0.9, browY: -6, browA: 6 };
   const HUD = (txt, lt, t0, o = {}) => CE.pop(o.x || 458, o.y || 262, txt, lt, t0, Object.assign({ fs: 30 }, o));
-  const flash = (lt, t0, d = 0.14) => lt > t0 && lt < t0 + d ? `<rect x="-200" y="-200" width="1000" height="1500" fill="#fff" opacity="${f(0.85 * (1 - (lt - t0) / d))}"/>` : '';
+  const flash = (lt, t0, d = 0.14) => '';   // sem flash branco de tela cheia (regra de QA); o impacto vem do anel + explosão
   const ring = (x, y, lt, t0, R_ = 520) => { const u = clamp((lt - t0) / 0.5); return u > 0 && u < 1 ? `<circle cx="${x}" cy="${y}" r="${f(30 + R_ * E.out(u))}" fill="none" stroke="#fff" stroke-width="${f(12 * (1 - u))}" opacity="${f(1 - u)}"/>` : ''; };
   const addLine = (id, fns, ws) => { const [a] = PH[id], b = PH[id][1]; ws = ws || fns.map(() => 1); const tot = ws.reduce((p, q) => p + q, 0); let acc = 0; fns.forEach((fn, i) => { const t0 = a + (b + 0.25 - a) * acc / tot; SH.push({ id: id + String.fromCharCode(97 + i), t0, t1: t0 + 1, kind: 'screen', draw: fn }); acc += ws[i]; }); };
   const BF = (emits, t) => emits.every(e => e.t0 >= 0) ? CE.bfs(emits, t) : '<!--B-->' + CE.bfs(emits, t) + '<!--/B-->';
