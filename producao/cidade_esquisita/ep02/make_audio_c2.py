@@ -51,6 +51,10 @@ for i in ['L01b', 'L07a', 'L12c', 'L25d']: m.s(T(i, 0.35), bell(96, 0.8, 0.05), 
 # borboletas: batidas de asa conforme a densidade da cena
 for i, g, o in [('L01c', 0.05, 0), ('L01d', 0.06, 0), ('L02a', 0.04, 0), ('L02b', 0.08, 0), ('L03a', 0.04, 0), ('L03b', 0.05, 0), ('L04c', 0.05, 0), ('L04d', 0.08, 0), ('L05b', 0.08, 0), ('L06c', 0.07, 0), ('L08b', 0.04, 0), ('L08c', 0.04, 0), ('L08d', 0.05, 0), ('L13a', 0.07, 0), ('L13b', 0.1, 0), ('L17c', 0.06, 0), ('L18d', 0.1, 0), ('L22b', 0.06, 0), ('L22c', 0.05, 0), ('L22d', 0.06, 0), ('L29a', 0.08, 0), ('L29b', 0.08, 0), ('L29c', 0.08, 0), ('L29d', 0.09, 0), ('L30a', 0.07, 0), ('L30b', 0.07, 0), ('L31a', 0.07, 0), ('L31b', 0.07, 0)]:
     if i in S: m.s(T(i, o), flutter(min(2.6, S[i][1] - S[i][0] + 0.2), 1.0), g)
+# gancho: batimento + explosão azul; sala vira floresta
+for k in range(3): m.s(T('L01a', 0.1 + k * 0.4), heart(), 0.12)
+m.s(T('L01c', -0.12), riser(0.2, 160, 2400, 0.7), 0.07); m.s(T('L01c', 0.0), impact(0.8), 0.14); m.s(T('L01c', 0.04), flutter(2.0, 1.0), 0.2); m.s(T('L01c', 0.02), glint(), 0.04)
+m.s(T('L13b', -0.05), impact(0.6), 0.10); m.s(T('L13b', 0.02), flutter(2.2, 1.0), 0.18)
 # Dois minutos: relógio acelerado
 m.s(T('L13a', 0.0), tickfast(1.1), 0.05)
 # grito, riso e murmúrios
