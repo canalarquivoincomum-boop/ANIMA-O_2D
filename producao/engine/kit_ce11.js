@@ -9,13 +9,13 @@
     if (e.mc < -0.4) return 'worry'; if (e.mc > 0.5 && e.browA > 8) return 'shy'; if (e.mc > 0.8) return 'smile'; if (e.browA > 6 && e.browY < -3) return 'curious'; return 'neutral'; };
   const G_ = {
     shock: [{ hL: [-50, -150], hR: [50, -150], gL: 'open', gR: 'open', fgL: 1, fgR: 1, lean: -6, headTilt: -4 }, { hR: [18, -146], hL: [-34, -104], gR: 'mitt', fgR: 1, lean: -5 }, { hL: [-26, -168], hR: [26, -168], gL: 'fist', gR: 'fist', fgL: 1, fgR: 1, lean: -6 }],
-    heart: [{ hL: [-12, -116], hR: [12, -120], gL: 'fist', gR: 'fist', lean: 2, headTilt: 5 }, { hR: [38, -150], hL: [-26, -96], gR: 'mitt', fgR: 1, headTilt: -6, lean: 2 }, { hL: [-16, -112], hR: [34, -100], gL: 'mitt', headTilt: 4 }],
+    heart: [{ hL: [-12, -116], hR: [12, -120], gL: 'fist', gR: 'fist', lean: 2, headTilt: 5 }, { hR: [52, -142], hL: [-26, -96], gR: 'mitt', fgR: 1, headTilt: -6, lean: 2 }, { hL: [-16, -112], hR: [34, -100], gL: 'mitt', headTilt: 4 }],
     shy: [{ hR: [44, -180], hL: [-16, -98], gR: 'mitt', fgR: 1, headTilt: 5, lean: 2 }, { hL: [-6, -84], hR: [8, -86], gL: 'mitt', gR: 'mitt', headDown: 4, lean: 3 }],
     worry: [{ hL: [22, -104], hR: [-18, -108], gL: 'fist', gR: 'fist', lean: 3, headDown: 3 }, { hL: [-8, -112], hR: [10, -114], gL: 'fist', gR: 'fist', lean: 2, headDown: 2 }],
     laugh: [{ hR: [14, -100], hL: [-48, -124], gL: 'open', lean: -4, headTilt: -5 }, { hL: [-50, -112], hR: [50, -112], gL: 'open', gR: 'open', lean: -3 }],
-    smile: [{ hL: [-46, -96], hR: [46, -96], lean: 0 }, { hL: [22, -112], hR: [-22, -116], gL: 'fist', gR: 'fist', lean: 1 }, { hL: [-38, -126], hR: [38, -126], gL: 'fist', gR: 'fist', headTilt: 3 }, { hL: [-30, -70], hR: [30, -70], lean: 2, headTilt: -3 }],
+    smile: [{ hL: [-16, -86], hR: [16, -88], lean: 0 }, { hL: [22, -112], hR: [-22, -116], gL: 'fist', gR: 'fist', lean: 1 }, { hL: [-26, -118], hR: [26, -118], gL: 'fist', gR: 'fist', headTilt: 3 }, { hL: [-30, -70], hR: [30, -70], lean: 2, headTilt: -3 }],
     curious: [{ hR: [18, -158], hL: [-26, -100], gR: 'pinch', fgR: 1, headTilt: -6 }, { hL: [20, -110], hR: [-20, -114], gL: 'fist', gR: 'fist', headTilt: 5 }],
-    neutral: [{ hL: [-44, -96], hR: [44, -96] }, { hL: [-36, -128], hR: [36, -128], gL: 'fist', gR: 'fist' }, { hL: [-20, -80], hR: [20, -82], lean: 1 }, { hL: [20, -112], hR: [-22, -116], gL: 'fist', gR: 'fist', lean: -1 }]
+    neutral: [{ hL: [-16, -86], hR: [16, -88] }, { hL: [-24, -120], hR: [24, -120], gL: 'fist', gR: 'fist' }, { hL: [-20, -80], hR: [20, -82], lean: 1 }, { hL: [20, -112], hR: [-22, -116], gL: 'fist', gR: 'fist', lean: -1 }]
   };
   const orig = CE.item;
   CE.item = (it, t) => {
