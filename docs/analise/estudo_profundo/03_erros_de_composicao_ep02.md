@@ -12,3 +12,18 @@
 | Poucos gestos | pose parada + balanço do rig | gestos de fala, de reação e de assentar; pés balançando sentado |
 
 **Lição de método:** eu medi ritmo, zoom e loudness (fácil) e olhei folhas de contato **pequenas**; os erros de proporção/colisão só aparecem em plano cheio. Agora: lint automático + conferência de quadros em tamanho cheio dos planos críticos.
+
+---
+# Rodada 2 (quadros do v4 enviados pelo usuário) — bugs de física/construção e como foram tratados
+| Bug visto | Causa raiz | Correção |
+|---|---|---|
+| Menina "dentro do banco"; banco desenhado 2× por personagem | `CE.item(seat:'bench')` desenhava o banco inteiro para cada criança | banco é **prop único** (`CE.benchP`) desenhado antes dos dois |
+| "Jaqueta do menino" = retângulo; mochila nunca abraçada | mochila era prop solto na frente do corpo, sem relação com braços | `hug`: mochila entra no **tronco** (antes dos braços), mãos em punho sobre ela; bump que se mexe e tremor do corpo (`jit`) |
+| Zíper era retângulo | prop isolado | zíper **no peito do Théo** (`tx`), abre em cunha com o puxador descendo |
+| Vermelho/roxo "bugado" | retângulo semitransparente cobrindo óculos | gradiente radial recortado na cabeça, concentrado nas bochechas/boca |
+| Banheiro "mal feito, sem perspectiva" | parede plana + 3 retângulos | sala com paredes laterais em perspectiva (azulejos, pias e espelho à esquerda, janela fosca à direita), piso com linhas convergentes, 3 baias com divisórias e vaso encostado, porta como prop (xray para ver quem está dentro) |
+| "Auréola" sobre a cabeça | marcações de quadra no piso viravam elipse sobre a cabeça em close | removidas |
+| Cartões flutuando, borboletas cobrindo rostos | efeitos na camada da frente | cartões removidos; enxames na camada de trás |
+| Personagem cortado na borda | sem checagem | `CE.lint` agora detecta corte lateral (exceto figurantes e quem caminha) |
+
+**Estado honesto:** estes foram corrigidos e conferidos em quadro cheio (banheiro, banco, mochila, zíper, sala). **Não tenho garantia de 100%**: a folha final ainda mostrava borboleta sobre o rosto do diretor (corrigido depois), e várias críticas de fundo (emoção sintética, movimento travado, câmera travada, rig chibi) NÃO foram resolvidas.

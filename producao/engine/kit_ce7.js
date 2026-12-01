@@ -55,7 +55,7 @@
     s += R(236, 208, 104, 232, '#2f7f6f', 6, NAVY, 4.4) + R(246, 220, 38, 100, '#bfe6f2', 3, NAVY, 3) + R(292, 220, 38, 100, '#bfe6f2', 3, NAVY, 3) + R(246, 332, 38, 100, '#27695c', 3, NAVY, 2.6) + R(292, 332, 38, 100, '#27695c', 3, NAVY, 2.6) + `<path d="M288,208 V440" stroke="${NAVY}" stroke-width="3"/>` + R(226, 440, 124, 10, '#cdbf9b', 2, NAVY, 3);
     s += `<path d="M-10,452 Q140,430 290,448 T586,440 L586,500 L-10,500Z" fill="#8fd0a0" ${O(NAVY, 3)}/>` + `<g transform="translate(150,452)"><rect x="-3" y="-120" width="6" height="124" fill="#9aa4b8" ${O(NAVY, 2.4)}/><path d="M3,-120 L52,-108 L3,-94Z" fill="#c9473b" ${O(NAVY, 2.4)}/></g>`;
     s += floorV(496, 1024, '#dcc08c', 288, 150, 8);
-    s += `<g stroke="${NAVY}" stroke-width="3.4" fill="none" opacity=".55"><path d="M30,580 H546 M30,580 L10,720 M546,580 L566,720 M288,580 V720"/><ellipse cx="288" cy="650" rx="44" ry="14"/></g>`;
+    // (sem marcações de quadra no piso: em close viravam 'auréola' sobre a cabeça)
     const tr = (x, y, k) => R(x - 9 * k, y - 80 * k, 18 * k, 84 * k, '#8a5a3c', 3, NAVY, 3.6) + C(x, y - 118 * k, 62 * k, '#6db77d', NAVY, 4) + C(x - 38 * k, y - 92 * k, 38 * k, '#5eaa70', NAVY, 4) + C(x + 40 * k, y - 96 * k, 36 * k, '#82c892', NAVY, 4);
     s += `<g opacity=".18"><ellipse cx="46" cy="520" rx="70" ry="10" fill="#000"/><ellipse cx="534" cy="522" rx="78" ry="10" fill="#000"/></g>` + tr(46, 516, 1.0) + tr(534, 518, 1.05);
     s += `<defs>${lg('pfl7', 0, 496, 0, 1024, [[0, '#fff1c0', 0.22], [0.6, '#fff1c0', 0], [1, '#2a1a10', 0.3]])}</defs><rect x="0" y="496" width="576" height="528" fill="url(#pfl7)"/>`;
@@ -96,17 +96,25 @@
   CE.f_officeChair = (x, y, u) => `<g transform="translate(${f(x)},${f(y)}) scale(${f(u)})"><ellipse cx="0" cy="6" rx="84" ry="12" fill="#1a1226" opacity=".25"/><rect x="-64" y="-250" width="128" height="170" rx="40" fill="#3a2f4a" ${O(NAVY, 4)}/><rect x="-54" y="-236" width="108" height="140" rx="32" fill="#4a3d5e" ${O(NAVY, 2.6)}/><rect x="-74" y="-92" width="148" height="30" rx="14" fill="#4a3d5e" ${O(NAVY, 3.6)}/><rect x="-6" y="-62" width="12" height="50" fill="#6a6a7a" ${O(NAVY, 2.4)}/><path d="M-60,0 H60 M-48,-12 L-60,0 M48,-12 L60,0" stroke="${NAVY}" stroke-width="5" stroke-linecap="round"/></g>`;
   // ======================= CAMINHADA / LINT / CÂMERA =======================
   CE.walkX = (lt, t0, x0, x1, dur, u) => { const k = clamp((lt - t0) / dur), x = lerp(x0, x1, k), dist = Math.abs(x1 - x0) * k, mv = k > 0 && k < 1; return { x, walk: mv ? { ph: dist / (90 * u), amp: 1 } : undefined, flip: x1 >= x0 ? 1 : -1, moving: mv }; };
+  CE.benchP = (y, x = 288, w = 300) => ({ prop: CE.f_bench(x, y, U(y), w), y: y - 1 });
   CE.REG = []; CE.WARN = [];
   // item: {c,x,y,expr,pose,say,talk,flip,walk,pz,look,seat:'desk'|'chair'|'bench'|'toilet'|'office', ht}
   CE.item = (it, t) => { const u = U(it.y) * (CE.HT[it.c] || 1) * (it.k || 1), u0 = U(it.y); let pre = '', post = '', pose = it.pose || 'stand', pz = it.pz, y = it.y;
     if (it.seat === 'desk') { pre = CE.f_chairBack(it.x, it.y, u0, it.chair); post = CE.f_desk(it.x, it.y, u0, { nb: it.nb }); pose = 'sit2'; pz = Object.assign({ hL: [-34, -70], hR: [34, -70] }, pz); }
     else if (it.seat === 'chair') { pre = CE.f_chairBack(it.x, it.y, u0, it.chair); pose = 'sit2'; }
-    else if (it.seat === 'bench') { pre = CE.f_bench(it.bx === undefined ? it.x : it.bx, it.y, u0, it.bw || 300); pose = 'sitBench'; }
+    else if (it.seat === 'bench') { pose = 'sitBench'; }
+    else if (it.seat === 'toilet0') { pose = 'sit2'; }
     else if (it.seat === 'toilet') { pre = CE.f_toilet(it.x, it.y, u0 * 1.1); pose = 'sit2'; pz = Object.assign({ hL: [-30, -60], hR: [30, -60] }, pz); }
     else if (it.seat === 'office') { pre = CE.f_officeChair(it.x, it.y, u0); post = CE.f_officeDesk(it.x, it.y + it.dy, u0); pose = 'sit2'; pz = Object.assign({ hL: [-40, -80], hR: [40, -80] }, pz); }
     const sh = it.noShadow ? '' : CE.shadow2(it.x, y, 60 * u, 0.28);
-    CE.REG.push({ c: it.c, x: it.x, y: it.y, u, seat: it.seat, group: it.group });
-    return sh + pre + CE.P(it.c, it.x, it.y - (it.seat === 'desk' || it.seat === 'chair' ? 4 * u : 0), u, t, { pose, expr: it.expr, say: it.say, talk: it.talk, flip: it.flip, walk: it.walk, pz, look: it.look, turn: it.turn, idle: it.idle, back: it.back, light: it.light || (it.x < 288 ? { ox: 0.7, oy: -0.7, rim: '#ffe3b0' } : { ox: -0.7, oy: -0.7, rim: '#ffe3b0' }) }) + post; };
+    const cc = CAST[it.c], origTorso = cc.torsoFn; let jit = it.jit ? Math.sin(t * (it.jf || 38)) * it.jit * u : 0;
+    if (it.hug) { const col = it.hug.col || '#6a7a9a', kk = it.hug.k || 0, bump = kk > 0 ? `<ellipse cx="${f(Math.sin(t * 9) * 18 * kk)}" cy="${f(-62 + Math.cos(t * 7) * 8 * kk)}" rx="${f(14 + 8 * kk)}" ry="${f(12 + 6 * kk)}" fill="${shade(col, 0.2)}" ${O(NAVY, 2.6)}/>` : '';
+      const pack = `<g><path d="M-48,-112 Q-62,-70 -52,-22 Q0,-8 52,-22 Q62,-70 48,-112 Q0,-126 -48,-112Z" fill="${col}" ${O(NAVY, 3.8)}/><path d="M-34,-76 L34,-76 L32,-46 L-32,-46Z" fill="${shade(col, -0.14)}" ${O(NAVY, 2.8)}/><path d="M-24,-76 H24" stroke="#d9dde8" stroke-width="3"/><path d="M-24,-116 Q0,-132 24,-116" stroke="${NAVY}" stroke-width="5" fill="none"/>${bump}</g>`;
+      cc.torsoFn = (c) => origTorso(c) + pack + (it.tx || ''); pz = Object.assign({ hL: [-46, -90], hR: [46, -90], gL: 'fist', gR: 'fist' }, pz); }
+    else if (it.tx) { cc.torsoFn = (c) => origTorso(c) + it.tx; }
+    CE.REG.push({ c: it.c, x: it.x, y: it.y, u, seat: it.seat, group: it.group, walking: !!it.walk });
+    const body = CE.P(it.c, it.x + jit, it.y - (it.seat === 'desk' || it.seat === 'chair' ? 4 * u : 0), u, t, { pose, expr: it.expr, say: it.say, talk: it.talk, flip: it.flip, walk: it.walk, pz, look: it.look, turn: it.turn, idle: it.idle, back: it.back, light: it.light || (it.x < 288 ? { ox: 0.7, oy: -0.7, rim: '#ffe3b0' } : { ox: -0.7, oy: -0.7, rim: '#ffe3b0' }) }); cc.torsoFn = origTorso;
+    return sh + pre + body + post; };
   CE.f_bpFront = (x, y, u, col, k, t, o = {}) => { const bump = k > 0 ? `<ellipse cx="${f(Math.sin(t * 9) * 20 * k)}" cy="${f(Math.cos(t * 7) * 14 * k)}" rx="${f(14 + 8 * k)}" ry="${f(12 + 6 * k)}" fill="${shade(col, 0.2)}" ${O(NAVY, 2.6)}/>` : ''; const sh = k > 0 ? Math.sin(t * 34) * 2.2 * k : 0;
     return `<g transform="translate(${f(x + sh)},${f(y - (o.h || 108) * u)}) scale(${f(u * (o.sc || 1))})"><path d="M-50,-58 Q-64,-6 -54,52 Q0,66 54,52 Q64,-6 50,-58 Q0,-74 -50,-58Z" fill="${col}" ${O(NAVY, 3.8)}/><path d="M-36,-4 L36,-4 L34,30 L-34,30Z" fill="${shade(col, -0.14)}" ${O(NAVY, 2.8)}/><path d="M-26,-4 H26" stroke="#d9dde8" stroke-width="3"/><path d="M-26,-62 Q0,-82 26,-62" stroke="${NAVY}" stroke-width="5" fill="none"/>${bump}</g>`; };
   CE.f_coats = (x, y, u, n) => { const cols = ['#c9473b', '#5a8ad0', '#e0c24a']; let o = ''; for (let i = 0; i < n; i++) { const w = 58 + i * 11, h = 96 + i * 8; o += `<g transform="translate(${f(x)},${f(y - 140 * u)}) scale(${f(u)})"><path d="M${-w},0 Q0,-12 ${w},0 L${w + 6},${h} Q0,${h + 12} ${-w - 6},${h}Z" fill="${cols[i]}" ${O(NAVY, 4)}/><rect x="${-w - 26}" y="6" width="30" height="${h - 14}" rx="14" fill="${shade(cols[i], -0.12)}" ${O(NAVY, 4)}/><rect x="${w - 4}" y="6" width="30" height="${h - 14}" rx="14" fill="${shade(cols[i], -0.12)}" ${O(NAVY, 4)}/><path d="M0,-4 V${h + 8}" stroke="${NAVY}" stroke-width="3"/><path d="M${-w + 8},${h * 0.4} H${w - 8} M${-w + 8},${h * 0.74} H${w - 8}" stroke="${shade(cols[i], -0.3)}" stroke-width="3" opacity=".6"/><path d="M-26,0 L0,-16 L26,0 L18,12 L0,4 L-18,12Z" fill="${shade(cols[i], 0.1)}" ${O(NAVY, 3)}/></g>`; } return o; };
@@ -117,7 +125,7 @@
     let tx = clamp(at[0], 288 / z, 576 - 288 / z), ty = clamp(at[1], ay / z, 1024 - (1024 - ay) / z); const rot = (o.rot || 0) * ez;
     const wrap = (svg, extra = '') => `<g transform="translate(288,${ay}) rotate(${f(rot)}) scale(${f(z)}) translate(${f(-tx)},${f(-ty)})" ${extra}>${svg}</g>`;
     const dof = o.dof || 0; const defs = dof ? `<defs><filter id="dofb" filterUnits="userSpaceOnUse" x="-400" y="-400" width="1400" height="1900"><feGaussianBlur stdDeviation="${f(dof / z)}"/></filter></defs>` : '';
-    CE.CAMV = { z, tx, ty, ay };
+    CE.CAMV = { z, tx, ty, ay, ins: o.ins };
     return defs + wrap(bg, dof ? 'filter="url(#dofb)"' : '') + wrap(fg); };
   // lint de composição (roda a cada shot): sobreposição, rosto coberto, cabeça cortada, legenda (cabeça abaixo de y=700 na tela)
   CE.lint = (id) => { const W = [], R_ = CE.REG, cv = CE.CAMV || { z: 1, tx: 288, ty: 450, ay: 450 };
@@ -126,7 +134,8 @@
       const covered = Math.abs(hx - front.x) < 0.8 * 52 * front.u && hy > front.y - 270 * front.u && hy < front.y;
       if (dy < 36 * Math.max(a.u, b.u) && dx < 0.86 * (wa + wb)) W.push(`${id}: ${a.c}/${b.c} sobrepostos (dx=${dx | 0}, mesmo plano)`); else if (covered) W.push(`${id}: ${back.c} tem o rosto coberto por ${front.c}`); }
     R_.forEach(r => { const hs = [288 + (r.x - cv.tx) * cv.z, cv.ay + (r.y - 208 * r.u - cv.ty) * cv.z]; const top = cv.ay + (r.y - 268 * r.u - cv.ty) * cv.z;
-      if (hs[0] > -20 && hs[0] < 596 && top < -6) W.push(`${id}: cabeça de ${r.c} cortada no topo (${top | 0})`); if (hs[0] > -20 && hs[0] < 596 && hs[1] > 700 && hs[1] < 1030) W.push(`${id}: rosto de ${r.c} na zona da legenda (y=${hs[1] | 0})`); });
+      if (!cv.ins && hs[0] > -20 && hs[0] < 596 && top < -6) W.push(`${id}: cabeça de ${r.c} cortada no topo (${top | 0})`); if (hs[0] > -20 && hs[0] < 596 && hs[1] > 700 && hs[1] < 1030) W.push(`${id}: rosto de ${r.c} na zona da legenda (y=${hs[1] | 0})`); });
+    R_.forEach(r => { if (r.walking || /^x\d$/.test(r.c)) return; const sx = 288 + (r.x - cv.tx) * cv.z, hw = 52 * r.u * cv.z; if (sx < 0.45 * hw || sx > 576 - 0.45 * hw) W.push(`${id}: ${r.c} cortado(a) na borda lateral (x=${sx | 0})`); });
     return W; };
   G.CE = CE;
 })(window);
