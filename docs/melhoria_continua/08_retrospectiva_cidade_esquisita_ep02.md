@@ -66,3 +66,33 @@
 4. As vozes do elenco falam por uma só narradora; rostos ainda parecidos entre figurantes.
 5. Não assisti ao vídeo em tempo real nem ouvi o áudio; revisei folhas de contato (2 folhas, 94 quadros) e tiras de movimento.
 6. Não há ferramenta automática de perspectiva; a conferência foi visual.
+
+---
+# v4 (crítica do usuário com 7 quadros: proporção, porta sobre armário, janela mal posta, pessoas sobrepostas, sentados mal, escritório fraco, poucos cortes/zoom)
+**Entrega:** `producao/cidade_esquisita/ep02/cidade_esquisita_ep02_borboletas_v4_1080x1920.mp4` (v1 e v3 removidos do repositório; no histórico git).
+
+## Causa raiz (ver `docs/analise/estudo_profundo/03_erros_de_composicao_ep02.md`)
+Cenários feitos de retângulos soltos sem medidas reais; **close-up feito aumentando o personagem** (fundo não acompanhava); posições `x` escolhidas sem checar largura do corpo; pose `sit` agachada sem móvel alinhado; sem ferramenta que reprovasse isso.
+
+## O que foi reconstruído
+| Item | Solução | Evidência |
+|---|---|---|
+| Perspectiva única | escala do personagem = `y/692` × altura individual; objetos arquitetônicos em metros (`CE.M`) | quadros: criança menor que a porta só quando está longe |
+| Close = câmera | `CE.cam2` (zoom/pan sobre o mesmo mundo, DOF no fundo); personagem nunca "inflado" | closes com fundo desfocado coerente |
+| Cenários | corredor (armário \| porta \| armário, bebedouro e lixeira no chão, cartazes), sala (janela \| quadro \| janela, estante, relógio), pátio (colégio com porta/janelas alinhadas, bandeira, árvores), banheiro (3 boxes com vão, trinco, sapatos), interior do box, **escritório** (estante com troféus, janela com persiana, mesa com gaveta/plaquinha/luminária/telefone, poltrona de encosto alto, tapete, bandeira, diplomas) | folhas de contato + quadros |
+| Sentados | pose `sit2`, cadeira atrás (encosto visível), carteira com pernas abertas, banco com encosto, vaso | quadros da sala, pátio e banheiro |
+| Pessoas sobrepostas / rosto coberto / cabeça cortada / legenda | **`CE.lint` + `tools/ce_lint.js`**: roda em 3 instantes de cada plano; começou com 13 avisos → **0** | saída do lint |
+| Andar | `CE.walkX`: fase = distância ÷ passada | sem "patinar" |
+| Borboletas cobrindo rostos | enxames contínuos na camada de trás, só rajadas à frente; removi anéis/círculos de impacto (parecem bug) | quadros |
+| Mochila / costas | vista de costas com mochila frontal (`f_bpFront`) e bump que se mexe; cabeça de costas com orelhas e brilho | planos L08d/L10c/d |
+| Gancho | close do Leo com borboleta azul → wide com fluxo até a Bia → rajada com contador x3→x99 | 0–7 s |
+
+## Medido (vídeo final)
+`qa_video.py` 0 falhas; 114,0 s; −14,5 LUFS; 90 planos (47/min; V08 ≈41/min), **mediana 1,20 s**; **83 de 90 planos com push-in** a ~5,8%/s; movimento interno **0,203** (modelos ~0,2); lint de composição **0 avisos**; voz − fundo **9,5 dB** (modelos 9,5–21).
+
+## Honesto: ainda fraco / não verificado
+1. Voz − fundo 9,5 dB: no limite inferior dos modelos; borboletas/trilha ainda altas.
+2. Não assisti ao vídeo em tempo real nem ouvi o áudio; revisei 92 quadros de folha de contato + 12 quadros em tamanho maior + 8 do MP4 final.
+3. O lint não detecta objetos de cenário "flutuando"; essa checagem foi visual.
+4. Rig continua chibi: mãos pequenas, poucas viradas de cabeça; poucos ângulos de 3/4.
+5. A "pausa dramática" do ponto mais baixo foi substituída por cortes rápidos; não testei retenção real (sem dados de audiência).
