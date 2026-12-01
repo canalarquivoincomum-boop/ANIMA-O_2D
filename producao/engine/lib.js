@@ -51,6 +51,6 @@
   function rgb2hex(r) { return '#' + r.map(v => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join(''); }
   function shade(h, k) { const c = hex2rgb(h); return rgb2hex(k < 0 ? c.map(v => v * (1 + k)) : c.map(v => v + (255 - v) * k)); }
   function mix(h1, h2, k) { const a = hex2rgb(h1), b = hex2rgb(h2); return rgb2hex(a.map((v, i) => lerp(v, b[i], k))); }
-  const f = n => (Math.round(n * 100) / 100);
+  const f = n => (Math.round(n * 10000) / 10000);   // 4 casas: com 2 casas o zoom lento da câmera andava em degraus de 0,01 (tremor/baixo fps)
   G.L = { clamp, lerp, E, blend, track, rnd, noise1, hex2rgb, rgb2hex, shade, mix, f, NAVY: '#1d2747' };
 })(window);

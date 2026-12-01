@@ -43,6 +43,8 @@
 | 35 | "Sentado em nada" | Pose `sit` sem móvel alinhado | `CE.cadeira2`/`carteira`/`banco2`/`vaso` + `SEAT()` (quadril = y − 42·s) | planos de sala/pátio |
 | 36 | Voz TTS 136,8 s > 120 s | Voz lenta (2,5 palavras/s) | `atempo=1,2` + `silenceremove` → 113,9 s | `ep02/ep02_voz.wav` |
 
+| 37 | **Animação "tremida / baixo fps" em TODOS os vídeos** | `f()` em `lib.js` arredondava para 0,01; o `scale()` da câmera (zoom lento ≈ 0,0017/quadro) só mudava a cada ~6 quadros → degraus de 1% (≈ 10–20 px nas bordas) | `f()` com 4 casas decimais; medido: MAD entre quadros passou de picos de 10,7 a cada 6–7 quadros para curva suave 1,25→2,16 sem saltos | teste `jtest` (resíduo temporal entre quadros): spikes ≥ 3× a média = bug |
+
 ## Padrões que se repetem (o que estudar)
 - **Camadas/ordem** (#18, #6, #7): sempre desenhar fundo → personagem → móvel da frente → luz.
 - **Tempo × palavra** (#13, #14, #17): a fonte da verdade é a lista `WORDS`; automatizar a conferência.
