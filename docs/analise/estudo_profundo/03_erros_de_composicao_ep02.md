@@ -27,3 +27,15 @@
 | Personagem cortado na borda | sem checagem | `CE.lint` agora detecta corte lateral (exceto figurantes e quem caminha) |
 
 **Estado honesto:** estes foram corrigidos e conferidos em quadro cheio (banheiro, banco, mochila, zíper, sala). **Não tenho garantia de 100%**: a folha final ainda mostrava borboleta sobre o rosto do diretor (corrigido depois), e várias críticas de fundo (emoção sintética, movimento travado, câmera travada, rig chibi) NÃO foram resolvidas.
+
+---
+# Rodada 3 (crítica: "na sala eles estão de costas para a professora; perspectiva/tamanho; cenários vazios; design e iluminação")
+| Problema | Causa raiz | O que foi feito | Estado |
+|---|---|---|---|
+| Turma de costas para a professora | a câmera olhava o quadro de frente: alunos voltados para a câmera = voltados para longe do quadro | sala refeita: **quadro na parede lateral esquerda** (em perspectiva), 3 janelas na parede direita, parede do fundo com relógio/estante/mapa; alunos com cabeça virada para o quadro; professora ao lado do quadro apontando | geometria correta; **frontal ainda** (corpos não giram, só a cabeça) |
+| Crianças amontoadas / uma sobre a outra | fileiras a 130 px e x sorteados | fileiras com 150 px de profundidade e 140 px de espaçamento; figurantes em **vagas fixas** que evitam os personagens principais | lint 1 aviso (figurantes x4/dudu, plano de fundo) |
+| Cenários vazios | só os 2 personagens principais | figurantes de fundo em corredor e pátio; sala com estante, plantas, globo, cartazes, relógio | melhorou; **ainda repetitivo** (mesmos 7 rostos) |
+| Iluminação | só gradiente no piso | sombra projetada alongada + sombra de contato; poças de luz das janelas no piso (com cruz da esquadria); brilho nas janelas; spot de luz | melhorou na sala; **fraca** nos outros cenários |
+| Design | — | tênis com sola/cadarço, bochecha inflada/rosto corado com gradiente | **quase imperceptível**; o rig chibi continua o mesmo |
+
+**Honesto:** continuo sem 100%. Em folha de contato final: figurantes de corredor ainda posam de frente e parados; cabelos/rostos de figurantes se repetem; mãos em "pegada" fixa; iluminação fora da sala é plana; emoção e movimento (críticas anteriores) não foram refeitos.

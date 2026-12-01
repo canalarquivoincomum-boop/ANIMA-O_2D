@@ -240,7 +240,7 @@
     let s = path(t.d, base) + lit(t.d, 6, shade(base, -0.22), 0.8, 0.25);
     if (!c.pants) { const t2 = tube(lerp2(r.mid, r.end, 0.45), lerp2(r.mid, r.end, 0.75), r.end, 19.5, 19.5, 6); s += path(t2.d, c.sock, NAVY, 2.8); }
     if (c.legCuff) { const cx = r.end[0], cy = r.end[1] - 6; s += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="19" ry="11" fill="${c.legCuff}" stroke="${NAVY}" stroke-width="3"/>` + [-12, -4, 4, 12].map(d => `<path d="M${f(cx + d - 3)},${f(cy + 8)} q3,6 6,0" stroke="${NAVY}" stroke-width="1.8" fill="none" opacity=".55"/>`).join(''); }
-    s += ell(foot[0] + 6, foot[1] - 5, 22, 11, c.shoe, NAVY, 3.4) + `<path d="M${foot[0] - 8},${foot[1] - 8} q8,-6 17,0" stroke="${shade(c.shoe, -0.25)}" stroke-width="2.4" fill="none"/><ellipse cx="${f(foot[0] + 6)}" cy="${f(foot[1] - 0.5)}" rx="21" ry="3.2" fill="${shade(c.shoe, -0.35)}" opacity=".7"/>`;
+    s += ell(foot[0] + 6, foot[1] - 5, 22, 11, c.shoe, NAVY, 3.4) + (c.v2 && G.CH.legExtra ? G.CH.legExtra(c, foot) : '') + `<path d="M${foot[0] - 8},${foot[1] - 8} q8,-6 17,0" stroke="${shade(c.shoe, -0.25)}" stroke-width="2.4" fill="none"/><ellipse cx="${f(foot[0] + 6)}" cy="${f(foot[1] - 0.5)}" rx="21" ry="3.2" fill="${shade(c.shoe, -0.35)}" opacity=".7"/>`;
     return s;
   }
 
