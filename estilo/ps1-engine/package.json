@@ -1,0 +1,9 @@
+{
+  "name": "ps1-engine",
+  "version": "0.1.0",
+  "description": "Motor 3D em software que imita as limitações do PlayStation 1 (textura afim, vértices em pixels, sem z-buffer, 15 bits + dither, neblina) e renderiza vídeo via ffmpeg.",
+  "main": "src/index.js",
+  "bin": { "ps1-render": "bin/render.js" },
+  "scripts": { "demo": "node bin/render.js examples/demo.js --out out/demo.mp4 --preset wide --scale 5 --game-fps 15 --crt" },
+  "license": "MIT"
+}
