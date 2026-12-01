@@ -10,12 +10,12 @@
   const FIL = `<defs><filter id="hb" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="22 0"/></filter></defs>`;
   const whip = (svg, lt, d = 0.1) => lt < d ? FIL + `<g filter="url(#hb)" transform="translate(${f((1 - lt / d) * 40)},0)">${svg}</g>` : svg;
   // plano = cenário + itens (ordenados por y) + câmera + efeitos {back, front} + HUD (tela)
-  const S = (scn, items, cam, fx, o = {}) => (t, lt) => { const d = G.__D, t0 = t - lt; CE.REG = []; CE.SCNNOW = scn; const cmv = typeof cam === 'function' ? cam(t, lt, d) : cam;
+  const S = (scn, items, cam, fx, o = {}) => (t, lt) => { const d = G.__D, t0 = t - lt; CE.REG = []; CE.SCNNOW = scn; CE.LTNOW = lt; CE.TNOW = t; const cmv = typeof cam === 'function' ? cam(t, lt, d) : cam;
     let arr = (typeof items === 'function' ? items(t, lt, d) : items).filter(Boolean);
     if ((scn === 'corredor' || scn === 'patio') && cmv.z0 <= 1.3 && !o.noExtras) arr = arr.concat(CE.extras(scn, t, scn === 'patio' ? 4 : 3, G.__ID ? G.__ID.charCodeAt(1) * 7 + G.__ID.charCodeAt(2) : 3, arr));
     arr = arr.sort((a, b) => a.y - b.y);
     const bg = CE.SCN[scn](t, o.bgo ? o.bgo(t, lt) : {}); let fg = arr.map(i => i.prop ? i.prop : CE.item(i, t)).join('');
-    const cm = typeof cam === 'function' ? cam(t, lt, d) : cam; const x = fx ? fx(t, lt, d, t0) : {};
+    let cm = typeof cam === 'function' ? cam(t, lt, d) : cam; { const hh = (G.__ID || 'x').split('').reduce((a, ch) => a * 31 + ch.charCodeAt(0) >>> 0, 7); if (!cm.rot && cm.z0 >= 1.9 && hh % 3 === 0) cm = Object.assign({}, cm, { rot: hh % 2 ? 1.3 : -1.3 }); if (cm.z1 > cm.z0 && cm.z0 >= 1.3 && cm.z0 < 1.9 && hh % 4 === 1) cm = Object.assign({}, cm, { z0: cm.z1, z1: cm.z0 }); } const x = fx ? fx(t, lt, d, t0) : {};
     const svg = CE.cam2(bg + (x.back || ''), fg + (x.front || ''), lt, d, Object.assign({ ay: 450 }, cm)); CE.lint(G.__ID);
     return (o.whip ? whip(svg, lt, o.whip === true ? 0.1 : o.whip) : svg) + (CE.grade ? CE.grade(scn, t) : '') + (x.hud || ''); };
   const addLine = (id, fns, ws) => { const a = PH[id][0], b = PH[id][1]; ws = ws || fns.map(() => 1); const tot = ws.reduce((p, q) => p + q, 0); let acc = 0; fns.forEach((fn, i) => { const t0 = a + (b + 0.25 - a) * acc / tot; const sid = id + String.fromCharCode(97 + i); SH.push({ id: sid, t0, t1: t0 + 1, kind: 'screen', draw: fn, sid }); acc += ws[i]; }); };
@@ -48,7 +48,7 @@
   ], [1.0, 1.4]);
   // ======================= L03–L05 =======================
   addLine('L03', [
-    S('corredor', [it('x3', 120, 800, { expr: HEART, look: [260, 760] }), it('x1', 270, 810, { flip: -1, expr: HEART, look: [120, 760] }), it('x4', 395, 840, { expr: 'smile', look: [520, 800] }), it('dudu', 500, 850, { flip: -1, expr: 'sheepish', look: [410, 800] })], W_(1.0, 1.06), steady([{ x: 120, y: 700, rate: 8, col: ['lilas'], tx: 270, ty: 630, dur: 1.5, life: 2, hump: 60, sc: 1.0 }, { x: 270, y: 700, rate: 8, col: ['verde'], tx: 120, ty: 630, dur: 1.5, life: 2, hump: 60, sc: 1.0 }, { x: 520, y: 720, rate: 9, col: ['azul', 'verde'], tx: 410, ty: 650, dur: 1.5, life: 2, hump: 60, sc: 1.0 }]), { whip: 0.1 }),
+    S('corredor', [it('x3', 120, 800, { expr: HEART, look: [260, 760] }), it('x1', 270, 810, { flip: -1, expr: HEART, look: [120, 760] }), it('x4', 398, 840, { expr: 'smile', look: [520, 800] }), it('dudu', 522, 850, { flip: -1, expr: 'sheepish', look: [410, 800] })], W_(1.0, 1.06), steady([{ x: 120, y: 700, rate: 8, col: ['lilas'], tx: 270, ty: 630, dur: 1.5, life: 2, hump: 60, sc: 1.0 }, { x: 270, y: 700, rate: 8, col: ['verde'], tx: 120, ty: 630, dur: 1.5, life: 2, hump: 60, sc: 1.0 }, { x: 520, y: 720, rate: 9, col: ['azul', 'verde'], tx: 410, ty: 650, dur: 1.5, life: 2, hump: 60, sc: 1.0 }]), { whip: 0.1 }),
     S('corredor', [it('x3', 170, 940, { expr: HEART, look: [400, 820] }), it('x1', 410, 940, { flip: -1, expr: HEART, look: [170, 820] })], M_([288, 720], 1.45, 1.6), steady([{ x: 170, y: 700, rate: 8, col: ['lilas'], tx: 410, ty: 700, dur: 1.5, life: 2, hump: 70, sc: 1.2 }, { x: 410, y: 700, rate: 8, col: ['verde'], tx: 170, ty: 700, dur: 1.5, life: 2, hump: 70, sc: 1.2 }], { layer: 'back' })),
     S('corredor', [it('dudu', 170, 940, { expr: X(0, [[0, Ex('smile')]]), look: [400, 820], pz: { hR: [24, -140] } }), it('x4', 400, 950, { flip: -1, expr: 'smile', look: [170, 820] })], M_([288, 740], 1.5, 1.66), steady([{ x: 170, y: 690, rate: 9, col: ['azul', 'verde'], vy: 50, A: 40, vx: 60, sc: 1.3, life: 3 }], { layer: 'back' }))
   ], [1.1, 1.1, 1.1]);

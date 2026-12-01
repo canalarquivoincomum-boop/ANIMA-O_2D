@@ -61,3 +61,18 @@ Checagem desta rodada: 16 planos da sala (L04, L12–L15) renderizados em tamanh
 | Pouco movimento | camada de vida contínua em todo personagem (cabeça/tronco em fases diferentes; mão que escreve nos sentados) | só visível em vídeo; **não medido** |
 | Rostos repetidos de figurantes | 5 novos figurantes (boné, óculos, faixa, cabelo variado); figurantes em vagas fixas, no máximo 3–4 por plano, com distância mínima | quadros |
 **Falta:** design dos personagens (rig chibi), variação de câmera e interpretação nos demais planos (auditoria de atuação), iluminação fora da sala.
+
+---
+# Rodada 6 (v5) — pedido: "melhore o que você mesmo citou + legendas bem posicionadas"
+Causa raiz comum dos itens pendentes: o rig só mexia cabeça/rosto; **todos os braços iam para a mesma pose (mãos na faixa da cintura)** e todas as reações eram o mesmo "boneco de pé".
+| Problema citado | Causa raiz | Correção (na raiz) | Prevenção |
+|---|---|---|---|
+| Mãos coladas na faixa da cintura em quase todo plano | pose `stand` única para todos | `kit_ce11.js` — **motor de gestos**: classifica a emoção do plano (choque, coração, vergonha, preocupação, riso, fala, curiosidade, neutro) e aplica pose de braço/mão coerente, variada por personagem+plano; entrada em 0,25 s; "tranco" de reação no início do plano | `CE.GEST_ON`; lint visual por folha de contato |
+| Mão perto do rosto some atrás da cabeça | braços eram desenhados antes da cabeça | `ch.js`: `pose.fgL/fgR` desenha o braço **à frente** da cabeça | — |
+| Reações sem variedade | idem | gestos por emoção + `lean`/`headTilt` + jolt de choque | — |
+| "Casacos" parecia sofá amarelo | 3 casacos concêntricos com mangas penduradas | `CE.f_coats` reescrito: **casacos vestidos em camadas** (cada um maior que o anterior), gola, zíper, bolsos, mangas | olhar o quadro L16–L17 |
+| Luz fraca fora da sala | só vinheta/feixes genéricos | `CE.grade` por cena: corredor (luz de teto + reflexo no chão), pátio (sol alto à direita + raios), banheiro (fluorescente fria + gradiente) | — |
+| Câmera pouco variada | só push-in | `S()`: ~1/3 dos closes com inclinação de ±1,3° e ~1/4 dos médios com afastamento (pull-out) | `qa_video.py` (cortes/movimento) |
+| **Legenda mal posicionada** (sobre mãos/ação) | y fixo = 850 para todos os planos | `tools/cap_bands.py`: por plano mede a **densidade de contornos** em 4 faixas (800/825/850/880) em 3 instantes e escolhe a mais vazia (com penalidade por afastar do padrão); `main_ce.html` lê `capy_c4.js` por `shot.sid` | rodar `cap_bands.py` sempre que mudar cena/gesto; limite 880 para não invadir a UI do Reels |
+| Áudio: voz só 9,5 dB acima da trilha | pesos 0,38/0,32 | pesos 0,27/0,25 | `qa_video.py` |
+**Ainda não verificado/ainda fraco:** o tronco continua sempre frontal (só a cabeça gira); figurantes de corredor ainda em pose frontal; relógio — não identifiquei qual estava errado.

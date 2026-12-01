@@ -309,16 +309,17 @@
     const braidSw = (o.braid || 0) + sw * 2.2 - pose.lean * 1.2 - (pose.lean - lag.lean) * 3.4 - (pose.headTilt - lag.headTilt) * 1.7 + (o.sway || 0) + (o.walk ? Math.sin(o.walk.ph * 2 * Math.PI) * 9 : 0);
     const hx = wsx * 1.1, hy = -208 - ext + (hs < 1 ? (1 - hs) * 30 : 0) + hd + bob + hipBob, tilt = pose.headTilt + sw * 0.8 + turn * 2 + drift + (pose.lean - lag.lean) * -0.8;
     const headT = `translate(${f(hx + pose.lean * 0.9)},${f(hy + pose.headDown)}) rotate(${f(tilt)})${hs !== 1 ? ` scale(${hs})` : ''}`;
-    const sq = o.squash || 0;
+    const sq = o.squash || 0; let frontArms = '';
 
     let main = (o.bodyless ? '' : ell(2, 3, 46, 9, NAVY, 'none', 0, 'opacity=".2"')) + `<g transform="scale(${f(1 + sq * 0.5)},${f(1 - sq)})">`;
     main += `<g transform="${headT}">${hairBack(c, braidSw)}</g>`;
     if (!o.bodyless) {
+    const armPut = (str, fg) => { if (fg) frontArms += str; else main += str; };
     if (pose.farBehind) main += armSvg(sh[0], aL, tL, angL, pose.gL);
     main += legSvg(c, hip[0], fL, pose.kd) + legSvg(c, hip[1], fR, pose.kd);
     main += `<g transform="rotate(${f(lean)} 0 ${f(hipY)})"><g transform="translate(${f(wsx)},${f(bob * 0.5 + hd * 0.9 - ext)}) scale(1,${f(1 + br * 0.012)})">${torsoSvg(c)}${neckSvg(c)}</g></g>`;
-    if (!pose.farBehind) main += armSvg(sh[0], aL, tL, angL, pose.gL);
-    main += armSvg(sh[1], aR, tR, angR, pose.gR);
+    if (!pose.farBehind) armPut(armSvg(sh[0], aL, tL, angL, pose.gL), pose.fgL);
+    armPut(armSvg(sh[1], aR, tR, angR, pose.gR), pose.fgR);
     }
     let head = '';
     if (!o.back) {
@@ -327,7 +328,7 @@
       head += `<g>${face(c, e, turn, look, uid)}${mustache(c, turn)}</g>` + (o.helmet ? '' : hairFront(c) + (c.hatFn ? c.hatFn(c, turn, e) : ''));
       if (o.helmet) { head += helmetSvg(c, o.helmet, turn); }
     } else head += (c.backHeadFn ? c.backHeadFn(c) : path(headShape(c), c.hair) + ((c.style === 'curly' || c.style === 'cap') ? hairFront(c) : '') + (c.hatFn ? c.hatFn(c, 0, e) : ''));
-    main += `<g transform="${headT}">${head}</g></g>`;
+    main += `<g transform="${headT}">${head}</g>${frontArms}</g>`;
 
     let maskDef = '', maskAttr = '', glass = '', glassOut = '';
     const fd = o.fade;

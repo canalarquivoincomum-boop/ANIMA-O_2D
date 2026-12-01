@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style>
-<script>const SQ=new URLSearchParams(location.search).get('s')||'c1';['lib','smooth','ch','sets','world','sets3','ui3','data_s'+SQ,'kit','kit_ce','kit_ce2','kit_ce3','kit_ce4','kit_ce5','kit_ce6','kit_ce7','kit_ce8','kit_ce9','kit_ce10','s'+SQ].forEach(n=>document.write('<script src="'+n+'.js"><\/script>'));</script></head>
+<script>const SQ=new URLSearchParams(location.search).get('s')||'c1';['lib','smooth','ch','sets','world','sets3','ui3','data_s'+SQ,'kit','kit_ce','kit_ce2','kit_ce3','kit_ce4','kit_ce5','kit_ce6','kit_ce7','kit_ce8','kit_ce9','kit_ce10','kit_ce11','s'+SQ,'capy_'+SQ].forEach(n=>document.write('<script src="'+n+'.js"><\/script>'));</script></head>
 <body><div id="r"></div><script>
 const W0=576,H0=1024, SC = window.innerWidth/576; const {SHOTS}=STORYX; const {clamp,lerp,E,f,noise1}=L;
 const Q=new URLSearchParams(location.search); const DBG=Q.get('dbg')||''; const NOCAM=Q.get('nocam')==='1', NOCAP=Q.get('nocap')==='1';
@@ -11,7 +11,7 @@ function camAt(shot,lt,t){ const k=shot.cam; let out;
 }
 const SHIFT=150;   // todo o mundo sobe 150: a ação fica acima de y≈760 e o rodapé (legenda) cai sobre a rua vazia
 function layerT(c,fac){ const sl=1+(c.z-1)*fac; return `translate(288,${512-SHIFT}) scale(${f(sl)}) translate(${f(-c.cx*fac)},${f(-c.cy*fac)})`; }
-function captions(t){
+function captions(t){ const capY=(window.CAPY&&window.CAPY[shotAt(t).sid])||850;
   const Wd=WORDS, size=44; const cv=captions._cv||(captions._cv=document.createElement('canvas').getContext('2d')); cv.font='800 44px Inter';
   const clean=s=>s.replace(/[.,:;]$/,''); const wid=w=>cv.measureText(clean(w.w)).width+4, SP=size*0.34, MAXW=500;
   if(!captions._chunks){ const chunks=[]; let cur=[],cw=0;
@@ -23,7 +23,7 @@ function captions(t){
   const words=ch.map(i=>Wd[i]); const txt=words.map(w=>clean(w.w)); const widths=txt.map(s=>cv.measureText(s).width+4), total=widths.reduce((a,b)=>a+b,0)+SP*(txt.length-1);
   let x=288-total/2; let out='';
   txt.forEach((s,k)=>{ const act=t>=words[k].ini-0.02 && (k===txt.length-1 || t<words[k+1].ini-0.02); const wc=act?(words[k].c?'#ffffff':'#ffc93c'):(words[k].c||'#ffffff');
-    out+=`<text x="${f(x+widths[k]/2)}" y="850" text-anchor="middle" font-family="Inter" font-weight="800" font-size="${size}" fill="${wc}" stroke="#1a2038" stroke-width="9" stroke-linejoin="round" paint-order="stroke">${s}</text>`; x+=widths[k]+SP; });
+    out+=`<text x="${f(x+widths[k]/2)}" y="${capY}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="${size}" fill="${wc}" stroke="#1a2038" stroke-width="9" stroke-linejoin="round" paint-order="stroke">${s}</text>`; x+=widths[k]+SP; });
   return out;
 }
 const BLR=[2,4,6,8,12,16];
