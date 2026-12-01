@@ -50,3 +50,8 @@
 - **Tempo × palavra** (#13, #14, #17): a fonte da verdade é a lista `WORDS`; automatizar a conferência.
 - **Estado do mundo** (#12, #16): o que o personagem sabe/viu deve guiar o que a imagem mostra, e datas devem vir do cânone.
 - **Texto em cena** (#8, #10, #11, #20): todo texto novo precisa de checagem de largura, sobreposição e sentido.
+
+### #38 — Legenda em y fixo cobrindo mãos/ação (Cidade Esquisita ep.2)
+Causa: y=850 para todos os planos. Correção: `cap_bands.py` + `capy_c4.js`. Prevenção: rodar `cap_bands.py` após qualquer mudança de cena/gesto.
+### #39 — Mesma pose de braço em todos os personagens
+Causa: pose `stand` única; braços desenhados atrás da cabeça. Correção: `kit_ce11.js` (gestos por emoção) e `fgL/fgR` em `ch.js`.

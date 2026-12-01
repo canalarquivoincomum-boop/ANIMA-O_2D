@@ -96,3 +96,11 @@ Cenários feitos de retângulos soltos sem medidas reais; **close-up feito aumen
 3. O lint não detecta objetos de cenário "flutuando"; essa checagem foi visual.
 4. Rig continua chibi: mãos pequenas, poucas viradas de cabeça; poucos ângulos de 3/4.
 5. A "pausa dramática" do ponto mais baixo foi substituída por cortes rápidos; não testei retenção real (sem dados de audiência).
+
+---
+## v5 — gestos por emoção, casacos vestidos, luz por cena, legenda por plano
+- **Causa raiz dos pendentes:** rig só animava cabeça/rosto; todos com a mesma pose de braço (mãos na faixa). Corrigido em `kit_ce11.js` (gestos por emoção, entrada 0,25 s, tranco de reação) + `ch.js` (`fgL/fgR`: braço à frente da cabeça).
+- **Legenda:** `tools/cap_bands.py` escolhe por plano a faixa (800/825/850/880) com menos contornos atrás; resultado: 880 em 44 planos, 850 em 37, 825 em 9, 800 em 3. Limite 880 para não entrar na UI do Reels.
+- **Verificado:** folhas de quadros de todos os 93 planos (meio de cada plano) revistas após o render final; QA 0 falhas, −14,5 LUFS, mediana 1,17 s; lint 0 avisos.
+- **Não verificado / ainda fraco:** tronco sempre frontal; gestos só conferidos em 1 quadro por plano (não no movimento); relógio — não achei qual estava errado; voz−trilha agora com pesos 0,27/0,25 (não re-medida em dB); bochechas "inflando" do Théo ainda estranhas; braços do Théo abraçando a mochila continuam esquisitos.
+- **Bug registrado:** legenda em y fixo sobre ação (#38) → faixa por plano.
