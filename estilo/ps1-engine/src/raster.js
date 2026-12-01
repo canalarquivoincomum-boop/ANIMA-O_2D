@@ -20,6 +20,11 @@ class Framebuffer {
   line(x0, y0, x1, y1, c) { x0 |= 0; y0 |= 0; x1 |= 0; y1 |= 0; const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1; let e = dx + dy; for (;;) { this.put5(x0, y0, c[0], c[1], c[2]); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } } }
   text(str, x, y, o = {}) { const s = o.scale || 1, c = o.color || [255, 255, 255], sh = o.shadow; str = String(str).toUpperCase(); const px = (xx, yy, col) => this.rect(xx, yy, s, s, col);
     for (const pass of (sh ? [1, 0] : [0])) { let cx = x; for (const ch of str) { const g = FONT[ch] || FONT[' ']; for (let r = 0; r < 7; r++) for (let q = 0; q < 5; q++) if (g[r][q] === '#') px(cx + q * s + (pass ? s : 0), y + r * s + (pass ? s : 0), pass ? sh : c); cx += 6 * s; } } }
+  // copia outro framebuffer (vizinho mais próximo) para o retângulo x,y,w,h
+  blitFB(src, x, y, w, h) { for (let j = 0; j < h; j++) { const sy = Math.floor(j * src.h / h), yy = y + j; if (yy < 0 || yy >= this.h) continue; for (let i = 0; i < w; i++) { const xx = x + i; if (xx < 0 || xx >= this.w) continue; const sx = Math.floor(i * src.w / w), si = (sy * src.w + sx) * 3, di = (yy * this.w + xx) * 3; this.data[di] = src.data[si]; this.data[di + 1] = src.data[si + 1]; this.data[di + 2] = src.data[si + 2]; } } }
+  letterbox(top, bottom = top) { for (let y = 0; y < top; y++) for (let x = 0; x < this.w; x++) { const i = (y * this.w + x) * 3; this.data[i] = this.data[i + 1] = this.data[i + 2] = 0; } for (let y = this.h - bottom; y < this.h; y++) for (let x = 0; x < this.w; x++) { const i = (y * this.w + x) * 3; this.data[i] = this.data[i + 1] = this.data[i + 2] = 0; } }
+  // mistura uma cor sobre o quadro todo (fade, flash, tinta)
+  wash(c, a) { if (a <= 0) return; for (let i = 0; i < this.w * this.h * 3; i += 3) { this.data[i] += (c[0] - this.data[i]) * a; this.data[i + 1] += (c[1] - this.data[i + 1]) * a; this.data[i + 2] += (c[2] - this.data[i + 2]) * a; } }
   textWidth(str, scale = 1) { return String(str).length * 6 * scale - scale; }
   // sprite 2D (HUD): copia textura (com alpha) em x,y com escala inteira
   blit(tex, x, y, scale = 1, tint) { for (let j = 0; j < tex.h * scale; j++) for (let i = 0; i < tex.w * scale; i++) { const k = ((Math.floor(j / scale)) * tex.w + Math.floor(i / scale)) * 4; if (tex.data[k + 3] === 0) continue; this.put5(x + i, y + j, tex.data[k] * (tint ? tint[0] : 1), tex.data[k + 1] * (tint ? tint[1] : 1), tex.data[k + 2] * (tint ? tint[2] : 1)); } }
@@ -46,7 +51,7 @@ function fillTri(fb, p, m) {
       if (tex) { const u = Math.floor(U[0] + U[1] * dx + U[2] * dy) & mx, v = Math.floor(V[0] + V[1] * dx + V[2] * dy) & my, k = (v * tw + u) * 4; if (cut && td[k + 3] === 0) continue; r = td[k]; g = td[k + 1]; b = td[k + 2]; } else { r = g = b = 128; }
       r *= (R[0] + R[1] * dx + R[2] * dy); g *= (G[0] + G[1] * dx + G[2] * dy); b *= (B[0] + B[1] * dx + B[2] * dy);
       if (fog) { const f = clamp(Fg[0] + Fg[1] * dx + Fg[2] * dy); r += (fog[0] - r) * f; g += (fog[1] - g) * f; b += (fog[2] - b) * f; }
-      if (alpha < 1) { r = r * alpha + data[idx] * (1 - alpha); g = g * alpha + data[idx + 1] * (1 - alpha); b = b * alpha + data[idx + 2] * (1 - alpha); }
+      if (m.blend === 'add') { r = r * alpha + data[idx]; g = g * alpha + data[idx + 1]; b = b * alpha + data[idx + 2]; } else if (alpha < 1) { r = r * alpha + data[idx] * (1 - alpha); g = g * alpha + data[idx + 1] * (1 - alpha); b = b * alpha + data[idx + 2] * (1 - alpha); }
       if (m.dither !== false) { const d = BAYER[(y & 3) * 4 + (x & 3)]; r += d; g += d; b += d; }
       r = r < 0 ? 0 : r > 255 ? 255 : r; g = g < 0 ? 0 : g > 255 ? 255 : g; b = b < 0 ? 0 : b > 255 ? 255 : b;
       const qr = (r | 0) >> 3, qg = (g | 0) >> 3, qb = (b | 0) >> 3; data[idx] = (qr << 3) | (qr >> 2); data[idx + 1] = (qg << 3) | (qg >> 2); data[idx + 2] = (qb << 3) | (qb >> 2);
