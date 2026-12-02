@@ -40,3 +40,6 @@ Os roteiros que prendem têm **sempre**: (1) regra **social** com vocabulário e
 
 ## Visual
 Mesma linguagem dos modelos (ilustração plana rica: contorno escuro, olhos grandes, cenário cheio de detalhe, um estilo só). Paleta: dia pêssego/creme/céu; noite índigo `#2B3566` com janelas amarelas `#FFD35A` (cena central); sépia em moldura arredondada para lembrança; sombra do personagem **desenhada como silhueta azul-noite com vida própria** (ponto de arte principal do ep. 1). Legenda branca, palavra falada em amarelo, baixo-centro. Proibidos: escala errada, cena parada, legenda cobrindo ação, mão acima do queixo, objeto flutuando, texto espelhado, revelar antes de o protagonista perceber.
+
+## Capa (cover) — zona segura medida no TikTok
+O seletor de capa do TikTok mostra só um recorte central de ~850×1225 px na tela (≈ **9:13**, razão 0,69): de uma arte 1080×1920 sobram ~1080×1556, **cortando ~182 px em cima e ~182 px embaixo** (e uma faixa esmaecida de ~57 px em cada ponta). O grid do perfil também recorta (≈3:4). **Regra:** todo texto e todo rosto da capa ficam entre **y = 260 e y = 1670** (1080×1920). Etiqueta/título a partir de y≈260; pés dos personagens até y≈1660. Fonte da capa: `producao/engine/capa_ep02.html`.
