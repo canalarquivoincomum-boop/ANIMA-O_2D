@@ -92,10 +92,31 @@
     "pai do Théo arrumou emprego em outra cidade: ele se muda dia 30",
     "Manu e Théo são melhores amigos; Théo é o único que nunca teve folha (até o gorro)"
    ]
+  },
+  {
+   "n": 4,
+   "titulo": "Trinta Tchaus",
+   "narradora": "Manu, 12 anos",
+   "regra": "quem vai embora sem dar tchau fica invisível (fantasma) pra quem ficou, até alguém responder o tchau",
+   "medidor": "opacidade do fantasma (some aos poucos)",
+   "plantio": [
+    "zelador sumiu e a vassoura varre sozinha",
+    "alguém responde presente na chamada mas ninguém vê",
+    "Théo olha a escola devagar 'como quem tira foto com os olhos'",
+    "papelzinho dobrado todo dia na carteira da Manu, guardado sem ler"
+   ],
+   "virada": "os 30 bilhetes eram 30 tchaus, um por dia, para o Théo nunca desaparecer; só faltava o tchau da Manu",
+   "final": "Agora foram trinta e um.",
+   "arquivo": "producao/cidade_esquisita/ep04/cidade_esquisita_ep04_trinta_tchaus_1080x1920.mp4",
+   "duracao_s": 87.6,
+   "cânone_novo": [
+    "Théo se mudou de ônibus; a Manu respondeu o tchau",
+    "a Manu guardou 30 bilhetes na mochila rosa"
+   ]
   }
  ],
  "estado_atual": {
-  "ultimo_episodio": 3,
+  "ultimo_episodio": 4,
   "proxima_regra": "banco em 00_conceito_e_formato.md",
   "fios_abertos": [
    "mapa fixo: praça, casa do vô Zeca (nº 7), padaria do seu Dito, escola",
