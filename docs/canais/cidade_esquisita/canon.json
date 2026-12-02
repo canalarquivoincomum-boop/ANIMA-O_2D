@@ -72,14 +72,35 @@
    ],
    "virada": "ele não sentia frio: segurava as borboletas dele",
    "final": "O Théo conseguiu por dois anos."
+  },
+  {
+   "n": 3,
+   "titulo": "Tô Bem",
+   "narradora": "Manu, 12 anos",
+   "regra": "toda vez que alguém diz 'tô bem' sem estar, nasce uma folha na cabeça dele",
+   "medidor": "quantidade de folhas (gorro de lã do Théo incha; coques da Manu escondem as dela)",
+   "plantio": [
+    "Théo é o único sem folha",
+    "Manu faz dois coques 'cada vez maiores'",
+    "Théo chega de gorro com 35 graus"
+   ],
+   "virada": "os coques da Manu nunca foram coques: eram as folhas dela; ela diz 'eu não tô bem' e a folha cai",
+   "final": "Hoje a gente tá meio bem.",
+   "arquivo": "producao/cidade_esquisita/ep03/cidade_esquisita_ep03_to_bem_1080x1920.mp4",
+   "duracao_s": 102.1,
+   "cânone_novo": [
+    "pai do Théo arrumou emprego em outra cidade: ele se muda dia 30",
+    "Manu e Théo são melhores amigos; Théo é o único que nunca teve folha (até o gorro)"
+   ]
   }
  ],
  "estado_atual": {
-  "ultimo_episodio": 2,
+  "ultimo_episodio": 3,
   "proxima_regra": "banco em 00_conceito_e_formato.md",
   "fios_abertos": [
    "mapa fixo: praça, casa do vô Zeca (nº 7), padaria do seu Dito, escola",
-   "Manu e Théo (colega de banco, casaco verde com estrela, borboletas azuis/amarelas): par recorrente; Dudu (grita), profa. de roxo, diretor"
+   "Manu e Théo (colega de banco, casaco verde com estrela, borboletas azuis/amarelas): par recorrente; Dudu (grita), profa. de roxo, diretor",
+   "Théo se muda dia 30 (ep.4 pode ser a despedida / carta / a regra nº 4)"
   ],
   "cameos_fixos": [
    "palhaço Pipo + grilo Roberto",

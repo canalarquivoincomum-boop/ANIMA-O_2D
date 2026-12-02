@@ -104,3 +104,11 @@ Cenários feitos de retângulos soltos sem medidas reais; **close-up feito aumen
 - **Verificado:** folhas de quadros de todos os 93 planos (meio de cada plano) revistas após o render final; QA 0 falhas, −14,5 LUFS, mediana 1,17 s; lint 0 avisos.
 - **Não verificado / ainda fraco:** tronco sempre frontal; gestos só conferidos em 1 quadro por plano (não no movimento); relógio — não achei qual estava errado; voz−trilha agora com pesos 0,27/0,25 (não re-medida em dB); bochechas "inflando" do Théo ainda estranhas; braços do Théo abraçando a mochila continuam esquisitos.
 - **Bug registrado:** legenda em y fixo sobre ação (#38) → faixa por plano.
+
+---
+# Ep.3 "Tô Bem" — retrospectiva (honesta)
+**Entrega:** `producao/cidade_esquisita/ep03/cidade_esquisita_ep03_to_bem_1080x1920.mp4` — 102,1 s, 79 planos, mediana 1,27 s, −14,7 LUFS, QA 0 falhas, lint 0 avisos. Voz Nandinha (1 geração, 1.588 créditos; conta ~7,7k/10k no mês).
+**Aplicado do backlog/aprendizado do ep.2:** gestos por emoção (kit_ce11) em todos; legenda por plano (`cap_bands.py`: 850×42, 880×27, 825×8, 800×2); zona segura de capa/banner; lint antes do render; efeitos presos à cabeça via `hatFn` (kit_ce12) para nada flutuar.
+**Novo:** `kit_ce12.js` — folhas que nascem, gorro que incha/rasga, bonsai, chapéu, coques maiores com folhas, chuva de folhas, bolo, tesoura; balões de fala posicionados pela câmera (`bub`); `hfx` por item.
+**Erros do caminho (e correção):** tesoura solta no ar (objeto flutuando) → refeita presa à mão da Manu; mão cobrindo o olho ao "coçar o coque" (alcance do braço não chega ao coque) → mão na lateral da cabeça; Théo com a mão errada ao "dar a mão" (espelhamento) → hR com flip; lint de borda/sobreposição corrigido antes do render.
+**Não verificado / ainda fraco:** tronco continua frontal; "dar a mão" no banco ficou pouco legível (mãos próximas, não claramente unidas); só 1 quadro por plano revisado; sem teste de retenção real; sons novos (farfalhar, estalo do gorro, tesoura) não ouvidos por mim — só medidos (loudness/picos).
