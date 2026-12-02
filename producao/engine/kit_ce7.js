@@ -150,7 +150,7 @@
       if (dy < 36 * Math.max(a.u, b.u) && dx < 0.86 * (wa + wb)) W.push(`${id}: ${a.c}/${b.c} sobrepostos (dx=${dx | 0}, mesmo plano)`); else if (covered) W.push(`${id}: ${back.c} tem o rosto coberto por ${front.c}`); }
     R_.forEach(r => { const hs = [288 + (r.x - cv.tx) * cv.z, cv.ay + (r.y - 208 * r.u - cv.ty) * cv.z]; const top = cv.ay + (r.y - 268 * r.u - cv.ty) * cv.z;
       if (!cv.ins && hs[0] > -20 && hs[0] < 596 && top < -6) W.push(`${id}: cabeça de ${r.c} cortada no topo (${top | 0})`); if (hs[0] > -20 && hs[0] < 596 && hs[1] > 700 && hs[1] < 1030) W.push(`${id}: rosto de ${r.c} na zona da legenda (y=${hs[1] | 0})`); });
-    R_.forEach(r => { if (r.walking || r.group || /^x\d$/.test(r.c)) return; const sx = 288 + (r.x - cv.tx) * cv.z, hw = 52 * r.u * cv.z; if (sx < 0.45 * hw || sx > 576 - 0.45 * hw) W.push(`${id}: ${r.c} cortado(a) na borda lateral (x=${sx | 0})`); });
+    R_.forEach(r => { if (r.walking || r.group || /^[xy]\d+$/.test(r.c)) return; const sx = 288 + (r.x - cv.tx) * cv.z, hw = 52 * r.u * cv.z; if (sx < 0.45 * hw || sx > 576 - 0.45 * hw) W.push(`${id}: ${r.c} cortado(a) na borda lateral (x=${sx | 0})`); });
     return W; };
   G.CE = CE;
 })(window);

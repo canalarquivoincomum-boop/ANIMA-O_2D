@@ -12,7 +12,7 @@
   // plano = cenário + itens (ordenados por y) + câmera + efeitos {back, front} + HUD (tela)
   const S = (scn, items, cam, fx, o = {}) => (t, lt) => { const d = G.__D, t0 = t - lt; CE.REG = []; CE.SCNNOW = scn; CE.LTNOW = lt; CE.TNOW = t; const cmv = typeof cam === 'function' ? cam(t, lt, d) : cam;
     let arr = (typeof items === 'function' ? items(t, lt, d) : items).filter(Boolean);
-    if ((scn === 'corredor' || scn === 'patio') && cmv.z0 <= 1.3 && !o.noExtras) arr = arr.concat(CE.extras(scn, t, scn === 'patio' ? 4 : 3, G.__ID ? G.__ID.charCodeAt(1) * 7 + G.__ID.charCodeAt(2) : 3, arr).map((e, i) => Object.assign(e, { hfx: { leaves: { n: (o.exn || [0, 0, 0, 0, 0, 0])[i % 6], g: 1 } } })));
+    if ((scn === 'corredor' || scn === 'patio' || scn === 'rua') && cmv.z0 <= 1.3 && !o.noExtras) arr = arr.concat(CE.extras(scn, t, scn === 'patio' ? 4 : 3, G.__ID ? G.__ID.charCodeAt(1) * 7 + G.__ID.charCodeAt(2) : 3, arr).map((e, i) => Object.assign(e, { hfx: { leaves: { n: (o.exn || [0, 0, 0, 0, 0, 0])[i % 6], g: 1 } } })));
     arr = arr.sort((a, b) => a.y - b.y);
     const bg = CE.SCN[scn](t, o.bgo ? o.bgo(t, lt) : {}); let fg = arr.map(i => i.prop ? i.prop : CE.item(i, t)).join('');
     let cm = typeof cam === 'function' ? cam(t, lt, d) : cam; { const hh = (G.__ID || 'x').split('').reduce((a, ch) => a * 31 + ch.charCodeAt(0) >>> 0, 7); if (!cm.rot && cm.z0 >= 1.9 && hh % 3 === 0) cm = Object.assign({}, cm, { rot: hh % 2 ? 1.3 : -1.3 }); if (cm.z1 > cm.z0 && cm.z0 >= 1.3 && cm.z0 < 1.9 && hh % 4 === 1) cm = Object.assign({}, cm, { z0: cm.z1, z1: cm.z0 }); } const x = fx ? fx(t, lt, d, t0) : {};
@@ -28,12 +28,12 @@
   const walkTo = (c, lt, t0, x0, x1, dur, y, o = {}) => { const u = u_(c, y), w = CE.walkX(lt, t0, x0, x1, dur, u); return it(c, w.x, y, Object.assign({ walk: w.walk, flip: w.flip }, o)); };
   // auxiliares de cena
   const POSTURE = { stand: undefined };
-  const corridorBack = (extra = []) => [it('x1', 56, 640, { expr: 'smile' }), it('x3', 520, 660, { flip: -1, expr: 'neutral' })].concat(extra);
+  const corridorBack = (extra = []) => [it('y7', 56, 640, { expr: 'smile' }), it('y19', 520, 660, { flip: -1, expr: 'neutral' })].concat(extra);
 
   const TH = (extra = {}) => Object.assign({ seat: 'bench', flip: -1 }, extra);
   const zipSlit = (open) => open <= 0 ? '' : `<g><path d="M-3,-134 L3,-134 L${f(2 + 7 * open)},${f(-134 + 70 * open)} L${f(-2 - 7 * open)},${f(-134 + 70 * open)}Z" fill="#1d2a14" stroke="${NAVY}" stroke-width="2"/><rect x="-11" y="${f(-142 + 70 * open)}" width="22" height="32" rx="6" fill="#e8c85a" stroke="${NAVY}" stroke-width="3"/></g>`;
-  const backRows = (t, ex = {}) => [it('x1', 170, 700, { seat: 'deskB', back: true }), it('x4', 300, 700, { seat: 'deskB', back: true }), it('dudu', 430, 700, { seat: 'deskB', back: true }), it('x3', 235, 840, { seat: 'deskB', back: true }), it('x2', 365, 840, { seat: 'deskB', back: true })];
-  const classRows = (t, ex = {}) => [it('x1', 190, 650, { seat: 'desk', expr: ex.e1 || 'neutral' }), it('x4', 330, 650, { seat: 'desk', expr: ex.e4 || 'smile' }), it('dudu', 470, 650, { seat: 'desk', expr: ex.ed || 'neutral' })].concat(ex.r2 ? [it('x3', 260, 800, { seat: 'desk', expr: ex.e3 || 'smile' }), it('x2', 410, 800, { seat: 'desk', expr: ex.e2 || 'neutral' })] : []);
+  const backRows = (t, ex = {}) => [it('y2', 170, 700, { seat: 'deskB', back: true }), it('y9', 300, 700, { seat: 'deskB', back: true }), it('dudu', 430, 700, { seat: 'deskB', back: true }), it('y21', 235, 840, { seat: 'deskB', back: true }), it('y30', 365, 840, { seat: 'deskB', back: true })];
+  const classRows = (t, ex = {}) => [it('y5', 190, 650, { seat: 'desk', expr: ex.e1 || 'neutral' }), it('y16', 330, 650, { seat: 'desk', expr: ex.e4 || 'smile' }), it('dudu', 470, 650, { seat: 'desk', expr: ex.ed || 'neutral' })].concat(ex.r2 ? [it('y27', 260, 800, { seat: 'desk', expr: ex.e3 || 'smile' }), it('y33', 410, 800, { seat: 'desk', expr: ex.e2 || 'neutral' })] : []);
   const duoSeat = (t, ex = {}) => [it('manu', 190, 880, Object.assign({ seat: 'desk', nb: 1 }, ex.m)), it('theo', 396, 880, Object.assign({ seat: 'desk', flip: -1 }, ex.t))];  // ======================= helpers ep.3 =======================
   const LV = (n, g = 1) => ({ leaves: { n, g } }), grow = (a, b, d = 0.8) => lt => lerp(a, b, E.out(clamp(lt / d)));
   const BEAN = (b, o = {}) => ({ beanie: Object.assign({ bulge: b }, o) });
@@ -112,7 +112,7 @@
   ], [1.3, 1.3, 1.2]);
   addLine('L12', [
     S('rua', (t, lt) => [walkTo('manu', lt, 0, 100, 420, 1.8, 900, { expr: 'worry' }), road(300 + 100 * lt, 700 - 85 * lt, BUS_K(700 - 85 * lt) * (1 - 0.3 * lt / 1.2))], W_(1.0, 1.06), (t, lt) => ({}), { whip: 0.1 }),
-    S('rua', (t, lt) => [road(288, 700 - 70 * lt, BUS_K(700) * (1 - 0.25 * lt))], M_([288, 640], 1.3, 1.45), (t, lt) => ({ front: CE.puff ? '' : '' })),
+    S('rua', (t, lt) => [road(288, 700 - 70 * lt, BUS_K(700) * (1 - 0.25 * lt))], M_([288, 640], 1.3, 1.45), (t, lt) => ({}), { noExtras: true }),
     S('rua', [it('manu', 288, 1000, { expr: 'sad', pz: { lean: 5, headDown: 5 } })], C_(face('manu', 288, 1000), 1.9, 2.0), (t, lt) => ({ front: CE.sweat(340, 560, t, 0) }))
   ], [1.3, 1.3, 1.1]);
   addLine('L13', [
