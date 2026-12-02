@@ -43,3 +43,7 @@ Mesma linguagem dos modelos (ilustração plana rica: contorno escuro, olhos gra
 
 ## Capa (cover) — zona segura medida no TikTok
 O seletor de capa do TikTok mostra só um recorte central de ~850×1225 px na tela (≈ **9:13**, razão 0,69): de uma arte 1080×1920 sobram ~1080×1556, **cortando ~182 px em cima e ~182 px embaixo** (e uma faixa esmaecida de ~57 px em cada ponta). O grid do perfil também recorta (≈3:4). **Regra:** todo texto e todo rosto da capa ficam entre **y = 260 e y = 1670** (1080×1920). Etiqueta/título a partir de y≈260; pés dos personagens até y≈1660. Fonte da capa: `producao/engine/capa_ep02.html`.
+
+## Banner do YouTube (2560×1440) — zonas medidas no editor
+- **TV:** 2560×1440 inteiro. **Computador:** faixa 2560×423. **Todos os dispositivos (celular):** 1546×423, centralizada → **x 507–2053, y 508–931**.
+- **Regra:** título, tagline e rostos ficam em x 507–2053 / y 508–931 (o título em **uma região de 2 linhas pequenas**, não maior que ~250 px de altura). O resto (céu, praça, bancos, flores, borboletas) só preenche a tela da TV. Fonte: `producao/engine/banner_ce.html`.
