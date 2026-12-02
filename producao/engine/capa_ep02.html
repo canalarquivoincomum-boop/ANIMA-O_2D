@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style>
+<script>const SQ='c4';['lib','smooth','ch','sets','world','sets3','ui3','data_s'+SQ,'kit','kit_ce','kit_ce2','kit_ce3','kit_ce4','kit_ce5','kit_ce6','kit_ce7','kit_ce8','kit_ce9','kit_ce10','kit_ce11'].forEach(n=>document.write('<script src="'+n+'.js"><\/script>'));</script></head>
+<body><div id="r"></div><script>
+const CE=window.CE, f=L.f; CE.GEST_ON=false; CE.LTNOW=9;
+const bfl=(list,t)=>list.map((b,i)=>CE.bf(b[0],b[1],b[2],t,i+1,b[3],{rot:b[4]||0})).join('');
+function render(){ const t=1.4; let s='';
+ s+=`<defs><radialGradient id="vg" cx="50%" cy="50%" r="75%"><stop offset=".5" stop-color="#3a1a4a" stop-opacity="0"/><stop offset="1" stop-color="#3a1a4a" stop-opacity=".5"/></radialGradient><radialGradient id="hg" cx="50%" cy="46%" r="40%"><stop offset="0" stop-color="#fff3d0" stop-opacity=".85"/><stop offset="1" stop-color="#fff3d0" stop-opacity="0"/></radialGradient><linearGradient id="tp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a5a" stop-opacity=".6"/><stop offset=".75" stop-color="#3a1a5a" stop-opacity=".42"/><stop offset="1" stop-color="#3a1a5a" stop-opacity="0"/></linearGradient><linearGradient id="bt" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3a1a4a" stop-opacity=".5"/><stop offset=".4" stop-color="#3a1a4a" stop-opacity="0"/></linearGradient>
+ <filter id="sticker" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="9" result="d"/><feFlood flood-color="#fff7e2"/><feComposite in2="d" operator="in" result="o"/><feGaussianBlur in="d" stdDeviation="14" result="g"/><feFlood flood-color="#3a1a4a" flood-opacity=".55"/><feComposite in2="g" operator="in" result="sh"/><feOffset in="sh" dy="12" result="sho"/><feMerge><feMergeNode in="sho"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="bl"><feGaussianBlur stdDeviation="5"/></filter></defs>`;
+ // pátio da escola (mesmo cenário do vídeo) ampliado para 1080x1920 + graduação de luz
+ s+=`<g transform="scale(1.875)">${CE.SCN.patio(t,{})}${CE.grade('patio',t)}</g>`;
+ s+=`<rect width="1080" height="1920" fill="url(#hg)"/><rect width="1080" height="820" fill="url(#tp)"/>`;
+ // coração de borboletas
+ const hp=[],cols=['rosa','rosa','lilas','azul','amarela','azul']; const N=30;
+ for(let i=0;i<N;i++){const a=i/N*Math.PI*2,x=16*Math.pow(Math.sin(a),3),y=13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a);
+   const k=i<N/2?'rosa':'azul'; hp.push([540+x*15.5,915-y*15.5,2.3+((i*7)%4)/6,(i%5===0)?'amarela':k,(i*29)%60-30]);}
+ s+=`<g filter="url(#glow)">`+bfl(hp,t)+`</g>`+`<g filter="url(#bl)" opacity=".85">`+bfl([[120,820,2.6,'rosa',-20],[960,860,2.6,'azul',20],[80,1140,2.2,'amarela',10],[1000,1150,2.4,'lilas',-14],[200,640,1.8,'azul',16],[880,620,1.8,'rosa',-16]],t)+`</g>`;
+ // personagens
+ s+=`<ellipse cx="290" cy="1780" rx="170" ry="26" fill="#3a1a4a" opacity=".45"/><ellipse cx="800" cy="1780" rx="180" ry="26" fill="#3a1a4a" opacity=".45"/>`;
+ s+=`<g filter="url(#sticker)">`+CE.P('manu',290,1770,2.4,t,{pose:'stand',expr:{arc:0,lid:0.15,mc:1,mw:16,blush:0.9,browY:-6,browA:6},pz:{hL:[-12,-116],hR:[12,-120],gL:'fist',gR:'fist',headTilt:6},look:[760,1250],light:{ox:-0.9,oy:-0.7,rim:'#fff3c8'},idle:0})+`</g>`;
+ s+=`<g filter="url(#sticker)">`+CE.P('theo',800,1770,2.4,t,{pose:'stand',expr:'sheepish',pz:{hR:[14,-96],hL:[-16,-98],gR:'mitt',headTilt:6},flip:-1,look:[330,1250],light:{ox:-0.9,oy:-0.7,rim:'#fff3c8'},idle:0})+`</g>`;
+ s+=bfl([[500,1250,2.4,'rosa',14],[110,1300,2.2,'rosa',-12],[980,1290,2.4,'azul',16],[640,1230,2.0,'amarela',-10]],t+0.3);
+ s+=`<rect width="1080" height="1920" fill="url(#bt)"/><rect width="1080" height="1920" fill="url(#vg)"/>`;
+ // título
+ const T=(txt,x,y,sz,fill,sw=24)=>{let o='';for(let d=12;d>0;d-=2)o+=`<text x="${x+d*0.5}" y="${y+d}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${sz}" fill="#2a0f44" stroke="#2a0f44" stroke-width="${sw}" stroke-linejoin="round">${txt}</text>`;return o+`<text x="${x}" y="${y}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${sz}" fill="${fill}" stroke="#4a1a6a" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke">${txt}</text>`};
+ s+=`<rect x="300" y="170" width="480" height="76" rx="38" fill="#ff7aa8" stroke="#4a1a6a" stroke-width="6"/><text x="540" y="224" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="#fff">CRUSH DA ESCOLA</text>`;
+ s+=T('NESTA CIDADE,',540,380,82,'#fff7e0',22)+T('QUEM GOSTA',540,520,134,'#ffd35a',26)+T('SOLTA BORBOLETAS',540,636,88,'#ff9ac0',22);
+ document.getElementById('r').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${s}</svg>`; }
+</script></body></html>
