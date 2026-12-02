@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style>
+<script>const SQ='c6';['lib','smooth','ch','sets','world','sets3','ui3','data_sc5','kit','kit_ce','kit_ce2','kit_ce3','kit_ce4','kit_ce5','kit_ce6','kit_ce7','kit_ce8','kit_ce9','kit_ce10','kit_ce11','kit_ce12','kit_ce13'].forEach(n=>document.write('<script src="'+n+'.js"><\/script>'));</script></head>
+<body><div id="r"></div><script>
+const CE=window.CE, f=L.f; CE.GEST_ON=false; CE.LTNOW=9;
+const bfl=(list,t)=>list.map((b,i)=>CE.bf(b[0],b[1],b[2],t,i+1,b[3],{rot:b[4]||0})).join('');
+function render(){ const t=1.4; let s='';
+ s+=`<defs><radialGradient id="vg" cx="50%" cy="50%" r="75%"><stop offset=".5" stop-color="#3a1a4a" stop-opacity="0"/><stop offset="1" stop-color="#3a1a4a" stop-opacity=".5"/></radialGradient><radialGradient id="hg" cx="50%" cy="46%" r="40%"><stop offset="0" stop-color="#fff3d0" stop-opacity=".85"/><stop offset="1" stop-color="#fff3d0" stop-opacity="0"/></radialGradient><linearGradient id="tp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a5a" stop-opacity=".6"/><stop offset=".75" stop-color="#3a1a5a" stop-opacity=".42"/><stop offset="1" stop-color="#3a1a5a" stop-opacity="0"/></linearGradient><linearGradient id="bt" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3a1a4a" stop-opacity=".5"/><stop offset=".4" stop-color="#3a1a4a" stop-opacity="0"/></linearGradient>
+ <filter id="sticker" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="9" result="d"/><feFlood flood-color="#fff7e2"/><feComposite in2="d" operator="in" result="o"/><feGaussianBlur in="d" stdDeviation="14" result="g"/><feFlood flood-color="#3a1a4a" flood-opacity=".55"/><feComposite in2="g" operator="in" result="sh"/><feOffset in="sh" dy="12" result="sho"/><feMerge><feMergeNode in="sho"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="bl"><feGaussianBlur stdDeviation="5"/></filter></defs>`;
+ // pátio da escola (mesmo cenário do vídeo) ampliado para 1080x1920 + graduação de luz
+ s+=`<g transform="scale(1.875)">${CE.SCN.patio(t,{})}${CE.grade('patio',t)}</g>`;
+ s+=`<rect width="1080" height="1920" fill="url(#hg)"/><rect width="1080" height="900" fill="url(#tp)"/>`;
+
+ // folhas caindo (fundo) e balão
+ const LF=['#5fae4a','#7cc45a','#4a9a44','#8ed05e']; let lv=''; for(let i=0;i<22;i++){ const x=(i*163+40)%1040+20, y=(i*211+330)%1250+330; if(y<760) continue; lv+=`<g opacity="${i%3?0.9:0.55}" ${i%4===0?'filter="url(#bl)"':''}>${CE.leaf(x,y,(i*53)%360,1.1+(i%3)*0.35,LF[i%4])}</g>`; }
+ s+=lv;
+ s+=`<ellipse cx="290" cy="1668" rx="170" ry="26" fill="#3a1a4a" opacity=".45"/><ellipse cx="800" cy="1668" rx="180" ry="26" fill="#3a1a4a" opacity=".45"/>`;
+ const FORCED={mc:1,mw:20,lid:0.1,browA:12,browY:-6,blush:0.2,mo:0.1};
+ s+=`<g filter="url(#sticker)">`+CE.item({c:'manu',x:290,y:1650,k:2.35/ (CE.U(1650)*CE.HT.manu),expr:FORCED,hfx:{buns:{k:1.3,leaves:1.3}},still:1,noShadow:1,pz:{hL:[-12,-116],hR:[12,-120],gL:'fist',gR:'fist',headTilt:4},look:[760,1250],idle:0},1.0)+`</g>`;
+ s+=`<g filter="url(#sticker)">`+CE.item({c:'theo',x:800,y:1650,k:2.35/ (CE.U(1650)*CE.HT.theo),flip:-1,expr:FORCED,hfx:{beanie:{bulge:0.95}},still:1,noShadow:1,pz:{hL:[-16,-98],hR:[16,-98],headTilt:-3},look:[330,1250],idle:0},1.0)+`</g>`;
+ // balões "Tô bem!"
+ const bub=(x,y,t,tx)=>`<g transform="translate(${x},${y})"><rect x="-150" y="-52" width="300" height="104" rx="52" fill="#fffdf4" stroke="#1f2a44" stroke-width="7"/><path d="M${tx-22},46 L${tx+8},104 L${tx+26},46Z" fill="#fffdf4" stroke="#1f2a44" stroke-width="7"/><path d="M${tx-18},48 H${tx+22}" stroke="#fffdf4" stroke-width="10"/><text y="22" text-anchor="middle" font-family="Inter" font-weight="900" font-size="64" fill="#1f2a44">${t}</text></g>`;
+ s+=bub(270,830,'Tô bem!',-30)+bub(820,780,'Tô bem!',20);
+ s+=`<rect width="1080" height="1920" fill="url(#bt)"/><rect width="1080" height="1920" fill="url(#vg)"/>`;
+ // título
+ const T=(txt,x,y,sz,fill,sw=24)=>{let o='';for(let d=12;d>0;d-=2)o+=`<text x="${x+d*0.5}" y="${y+d}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${sz}" fill="#2a0f44" stroke="#2a0f44" stroke-width="${sw}" stroke-linejoin="round">${txt}</text>`;return o+`<text x="${x}" y="${y}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${sz}" fill="${fill}" stroke="#4a1a6a" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke">${txt}</text>`};
+ s+=`<rect x="340" y="262" width="400" height="76" rx="38" fill="#6ab04a" stroke="#4a1a6a" stroke-width="6"/><text x="540" y="316" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="#fff">NOVA REGRA</text>`;
+ s+=T('NESTA CIDADE,',540,460,76,'#fff7e0',20)+T('TÔ BEM',540,590,150,'#ffd35a',26)+T('VIRA FOLHA',540,690,96,'#9be36a',22);
+ document.getElementById('r').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${s}</svg>`; }
+</script></body></html>

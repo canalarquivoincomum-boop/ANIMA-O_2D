@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script>const SQ='c6';['lib','smooth','ch','sets','world','sets3','ui3','data_sc5','kit','kit_ce','kit_ce2','kit_ce3','kit_ce4','kit_ce5','kit_ce6','kit_ce7','kit_ce8','kit_ce9','kit_ce10','kit_ce11','kit_ce12','kit_ce13'].forEach(n=>document.write('<script src="./'+n+'.js"><\/script>'));</script></head><body style="margin:0"><div id="r"></div><script>
+const CE=window.CE; CE.GEST_ON=false; CE.LTNOW=9; CE.SCNNOW='patio'; CE.REG=[];
+function render(){ const names=['x2','manu','bia','dudu','x1','theo','leo','x3','profa','diretor']; const Y=640; let s='<rect width="1500" height="700" fill="#f3e6cf"/>';
+ const base=Y; // linhas-guia de altura (em pixels do mundo) a cada 50
+ for(let h=0;h<=300;h+=25){ s+=`<path d="M0,${base-h} H1500" stroke="#8a6a58" stroke-width="1" opacity=".5"/><text x="4" y="${base-h-3}" font-size="14" fill="#6a4a3a">${h}</text>`; }
+ const rows=[]; names.forEach((c,i)=>{ const x=90+i*140; s+=CE.item({c,x,y:Y,still:1,expr:'neutral',noShadow:1,pz:{hL:[-30,-86],hR:[30,-86]}},1.0); const u=CE.U(Y)*(CE.HT[c]||1); s+=`<text x="${x}" y="${Y+26}" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2a44">${c}</text>`;});
+ document.getElementById('r').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="350" viewBox="0 330 1500 350">'+s+'</svg>'; }
+</script></body></html>
