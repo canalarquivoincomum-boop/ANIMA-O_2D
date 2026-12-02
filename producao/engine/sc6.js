@@ -52,13 +52,13 @@
   const BUS_K = y => CE.U(y) * 3.0;
   // ======================= L01–L04: GANCHO — a regra =======================
   addLine('L01', [
-    S('rua', (t, lt) => [it('x5', 330 + 40 * lt, 900, { flip: 1, expr: 'neutral', walk: { ph: lt * 1.1, amp: 0.8 }, ghost: GH(1, 0.12, 1.1, 0.4) }), it('x1', 190, 880, { expr: 'sheepish', look: [420, 840] })], W_(1.0, 1.06), (t, lt) => ({}), { whip: 0.1 }),
-    S('rua', [it('x1', 288, 1000, { expr: 'worry', look: [420, 760] })], C_(face('x1', 288, 1000), 1.8, 1.95), (t, lt) => ({ hud: CE.pop(462, 250, 'sumiu', lt, 0.2, { hold: 2, fs: 28, x: 430 }) })),
-    S('rua', [it('x5', 288, 960, { expr: 'neutral', ghost: 0.14 })], M_(face('x5', 288, 960), 1.6, 1.7), (t, lt) => ({ front: CE.spark(380, 560, 1.2, t, 0), hud: CE.pop(462, 250, 'invisível', lt, 0.1, { hold: 2, fs: 26, x: 420 }) }))
-  ], [1.4, 1.3, 1.3]);
+    S('rua', (t, lt) => [it('x1', 120, 940, { expr: 'happy', look: [330, 880], talk: true }), it('x5', 230 + 95 * lt, 900, { back: true, walk: { ph: lt * 1.3, amp: 0.9 }, ghost: GH(1, 0.0, 0.55, 0.55) })], W_(1.0, 1.08), (t, lt) => ({ hud: hudj(bub(120, 940 - 270 * u_('x1', 940), 'Até amanhã!', 0.1, { fs: 28 })) }), { whip: 0.1 }),
+    S('rua', [it('x1', 288, 1000, { expr: SHK, look: [470, 900] })], C_(face('x1', 288, 1000), 1.9, 2.15), (t, lt) => ({ front: CE.spark(380, 520, 1.4, t, 0), hud: CE.pop(462, 250, '?', lt, 0.15, { fs: 70, hold: 2, x: 430 }) })),
+    S('rua', [it('x1', 130, 940, { expr: 'worry', look: [300, 880] }), it('x5', 400, 940, { flip: -1, expr: 'sad', ghost: 0.4, pz: { hR: [48, -176], gR: 'open' }, look: [140, 880] })], M_([288, 700], 1.35, 1.5), (t, lt) => ({ hud: CE.pop(462, 250, 'sumiu', lt, 0.4, { hold: 2, fs: 28, x: 430 }) }))
+  ], [1.4, 1.1, 1.5]);
   addLine('L02', [
-    S('rua', [it('x1', 170, 900, { expr: 'happy', talk: true, pz: CE.G.cheer(0, 0), look: [420, 850] }), it('x5', 400, 900, { flip: -1, expr: 'shock', ghost: GH(0.14, 1.0, 0.6, 0.35), look: [170, 850] })], W_(1.0, 1.06), (t, lt) => ({ front: CE.spark(400, 640, 1.4, t, 0), hud: hudj(bub(170, 900 - 270 * u_('x1', 900), 'Tchau!', 0.05)) })),
-    S('rua', [it('x5', 288, 1000, { expr: 'happy', ghost: 1 })], C_(face('x5', 288, 1000), 1.9, 2.05), (t, lt) => ({ front: CE.spark(380, 540, 1.3, t, 1) }))
+    S('rua', [it('x1', 170, 920, { expr: 'happy', talk: true, pz: CE.G.cheer(0, 0), look: [410, 880] }), it('x5', 410, 920, { flip: -1, expr: 'shock', ghost: GH(0.35, 1.0, 0.5, 0.45), look: [170, 880] })], W_(1.0, 1.1), (t, lt) => ({ front: CE.spark(410, 640, 1.6, t, 0) + CE.spark(300, 600, 1.2, t, 1), hud: hudj(bub(170, 920 - 270 * u_('x1', 920), 'TCHAU!', 0.05, { fs: 34, col: '#c9473b' })) })),
+    S('rua', [it('x5', 288, 1000, { expr: 'happy', ghost: 1 })], C_(face('x5', 288, 1000), 1.9, 2.05), (t, lt) => ({ front: CE.spark(380, 540, 1.3, t, 1) + CE.spark(200, 600, 1.0, t, 2) }))
   ], [1.3, 1.1]);
   addLine('L03', [
     S('patio', (t, lt) => [{ prop: CE.f_broom(288, 940, u_('x1', 940) * 1.15, t), y: 941 }], W_(1.0, 1.06), (t, lt) => ({}), { whip: 0.1 }),
@@ -126,10 +126,11 @@
     S('rua', (t, lt) => [CE.benchP(930), it('manu', 288, 930, { seat: 'bench', bx: 288, expr: SHK })], M_([288, 900], 1.5, 1.6), (t, lt) => ({ front: CE.notesFall(lt, 18, { x0: 120, w: 340, top: 500, h: 500, spread: 0.5 }) })),
     S('rua', [], M_([288, 900], 1.7, 1.85), (t, lt) => ({ front: [...Array(14)].map((_, i) => `<g>${''}</g>`).join('') + CE.notesFall(lt + 3, 24, { x0: 90, w: 400, top: 700, h: 220, spread: 0.01 }), hud: CE.pop(288, 250, (() => '30 → 1')(), lt, 0.2, { fs: 40, hold: 3, x: 288 }) }))
   ], [1.4, 1.4, 1.4]);
+  const SEPIA = `<rect width="576" height="1024" fill="#c9a060" opacity=".22" style="mix-blend-mode:multiply"/><rect width="576" height="1024" fill="#ffe9b8" opacity=".08"/>`;
   addLine('L15', [
-    S('rua', [it('manu', 288, 1010, { expr: 'sad', pz: { headDown: 6 } })], C_(face('manu', 288, 1010), 1.7, 1.8), (t, lt) => ({ hud: NOTE(['tchau pelo', 'recreio.'], 30) })),
-    S('rua', [it('manu', 288, 1010, { expr: 'sad', pz: { headDown: 6 } })], C_(face('manu', 288, 1010), 1.7, 1.8), (t, lt) => ({ hud: NOTE(['tchau pelo', 'banco.'], 19) })),
-    S('rua', [it('manu', 288, 1010, { expr: 'warm', hfx: { buns: { k: 1.0 } }, pz: { headDown: 6 } })], C_(face('manu', 288, 1010), 1.7, 1.8), (t, lt) => ({ hud: NOTE(['tchau pelos', 'coques.'], 7) }))
+    S('salaR', (t, lt) => duoSeat(null, { m: { expr: 'smile', look: [200, 840] }, t: { expr: 'warm', look: [190, 860], pz: { hL: [-70, -74 + 8 * Math.sin(lt * 6)], gL: 'pinch' } } }).concat([{ prop: CE.noteSvg(220, 880 - 66 * CE.U(880), CE.U(880) * 1.4, -6, ''), y: 886 }]), M_([300, 780], 1.5, 1.65), (t, lt) => ({ front: SEPIA, hud: hudj(NOTE(['tchau pelo', 'recreio.'], 30, 0.25)) })),
+    S('patio', (t, lt) => bench2(t, { mx: 212, tx: 368, m: { expr: 'smile', look: [300, 860] }, t: { expr: 'warm', look: [212, 860], pz: { hL: [-62, -84], gL: 'pinch' } } }), M_([288, 800], 1.5, 1.6), (t, lt) => ({ front: SEPIA, hud: hudj(NOTE(['tchau pelo', 'banco.'], 19, 0.25)) })),
+    S('corredor', (t, lt) => [it('manu', 160, 920, { expr: 'happy', hfx: { buns: { k: 1.0 } }, look: [420, 760], flip: 1 }), it('theo', 430, 900, { flip: -1, expr: 'warm', look: [170, 780] })], M_([288, 700], 1.45, 1.55), (t, lt) => ({ front: SEPIA, hud: hudj(NOTE(['tchau pelos', 'coques.'], 7, 0.25)) }))
   ], [1.0, 1.0, 1.1]);
   addLine('L16', [
     S('rua', [it('manu', 288, 1010, { expr: 'realize', look: [288, 700] })], C_(face('manu', 288, 1010), 1.9, 2.05), (t, lt) => ({})),
