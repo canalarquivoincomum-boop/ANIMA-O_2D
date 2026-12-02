@@ -39,3 +39,6 @@
 - **Uma linguagem visual só** (traço plano do rig + cenários cheios de detalhe) rendeu uma 1ª folha de contato consistente em poucas horas; câmera 3D/bloom/arte pontual foram o que quebrou o Luffy.
 - **Escala:** planos abertos com personagem a 1,3–1,5 mostram o cenário; closes a 3+ só em momentos de emoção.
 - **Honestidade:** o *push-in* de 5%/s é medido nos modelos; a eficácia sobre retenção **não** foi medida (sem dados de audiência).
+
+## 02/12/2026 — Cidade Esquisita: protagonista definida
+Feedback do usuário no ep.2 v5: "nossa protagonista deve ser a Manu, gostei muito da voz, a animação tá muito legal". Aprendizado: o que funcionou foi o conjunto (narradora criança expressiva + gestos por emoção + cenários com perspectiva + legenda posicionada por plano). Registrado em `canon.json` (`protagonista`). Pendências conhecidas seguem (tronco frontal, relógio, bochechas do Théo).

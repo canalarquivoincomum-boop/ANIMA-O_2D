@@ -1,90 +1,107 @@
 {
-  "canal": "Cidade Esquisita",
-  "versao": 1,
-  "premissa": "Cidade com uma regra surreal por episódio, contada em 1ª pessoa por uma criança que mora nela. Molde dos 14 modelos: regra (gancho) → exemplos visuais → ferida pessoal → problema → 3 tentativas → virada que reinterpreta → ação pequena → frase final curta.",
-  "regras_lint": {
-    "max_palavras": 345,
-    "palavras_por_segundo": 2.95,
-    "frases_proibidas": [
-      "inscreva-se",
-      "se inscreva",
-      "deixe seu like",
-      "deixe o seu like",
-      "ative o sininho",
-      "compartilhe este vídeo",
-      "a moral",
-      "aprendi que",
-      "a lição",
-      "senti tristeza"
-    ],
-    "gancho_regex_nas_3_primeiras_linhas": "\\bNesta cidade\\b|\\bNa minha cidade\\b",
-    "assinatura": {
-      "regra_do_mundo": "\\bNesta cidade\\b|\\bNa minha cidade\\b",
-      "narrador_1a_pessoa": "\\bEu sou o\\b|\\bEu sou a\\b|\\bmeu nome é\\b",
-      "gatilho": "\\bAté que\\b",
-      "acao_do_protagonista": "\\b(segurei|abri|empurrei|levei|bati|toquei|entrei|escrevi|chamei|liguei|carreguei|fechei|falei)\\b"
-    },
-    "contradicoes_apos": {}
-  },
-  "mundo": {
-    "nome": "Cidade Esquisita",
-    "locais_fixos": [
-      "praça do palhaço",
-      "casa do vô Zeca (3.000 grilos)",
-      "padaria",
-      "escola",
-      "prefeitura"
-    ],
-    "cameos": [
-      "dona Marta",
-      "o padeiro",
-      "o prefeito de cartola",
-      "palhaço da praça com o grilo Roberto"
-    ]
-  },
-  "episodios": [
-    {
-      "n": 1,
-      "titulo": "Piada Ruim",
-      "narrador": "Nico, 10 anos",
-      "regra": "toda piada que ninguém ri vira um grilo que canta atrás de quem contou até alguém rir de verdade",
-      "medidor": "nuvem de grilos (barulho + quantidade)",
-      "plantio": [
-        "vô sorri antes do final da piada",
-        "caderninho com risquinhos aberto na mesa",
-        "a mesma piada do pão todo dia"
-      ],
-      "virada": "o caderninho tem 712 risquinhos 'Nico riu de mentira': o vô sabia e contava para o neto aparecer",
-      "final": "Foi o melhor silêncio que eu já ouvi.",
-      "arquivo": "producao/cidade_esquisita/ep01/cidade_esquisita_ep01_piada_ruim_1080x1920.mp4",
-      "duracao_s": 104.9
-    },
-    {
-      "n": 2,
-      "titulo": "Borboletas",
-      "narradora": "Manu, 12 anos",
-      "regra": "quando alguém gosta de você, saem borboletas dele toda vez que chega perto",
-      "medidor": "quantidade de borboletas (rosa = Manu, azul = Théo)",
-      "plantio": [
-        "Théo de casaco abotoado com 35 graus",
-        "mochila do Théo se mexendo",
-        "voz do Théo tremendo atrás da porta"
-      ],
-      "virada": "ele não sentia frio: segurava as borboletas dele",
-      "final": "O Théo conseguiu por dois anos."
-    }
+ "canal": "Cidade Esquisita",
+ "versao": 1,
+ "premissa": "Cidade com uma regra surreal por episódio, contada em 1ª pessoa por uma criança que mora nela. Molde dos 14 modelos: regra (gancho) → exemplos visuais → ferida pessoal → problema → 3 tentativas → virada que reinterpreta → ação pequena → frase final curta.",
+ "regras_lint": {
+  "max_palavras": 345,
+  "palavras_por_segundo": 2.95,
+  "frases_proibidas": [
+   "inscreva-se",
+   "se inscreva",
+   "deixe seu like",
+   "deixe o seu like",
+   "ative o sininho",
+   "compartilhe este vídeo",
+   "a moral",
+   "aprendi que",
+   "a lição",
+   "senti tristeza"
   ],
-  "estado_atual": {
-    "ultimo_episodio": 1,
-    "proxima_regra": "banco em 00_conceito_e_formato.md",
-    "fios_abertos": [
-      "mapa fixo: praça, casa do vô Zeca (nº 7), padaria do seu Dito, escola"
-    ],
-    "cameos_fixos": [
-      "palhaço Pipo + grilo Roberto",
-      "dona Marta",
-      "seu Dito (padeiro)",
-      "prefeito de cartola"
-    ]
+  "gancho_regex_nas_3_primeiras_linhas": "\\bNesta cidade\\b|\\bNa minha cidade\\b",
+  "assinatura": {
+   "regra_do_mundo": "\\bNesta cidade\\b|\\bNa minha cidade\\b",
+   "narrador_1a_pessoa": "\\bEu sou o\\b|\\bEu sou a\\b|\\bmeu nome é\\b",
+   "gatilho": "\\bAté que\\b",
+   "acao_do_protagonista": "\\b(segurei|abri|empurrei|levei|bati|toquei|entrei|escrevi|chamei|liguei|carreguei|fechei|falei)\\b"
+  },
+  "contradicoes_apos": {}
+ },
+ "mundo": {
+  "nome": "Cidade Esquisita",
+  "locais_fixos": [
+   "praça do palhaço",
+   "casa do vô Zeca (3.000 grilos)",
+   "padaria",
+   "escola",
+   "prefeitura"
+  ],
+  "cameos": [
+   "dona Marta",
+   "o padeiro",
+   "o prefeito de cartola",
+   "palhaço da praça com o grilo Roberto"
+  ]
+ },
+ "episodios": [
+  {
+   "n": 1,
+   "titulo": "Piada Ruim",
+   "narrador": "Nico, 10 anos",
+   "regra": "toda piada que ninguém ri vira um grilo que canta atrás de quem contou até alguém rir de verdade",
+   "medidor": "nuvem de grilos (barulho + quantidade)",
+   "plantio": [
+    "vô sorri antes do final da piada",
+    "caderninho com risquinhos aberto na mesa",
+    "a mesma piada do pão todo dia"
+   ],
+   "virada": "o caderninho tem 712 risquinhos 'Nico riu de mentira': o vô sabia e contava para o neto aparecer",
+   "final": "Foi o melhor silêncio que eu já ouvi.",
+   "arquivo": "producao/cidade_esquisita/ep01/cidade_esquisita_ep01_piada_ruim_1080x1920.mp4",
+   "duracao_s": 104.9
+  },
+  {
+   "n": 2,
+   "titulo": "Borboletas",
+   "narradora": "Manu, 12 anos",
+   "regra": "quando alguém gosta de você, saem borboletas dele toda vez que chega perto",
+   "medidor": "quantidade de borboletas (rosa = Manu, azul = Théo)",
+   "plantio": [
+    "Théo de casaco abotoado com 35 graus",
+    "mochila do Théo se mexendo",
+    "voz do Théo tremendo atrás da porta"
+   ],
+   "virada": "ele não sentia frio: segurava as borboletas dele",
+   "final": "O Théo conseguiu por dois anos."
   }
+ ],
+ "estado_atual": {
+  "ultimo_episodio": 2,
+  "proxima_regra": "banco em 00_conceito_e_formato.md",
+  "fios_abertos": [
+   "mapa fixo: praça, casa do vô Zeca (nº 7), padaria do seu Dito, escola",
+   "Manu e Théo (colega de banco, casaco verde com estrela, borboletas azuis/amarelas): par recorrente; Dudu (grita), profa. de roxo, diretor"
+  ],
+  "cameos_fixos": [
+   "palhaço Pipo + grilo Roberto",
+   "dona Marta",
+   "seu Dito (padeiro)",
+   "prefeito de cartola"
+  ],
+  "protagonista": "Manu (narradora fixa)"
+ },
+ "protagonista": {
+  "nome": "Manu",
+  "idade": 12,
+  "escola": "Colégio Estrela, 7º B",
+  "design": "duas marias-chiquinhas com presilhas rosa, estrelinha dourada no cabelo, sardas, cílios longos, mochila rosa",
+  "narradora": true,
+  "voz": {
+   "nome": "Nandinha - Sweet Brazilian Youth",
+   "voice_id": "2X9Z76WMMBAwEqPIZQjd",
+   "modelo": "eleven_v4",
+   "nota": "decisão do usuário (02/12/2026): voz aprovada; usar em todos os episódios da série"
+  },
+  "borboletas": "rosa",
+  "decisao": "Manu é a protagonista fixa e narradora da série; cada episódio traz uma regra nova da Cidade Esquisita vista por ela"
+ }
 }

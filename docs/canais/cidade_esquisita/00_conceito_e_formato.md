@@ -1,5 +1,7 @@
 # Canal "Cidade Esquisita" — conceito e formato
 
+> **DECISÃO DO USUÁRIO (02/12/2026): a protagonista fixa e narradora da série é a MANU** (12 anos, Colégio Estrela), com a voz **Nandinha** (`2X9Z76WMMBAwEqPIZQjd`, eleven_v4, `generations_count=1`). O ep.2 "Borboletas" (v5) é a referência de estilo e animação aprovada ("a animação tá muito legal"). Os próximos episódios mantêm a Manu como narradora, herdam o cânone (Théo, Dudu, profa., diretor, borboletas rosa) e trazem uma regra nova a cada vez. Narradores diferentes por episódio (antiga ideia) ficam suspensos.
+
 **Base: o molde dos 14 modelos** (`docs/analise/02_comparacao_tecnicas_e_oportunidades.md §2`, `docs/analise/estudo_profundo/`):
 1. **Regra surreal do mundo** na 1ª frase ("Nesta cidade, …"), em 2–6 s — é o gancho e a promessa visual.
 2. **3 exemplos engraçados**, 1 imagem cada (~2–3 s) — o espectador "entende o jogo".
